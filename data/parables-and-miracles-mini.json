@@ -1,0 +1,211 @@
+{
+  "worldId": "galilee-shores-mini-v1",
+  "title": "Shores of Faith — Galilee Mini-World",
+  "subtitle": "An Example Custom Upload World from Mark 4–5 & Luke 8",
+  "introText": "Welcome to this compact 3-location custom world from Mark 4–5 and Luke 8! Sail and walk around the Sea of Galilee to hear the Parable of the Sower, meet the restored man of the Gerasenes, and witness Jairus's household restored to life.",
+  "startLocation": "sower-cove",
+  "locations": [
+    {
+      "id": "sower-cove",
+      "name": "Cove of the Sower — Pebbled Beach",
+      "region": "Galilee",
+      "coords": { "x": 0, "y": 0 },
+      "description": "Gentle ripples lap against a curved Galilean cove that forms a natural amphitheater. Jesus sits in a wooden boat just offshore while farmers and townspeople listen from the terraced hillside. Paths lead EAST across the lake to the Gerasene cliffs and SOUTH along the shore to Jairus's home.",
+      "exits": {
+        "east": "gerasene-cliffs",
+        "south": "jairus-courtyard"
+      },
+      "story": {
+        "title": "The Parable of the Sower and the Four Soils",
+        "books": ["Mark", "Luke"],
+        "verses": "Mark 4:1–20; Luke 8:4–15",
+        "paraphrase": "Again Jesus began to teach beside the lake, getting into a boat while a large crowd gathered on shore. He taught them by parables: 'Listen! A farmer went out to sow his seed.' Some fell along the hard path and birds ate it; some fell on rocky places with shallow soil, springing up quickly but withering when the sun came up because it had no root; other seed fell among thorns, which grew up and choked it; still other seed fell on good soil, growing and producing a crop—thirty, sixty, or a hundred times what was sown! Privately He explained to His disciples that the seed is the word of God, and the good soil stands for those with a noble and good heart, who hear the word, retain it, and by persevering produce a harvest.",
+        "keyLesson": "The seed is God's Word; our hearts are called to receive it deeply, guard against distractions, and bear lasting fruit through perseverance.",
+        "reflection": {
+          "question": "In Jesus' explanation of the Parable of the Sower (Luke 8:11, 15; Mark 4:14, 20), what does the seed represent?",
+          "choices": [
+            "Silver coins for the harvest tax",
+            "The word of God",
+            "Rain clouds over Mount Hermon"
+          ],
+          "correctIndex": 1,
+          "explanation": "Luke 8:11 states plainly: 'This is the meaning of the parable: The seed is the word of God,' bearing fruit in hearts that hear, hold fast, and persevere."
+        }
+      },
+      "items": [
+        {
+          "id": "seed-pouch",
+          "name": "Canvas Pouch of Wheat Seed",
+          "aliases": ["pouch", "seed", "seeds", "wheat"],
+          "description": "A farmer's woven pouch holding golden kernels of Galilean wheat ready for sowing.",
+          "portable": true,
+          "verse": "Luke 8:5, 11"
+        }
+      ],
+      "characters": [
+        {
+          "id": "jesus-sower",
+          "name": "Jesus",
+          "aliases": ["jesus", "teacher", "rabbi", "lord"],
+          "role": "Teacher by the Sea",
+          "description": "Seated at the bow of the boat so His voice carries clearly over the water, Jesus invites everyone with ears to truly listen.",
+          "greeting": "Whoever has ears to hear, let them hear! Notice not only that you listen today, but how carefully your heart receives the word of God.",
+          "greetingVerse": "Mark 4:9; Luke 8:18",
+          "fallback": "Jesus nods toward the hillside fields: 'Ask Me about the seed, the thorny soil, or what makes a heart good soil.'",
+          "qa": [
+            {
+              "topic": "seed",
+              "sampleQuestion": "What do the seed and the four soils mean?",
+              "keywords": ["seed", "soil", "soils", "sower", "parable", "meaning", "path", "rocky"],
+              "answer": "The farmer sows the word of God! Along the hard path, the enemy snatches the word away before people believe; on shallow rock, people receive it with joy for a while, but having no root they fall away in times of testing.",
+              "verse": "Mark 4:14–17; Luke 8:11–13",
+              "lesson": "Hearing God's Word casually isn't enough—faith needs deep roots to endure testing."
+            },
+            {
+              "topic": "good soil",
+              "sampleQuestion": "What chokes the thorny soil, and how do we become good soil?",
+              "keywords": ["thorns", "thorny", "worries", "riches", "good", "fruit", "crop", "hundred", "heart"],
+              "answer": "Seed among thorns pictures those who hear, but life's worries, the deceitfulness of wealth, and desires for other things crowd in and choke the word so nothing matures. Good soil is a sincere and steadfast heart that hears God's word, holds onto it tightly, and produces thirty, sixty, even a hundredfold!",
+              "verse": "Mark 4:18–20; Luke 8:14–15",
+              "lesson": "Guarding against worry and greed lets God's Word bear a rich harvest in our lives."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gerasene-cliffs",
+      "name": "Gerasene Shore — Steep Hillside Above the Sea",
+      "region": "Decapolis",
+      "coords": { "x": 1, "y": 0 },
+      "description": "Across the eastern shore of the lake rise rugged limestone cliffs dotted with ancient rock-cut caves. Seated calmly near the water's edge—fully dressed and smiling in his right mind—is a man whom no iron chains could once restrain! Boats wait WEST to cross back to the Cove of the Sower.",
+      "exits": {
+        "west": "sower-cove"
+      },
+      "story": {
+        "title": "Restored to Peace in the Country of the Gerasenes",
+        "books": ["Mark", "Luke"],
+        "verses": "Mark 5:1–20; Luke 8:26–39",
+        "paraphrase": "When Jesus stepped ashore in the region of the Gerasenes opposite Galilee, a man tormented by an army of impure spirits ('Legion') met Him from the tombs—a man so broken that no chains could bind him. Yet Jesus commanded the unclean spirits to leave him, freeing him completely! When townspeople came out, they found the man sitting at Jesus' feet, dressed and in his right mind. Out of fear the locals asked Jesus to leave, while the healed man begged to go with Him in the boat. Instead, Jesus commissioned him: 'Go home to your own people and tell them how much the Lord has done for you, and how He has had mercy on you.' So the man went throughout the Ten Cities (Decapolis) proclaiming how much Jesus had done for him, and all the people were amazed!",
+        "keyLesson": "No brokenness is beyond Jesus' liberating power, and our own story of His mercy is meant to be shared at home.",
+        "reflection": {
+          "question": "When the healed man of the Gerasenes begged to get into the boat with Jesus (Mark 5:18–19; Luke 8:38–39), what did Jesus tell him to do instead?",
+          "choices": [
+            "Stay silent in the hills",
+            "Return home to his own people and tell how much the Lord had done for him and shown him mercy",
+            "Build a stone monument on the cliff"
+          ],
+          "correctIndex": 1,
+          "explanation": "In Mark 5:19 and Luke 8:39, Jesus made him the very first missionary to the Decapolis: 'Go home to your own people and tell them how much the Lord has done for you, and how He has had mercy on you.'"
+        }
+      },
+      "items": [
+        {
+          "id": "broken-chain",
+          "name": "Shattered Iron Chain Link",
+          "aliases": ["chain", "iron", "shackle", "link"],
+          "description": "A rusted iron link lying forgotten in the grass—human chains could only restrain, never heal, until Jesus spoke freedom.",
+          "portable": false,
+          "verse": "Mark 5:3–4; Luke 8:29"
+        }
+      ],
+      "characters": [
+        {
+          "id": "restored-gerasene",
+          "name": "The Restored Man of Decapolis",
+          "aliases": ["man", "gerasene", "restored", "witness"],
+          "role": "First Witness to the Ten Cities",
+          "description": "Clothed in a clean linen tunic, his eyes clear and peaceful, eager to tell every passerby what God has done.",
+          "greeting": "Look at me—dressed, peaceful, and in my right mind! Yesterday everyone fled from these cliffs in terror; today Jesus has given me back my life and my family!",
+          "greetingVerse": "Mark 5:15; Luke 8:35",
+          "fallback": "He beams warmly: 'Ask me how Jesus freed me or why I am heading into the Ten Cities instead of sailing away.'",
+          "qa": [
+            {
+              "topic": "freedom",
+              "sampleQuestion": "How did Jesus set you free when no one else could?",
+              "keywords": ["free", "freedom", "chains", "legion", "tombs", "healed", "peace", "mind"],
+              "answer": "Night and day I cried out among the tombs, and iron chains couldn't tame my torment. Yet the moment Jesus stepped onto this shore, one word of His authority broke every darkness over me and left me sitting peacefully at His feet!",
+              "verse": "Mark 5:5–8, 15; Luke 8:27–35",
+              "lesson": "Where human strength fails completely, Jesus brings total peace and restoration."
+            },
+            {
+              "topic": "home",
+              "sampleQuestion": "Why didn't you get into the boat to leave with Jesus?",
+              "keywords": ["boat", "go", "home", "family", "decapolis", "tell", "mercy", "lord"],
+              "answer": "I begged to go with Him! But Jesus did not let me—instead He gave me a mission: 'Return home and tell how much God has done for you, and how the Lord had mercy on you.' So I am going through all the Ten Cities telling everyone what Jesus has done!",
+              "verse": "Mark 5:18–20; Luke 8:38–39",
+              "lesson": "Notice how Luke 8:39 connects 'how much God has done' with 'how much Jesus has done'—and sends us to share His mercy right where we live."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jairus-courtyard",
+      "name": "House of Jairus — Quiet Inner Room",
+      "region": "Galilee",
+      "coords": { "x": 0, "y": 1 },
+      "description": "Outside a synagogue leader's stone house, mourners who had been wailing moments ago stand speechless as happy laughter drifts from inside, where a twelve-year-old girl is eating supper with her parents! The shore path runs NORTH back to the Cove of the Sower.",
+      "exits": {
+        "north": "sower-cove"
+      },
+      "story": {
+        "title": "A Daughter Raised & A Woman Healed by Faith",
+        "books": ["Mark", "Luke"],
+        "verses": "Mark 5:21–43; Luke 8:40–56",
+        "paraphrase": "Synagogue leader Jairus fell at Jesus' feet pleading for his twelve-year-old only daughter, who was dying. On the way through the pressing crowd, a woman who had suffered from bleeding for twelve years reached out in quiet faith and touched the edge of Jesus' cloak—and immediately her bleeding stopped! Knowing power had gone out from Him, Jesus paused to call her forward tenderly: 'Daughter, your faith has healed you. Go in peace!' Just then word came from Jairus's house: 'Your daughter is dead; don't bother the teacher anymore.' Ignoring that despair, Jesus told Jairus: 'Don't be afraid; just believe!' Inside the room with Peter, James, John, and the child's parents, Jesus took the girl by the hand and said, 'Talitha koum!'—'Little girl, I say to you, get up!' Immediately her spirit returned, she stood up and walked around, and Jesus thoughtfully told them to give her something to eat!",
+        "keyLesson": "Jesus never rushes past quiet faith in a crowd, and even when human hope declares 'too late,' He says: 'Don't be afraid; just believe.'",
+        "reflection": {
+          "question": "When messengers told Jairus his daughter had died while Jesus paused for the healed woman (Mark 5:36; Luke 8:50), what did Jesus say to Jairus?",
+          "choices": [
+            "'We should have walked faster through the market'",
+            "'Don't be afraid; just believe, and she will be healed'",
+            "'Wait until next Sabbath at the synagogue'"
+          ],
+          "correctIndex": 1,
+          "explanation": "In Mark 5:36 and Luke 8:50, right at the moment of worst news, Jesus anchored Jairus's heart with: 'Don't be afraid; just believe.'"
+        }
+      },
+      "items": [
+        {
+          "id": "honeycomb-plate",
+          "name": "Plate of Bread and Honeycomb",
+          "aliases": ["plate", "food", "bread", "supper"],
+          "description": "A simple meal brought quickly at Jesus' thoughtful instruction so Jairus's newly awakened daughter could eat and regain strength.",
+          "portable": false,
+          "verse": "Mark 5:43; Luke 8:55"
+        }
+      ],
+      "characters": [
+        {
+          "id": "jairus",
+          "name": "Jairus",
+          "aliases": ["jairus", "father", "ruler", "leader"],
+          "role": "Grateful Father & Synagogue Leader",
+          "description": "Still wiping tears of relief from his eyes, Jairus watches his twelve-year-old daughter smile across the courtyard.",
+          "greeting": "Don't ever think a delay means Jesus has forgotten you! When messengers told me my little girl had died on the way, Jesus looked straight at me and said, 'Don't be afraid; just believe!'",
+          "greetingVerse": "Mark 5:35–36; Luke 8:49–50",
+          "fallback": "Jairus smiles gratefully: 'Ask me about the woman in the crowd on the road or what Jesus said when He took my daughter's hand.'",
+          "qa": [
+            {
+              "topic": "daughter",
+              "sampleQuestion": "What happened when Jesus entered your daughter's room?",
+              "keywords": ["daughter", "girl", "talitha", "hand", "dead", "sleep", "asleep", "eat", "get up"],
+              "answer": "When mourners laughed at Jesus for saying she was not gone forever but asleep, He brought only my wife, me, and three disciples inside. Taking my little girl tenderly by the hand, He said, 'Talitha koum!'—'Little girl, I say to you, get up!' Instantly she stood up and walked, and He kindly reminded us to give her something to eat!",
+              "verse": "Mark 5:39–43; Luke 8:52–55",
+              "lesson": "To Jesus, death is no harder to wake someone from than an afternoon nap—and He cares even about a hungry child's supper."
+            },
+            {
+              "topic": "cloak",
+              "sampleQuestion": "Why did Jesus stop on the road for the woman who touched His cloak?",
+              "keywords": ["woman", "cloak", "hem", "fringe", "twelve", "bleeding", "daughter", "peace", "crowd"],
+              "answer": "For twelve years—my daughter's whole lifetime!—that poor woman had suffered and spent all she had. Everyone bumped Jesus, yet hers was the touch of faith! He stopped not to scold her, but so she wouldn't sneak away feeling ashamed—calling her 'Daughter' in front of everyone and sending her home whole and in peace!",
+              "verse": "Mark 5:25–34; Luke 8:43–48",
+              "lesson": "Jesus turns trembling, hidden faith into public assurance, calling an outcast sufferer 'Daughter' and giving her peace."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

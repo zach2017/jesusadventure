@@ -1,0 +1,158 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://simlife.local/schemas/bible-zork-world.schema.json",
+  "title": "Four Gospels Journey - World Data Schema",
+  "description": "Simple, human-readable schema for a Zork-style Biblical text adventure across Matthew, Mark, Luke, and John. Supports cities, travel map coordinates, stories, eyewitness Q&A, roles, scoring, and travel popup quizzes.",
+  "type": "object",
+  "required": ["worldId", "title", "startLocation", "locations"],
+  "properties": {
+    "worldId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Unique identifier for this world (used to namespace localStorage saves)."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Display title of the adventure world."
+    },
+    "subtitle": {
+      "type": "string",
+      "description": "Short subtitle describing the Gospels or theme."
+    },
+    "introText": {
+      "type": "string",
+      "description": "Opening text displayed when starting a new journey."
+    },
+    "startLocation": {
+      "type": "string",
+      "description": "The 'id' of the starting location (e.g., 'bethlehem')."
+    },
+    "roles": {
+      "type": "array",
+      "description": "Optional list of playable traveler personas (if omitted, default Biblical roles are provided).",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "description"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "icon": { "type": "string" },
+          "description": { "type": "string" },
+          "perspectivePrompt": { "type": "string" }
+        }
+      }
+    },
+    "locations": {
+      "type": "array",
+      "minItems": 1,
+      "description": "List of Biblical cities and settings the player travels through.",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "description", "exits", "story"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "region": { "type": "string" },
+          "coords": {
+            "type": "object",
+            "description": "2D map coordinates (x from West to East, y from North to South).",
+            "required": ["x", "y"],
+            "properties": {
+              "x": { "type": "number" },
+              "y": { "type": "number" }
+            }
+          },
+          "description": { "type": "string" },
+          "roleNotes": {
+            "type": "object",
+            "description": "Optional role-specific observations keyed by role id (e.g., 'disciple', 'pharisee', 'healed', 'stranger').",
+            "additionalProperties": { "type": "string" }
+          },
+          "exits": {
+            "type": "object",
+            "description": "Map of direction ('north', 'south', 'east', 'west', 'in', 'out') to target location 'id'.",
+            "additionalProperties": { "type": "string" }
+          },
+          "story": {
+            "type": "object",
+            "required": ["title", "books", "verses", "paraphrase", "keyLesson"],
+            "properties": {
+              "title": { "type": "string" },
+              "books": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "verses": { "type": "string" },
+              "paraphrase": { "type": "string" },
+              "keyLesson": { "type": "string" },
+              "reflection": {
+                "type": "object",
+                "description": "Popup checkpoint quiz / reflection question for this city.",
+                "required": ["question", "choices", "correctIndex", "explanation"],
+                "properties": {
+                  "question": { "type": "string" },
+                  "choices": {
+                    "type": "array",
+                    "minItems": 2,
+                    "items": { "type": "string" }
+                  },
+                  "correctIndex": { "type": "integer", "minimum": 0 },
+                  "explanation": { "type": "string" }
+                }
+              }
+            }
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "name", "description"],
+              "properties": {
+                "id": { "type": "string" },
+                "name": { "type": "string" },
+                "aliases": { "type": "array", "items": { "type": "string" } },
+                "description": { "type": "string" },
+                "portable": { "type": "boolean", "default": false },
+                "readText": { "type": "string" },
+                "verse": { "type": "string" }
+              }
+            }
+          },
+          "characters": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "name", "description", "greeting", "qa"],
+              "properties": {
+                "id": { "type": "string" },
+                "name": { "type": "string" },
+                "aliases": { "type": "array", "items": { "type": "string" } },
+                "role": { "type": "string" },
+                "description": { "type": "string" },
+                "greeting": { "type": "string" },
+                "greetingVerse": { "type": "string" },
+                "fallback": { "type": "string" },
+                "qa": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["topic", "keywords", "answer", "verse"],
+                    "properties": {
+                      "topic": { "type": "string" },
+                      "sampleQuestion": { "type": "string" },
+                      "keywords": { "type": "array", "items": { "type": "string" } },
+                      "answer": { "type": "string" },
+                      "verse": { "type": "string" },
+                      "lesson": { "type": "string" }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
