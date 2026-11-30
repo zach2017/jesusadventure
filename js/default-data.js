@@ -2,8 +2,8 @@
 window.WORLD_SCHEMA = {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://simlife.local/schemas/bible-zork-world.schema.json",
-  "title": "Roads of Galilee & Judea - World Data Schema",
-  "description": "A simple, human-readable schema for a Zork-style Biblical text adventure. Each location represents a Biblical setting from Mark and Luke with exits, objects, eyewitnesses/Jesus, and verse-paraphrased Q&A.",
+  "title": "Four Gospels Journey - World Data Schema",
+  "description": "Simple, human-readable schema for a Zork-style Biblical text adventure across Matthew, Mark, Luke, and John. Supports cities, travel map coordinates, stories, eyewitness Q&A, roles, scoring, and travel popup quizzes.",
   "type": "object",
   "required": [
     "worldId",
@@ -24,7 +24,7 @@ window.WORLD_SCHEMA = {
     },
     "subtitle": {
       "type": "string",
-      "description": "Short subtitle describing the Biblical books or theme."
+      "description": "Short subtitle describing the Gospels or theme."
     },
     "introText": {
       "type": "string",
@@ -32,12 +32,41 @@ window.WORLD_SCHEMA = {
     },
     "startLocation": {
       "type": "string",
-      "description": "The 'id' of the starting location."
+      "description": "The 'id' of the starting location (e.g., 'bethlehem')."
+    },
+    "roles": {
+      "type": "array",
+      "description": "Optional list of playable traveler personas (if omitted, default Biblical roles are provided).",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "description"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "icon": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "perspectivePrompt": {
+            "type": "string"
+          }
+        }
+      }
     },
     "locations": {
       "type": "array",
       "minItems": 1,
-      "description": "List of cities and settings the player can travel through.",
+      "description": "List of Biblical cities and settings the player travels through.",
       "items": {
         "type": "object",
         "required": [
@@ -49,36 +78,39 @@ window.WORLD_SCHEMA = {
         ],
         "properties": {
           "id": {
-            "type": "string",
-            "description": "Unique slug ID for the location (e.g., 'nazareth', 'capernaum')."
+            "type": "string"
           },
           "name": {
-            "type": "string",
-            "description": "Display name of the city or setting."
+            "type": "string"
           },
           "region": {
-            "type": "string",
-            "description": "Biblical region (e.g., 'Galilee', 'Jordan Valley', 'Judea')."
+            "type": "string"
           },
           "coords": {
             "type": "object",
-            "description": "Optional 2D grid coordinates (0-based x, y) for rendering the travel map.",
+            "description": "2D map coordinates (x from West to East, y from North to South).",
             "required": [
               "x",
               "y"
             ],
             "properties": {
               "x": {
-                "type": "integer"
+                "type": "number"
               },
               "y": {
-                "type": "integer"
+                "type": "number"
               }
             }
           },
           "description": {
-            "type": "string",
-            "description": "Zork-style room description when entering or typing 'look'."
+            "type": "string"
+          },
+          "roleNotes": {
+            "type": "object",
+            "description": "Optional role-specific observations keyed by role id (e.g., 'disciple', 'pharisee', 'healed', 'stranger').",
+            "additionalProperties": {
+              "type": "string"
+            }
           },
           "exits": {
             "type": "object",
@@ -89,7 +121,6 @@ window.WORLD_SCHEMA = {
           },
           "story": {
             "type": "object",
-            "description": "The Bible story from Mark and/or Luke anchored at this setting.",
             "required": [
               "title",
               "books",
@@ -108,20 +139,17 @@ window.WORLD_SCHEMA = {
                 }
               },
               "verses": {
-                "type": "string",
-                "description": "Scripture citation(s), e.g., 'Mark 4:35-41; Luke 8:22-25'."
+                "type": "string"
               },
               "paraphrase": {
-                "type": "string",
-                "description": "Faithful narrative paraphrase of the Biblical passage for reading and study."
+                "type": "string"
               },
               "keyLesson": {
-                "type": "string",
-                "description": "Core takeaway saved to the player's Scripture Journal."
+                "type": "string"
               },
               "reflection": {
                 "type": "object",
-                "description": "Optional comprehension question to reinforce learning.",
+                "description": "Popup checkpoint quiz / reflection question for this city.",
                 "required": [
                   "question",
                   "choices",
@@ -152,7 +180,6 @@ window.WORLD_SCHEMA = {
           },
           "items": {
             "type": "array",
-            "description": "Objects in the scene that players can examine, read, or carry.",
             "items": {
               "type": "object",
               "required": [
@@ -181,19 +208,16 @@ window.WORLD_SCHEMA = {
                   "default": false
                 },
                 "readText": {
-                  "type": "string",
-                  "description": "Optional text shown when typing 'read <item>'."
+                  "type": "string"
                 },
                 "verse": {
-                  "type": "string",
-                  "description": "Optional verse reference connected to this object."
+                  "type": "string"
                 }
               }
             }
           },
           "characters": {
             "type": "array",
-            "description": "People in the scene (Jesus, disciples, townspeople) who respond to questions with Scripture paraphrases.",
             "items": {
               "type": "object",
               "required": [
@@ -223,15 +247,13 @@ window.WORLD_SCHEMA = {
                   "type": "string"
                 },
                 "greeting": {
-                  "type": "string",
-                  "description": "Initial dialogue when greeted ('talk to <character>')."
+                  "type": "string"
                 },
                 "greetingVerse": {
                   "type": "string"
                 },
                 "fallback": {
-                  "type": "string",
-                  "description": "Response when asked an unrecognized topic, guiding the player to available topics."
+                  "type": "string"
                 },
                 "qa": {
                   "type": "array",
@@ -257,16 +279,13 @@ window.WORLD_SCHEMA = {
                         }
                       },
                       "answer": {
-                        "type": "string",
-                        "description": "Spoken answer based on a faithful paraphrase of verses in the story."
+                        "type": "string"
                       },
                       "verse": {
-                        "type": "string",
-                        "description": "Bible verse reference for the paraphrased answer."
+                        "type": "string"
                       },
                       "lesson": {
-                        "type": "string",
-                        "description": "Optional note recorded in the player's Scripture Journal."
+                        "type": "string"
                       }
                     }
                   }
@@ -280,6 +299,1988 @@ window.WORLD_SCHEMA = {
   }
 };
 window.DEFAULT_WORLD_DATA = {
+  "worldId": "four-gospels-journey-v2",
+  "title": "Footsteps of Jesus — The Four Gospels Adventure",
+  "subtitle": "From the Bethlehem Nativity to the Empty Tomb Across Matthew, Mark, Luke & John",
+  "introText": "From a starlit manger in Bethlehem to the hills of Galilee, Jacob's Well in Samaria, and the empty tomb in Jerusalem, walk the roads of Matthew, Mark, Luke, and John! Choose your traveler role, watch your route unfold on the live map, interview eyewitnesses to hear answers paraphrased from Scripture, earn points for every city and story, and pass roadside popup quizzes along the way.",
+  "startLocation": "bethlehem",
+  "roles": [
+    {
+      "id": "disciple",
+      "name": "Devoted Disciple",
+      "icon": "👣",
+      "description": "Walking closely behind Rabbi Jesus to learn the Kingdom of God and treasure every parable and sign.",
+      "perspectivePrompt": "You listen eagerly as a learner on the Way, asking how to follow Jesus faithfully."
+    },
+    {
+      "id": "stranger",
+      "name": "Curious Stranger",
+      "icon": "🧭",
+      "description": "A traveler from distant lands hearing rumors of a newborn King and miracle-working Teacher.",
+      "perspectivePrompt": "Everything in Judea and Galilee is fresh to your eyes—witnesses gladly explain the full story."
+    },
+    {
+      "id": "healed",
+      "name": "Person Healed by Jesus",
+      "icon": "🌿",
+      "description": "Someone whose life and health were restored by Jesus' compassion, traveling in overflowing gratitude.",
+      "perspectivePrompt": "Having tasted mercy yourself, your heart notices every hurting person Jesus lifts up."
+    },
+    {
+      "id": "pharisee",
+      "name": "Questioning Pharisee",
+      "icon": "📜",
+      "description": "A scholar steeped in Moses and the Prophets—like Nicodemus—examining whether Jesus truly fulfills Scripture.",
+      "perspectivePrompt": "You weigh every sign and teaching carefully against the Torah, Psalms, and Prophets."
+    },
+    {
+      "id": "shepherd",
+      "name": "Humble Shepherd",
+      "icon": "🐑",
+      "description": "A working villager of the hills who marvels that God speaks good news to ordinary, lowly people first.",
+      "perspectivePrompt": "You feel right at home among stables, fishing boats, and hillside crowds."
+    }
+  ],
+  "locations": [
+    {
+      "id": "bethlehem",
+      "name": "Bethlehem — Starlit Manger & Shepherd Hills",
+      "region": "Judea",
+      "coords": {
+        "x": 1,
+        "y": 4
+      },
+      "description": "Crisp night air shimmers over Bethlehem, the royal town of King David! Above a humble stone stable-cave, an extraordinary star gleams brightly. Inside, warm lamp-glow falls upon a stone feeding trough—a manger—where newborn baby Jesus rests wrapped in strips of cloth. Amazed shepherds lean on their staffs beside bowed Wise Men from the East! A pilgrim road leads NORTH five miles up to Jerusalem.",
+      "roleNotes": {
+        "disciple": "As a Disciple, you marvel at John's words: 'The Word became flesh and made His dwelling among us'—beginning right here in a feeding trough!",
+        "stranger": "As a Stranger from afar, seeing Eastern Magi welcomed beside local shepherds assures you this Savior came for all nations!",
+        "healed": "As One Healed, seeing the Almighty Savior enter the world as a vulnerable infant fills your heart with awe at His humility.",
+        "pharisee": "As a Pharisee, Micah 5:2 echoes immediately in your mind: 'But you, Bethlehem Ephrathah... out of you will come for Me one who will be ruler over Israel!'",
+        "shepherd": "As a Shepherd, tears of joy fill your eyes—heaven's angels announced the Messiah's birth to night-shift shepherds in the fields first!"
+      },
+      "exits": {
+        "north": "jerusalem"
+      },
+      "story": {
+        "title": "The Nativity — Birth of Jesus, Shepherds & Wise Men",
+        "books": [
+          "Matthew",
+          "Luke",
+          "John"
+        ],
+        "verses": "Luke 1:26–38; Luke 2:1–20; Matthew 1:18–2:15; John 1:14",
+        "paraphrase": "In the beginning was the Word, and the Word became flesh and dwelt among us (John 1:14). After the angel Gabriel announced to the virgin Mary in Nazareth that she would conceive the Son of the Most High by the Holy Spirit, an angel of the Lord also assured righteous Joseph in a dream: 'Do not be afraid to take Mary home as your wife... give Him the name Jesus, because He will save His people from their sins'—fulfilling Isaiah's prophecy of Immanuel, 'God with us.' When Caesar Augustus decreed a census, Joseph and Mary traveled to David's town of Bethlehem. Because there was no guest room available for them, Mary wrapped her newborn firstborn Son in cloths and placed Him in a manger. Out in nearby fields, an angel announced to terrified shepherds: 'I bring you good news that will cause great joy for all the people. Today in the town of David a Savior has been born to you; He is the Messiah, the Lord!' Suddenly a heavenly host praised God saying, 'Glory to God in the highest heaven, and on earth peace!' Later, Wise Men (Magi) from the East followed His rising star to Bethlehem, bowed in worship, and presented treasures of gold, frankincense, and myrrh—before Joseph was warned in a dream to flee King Herod's jealousy into Egypt and afterward settle in Nazareth.",
+        "keyLesson": "In Jesus' birth, God Himself ('Immanuel — God with us') entered our world in humble love to save His people from their sins, welcoming both lowly shepherds and distant Gentile seekers.",
+        "reflection": {
+          "question": "In the Nativity accounts (Matthew 1:21 & Luke 2:10–12), why was the child named 'Jesus,' and what sign did the angel give the shepherds?",
+          "choices": [
+            "Because He would wear a golden crown in Herod's palace",
+            "Because He will save His people from their sins; and the sign was a baby wrapped in cloths and lying in a manger",
+            "Because Caesar Augustus chose the name during the census"
+          ],
+          "correctIndex": 1,
+          "explanation": "Matthew 1:21 explains the name Jesus ('The Lord Saves'): 'because He will save His people from their sins,' while Luke 2:12 gives the humble sign of a baby wrapped in cloths lying in a manger."
+        }
+      },
+      "items": [
+        {
+          "id": "stone-manger",
+          "name": "Hay-Lined Stone Manger",
+          "aliases": [
+            "manger",
+            "crib",
+            "trough",
+            "cloths",
+            "swaddling"
+          ],
+          "description": "A carved limestone feeding trough filled with sweet straw—the unmistakable sign the angel promised the shepherds.",
+          "portable": false,
+          "readText": "Paraphrase of Luke 2:7, 12: 'She wrapped Him in cloths and placed Him in a manger, because there was no guest room available for them... This will be a sign to you!'",
+          "verse": "Luke 2:7, 12"
+        },
+        {
+          "id": "frankincense-pouch",
+          "name": "Small Vial of Frankincense Resin",
+          "aliases": [
+            "frankincense",
+            "vial",
+            "incense",
+            "gifts",
+            "gold",
+            "myrrh"
+          ],
+          "description": "A fragrant tear of golden-white resin dropped near the Magi's saddlebags—one of the royal gifts of gold, frankincense, and myrrh.",
+          "portable": true,
+          "verse": "Matthew 2:11"
+        }
+      ],
+      "characters": [
+        {
+          "id": "mary-nativity",
+          "name": "Mary (Mother of Jesus)",
+          "aliases": [
+            "mary",
+            "mother",
+            "virgin"
+          ],
+          "role": "Handmaid of the Lord",
+          "description": "Resting beside the manger with quiet wonder, Mary treasures every word spoken by angels and shepherds, pondering them in her heart.",
+          "greeting": "My soul glorifies the Lord, and my spirit rejoices in God my Savior! Though we had only this humble stable after the long journey from Nazareth, every promise the angel Gabriel spoke has come true.",
+          "greetingVerse": "Luke 1:46–47; Luke 2:19",
+          "fallback": "Mary smiles gently beside the manger: 'You may ask me about the angel Gabriel's visit, my song of praise, why we came to Bethlehem, or what I am pondering tonight.'",
+          "qa": [
+            {
+              "topic": "gabriel",
+              "sampleQuestion": "What did the angel Gabriel tell you in Nazareth?",
+              "keywords": [
+                "gabriel",
+                "angel",
+                "nazareth",
+                "conceive",
+                "holy spirit",
+                "impossible",
+                "servant",
+                "son of god"
+              ],
+              "answer": "Gabriel told me, 'Do not be afraid, Mary; you have found favor with God. You will conceive and give birth to a Son, and you are to call Him Jesus. He will be great and will be called the Son of the Most High, and His kingdom will never end!' When I asked how this could be, he said the Holy Spirit would come upon me—for no word from God will ever fail! So I answered, 'I am the Lord's servant. May your word to me be fulfilled.'",
+              "verse": "Luke 1:30–38",
+              "lesson": "God's miraculous promises are received through humble surrender: 'Nothing is impossible with God.'"
+            },
+            {
+              "topic": "manger",
+              "sampleQuestion": "Why was Jesus laid in a manger here in Bethlehem?",
+              "keywords": [
+                "manger",
+                "inn",
+                "room",
+                "guest",
+                "census",
+                "caesar",
+                "cloths",
+                "born",
+                "bethlehem"
+              ],
+              "answer": "Caesar Augustus issued a decree for a census of the entire Roman world, so Joseph and I traveled from Nazareth to Bethlehem because Joseph belongs to the house and line of King David. Every guest room in town was overflowing with travelers, so when my baby was born, I wrapped Him snugly in cloths and laid Him in this manger.",
+              "verse": "Luke 2:1–7",
+              "lesson": "God used even a Roman emperor's census to fulfill prophecy in Bethlehem, while the King of heaven entered our world in utter humility."
+            },
+            {
+              "topic": "song",
+              "sampleQuestion": "Why did you praise God so joyfully when visiting Elizabeth?",
+              "keywords": [
+                "song",
+                "magnificat",
+                "praise",
+                "elizabeth",
+                "humble",
+                "mighty",
+                "mercy",
+                "ponder",
+                "heart"
+              ],
+              "answer": "When my relative Elizabeth greeted me and the child in her womb leaped for joy, praise poured from my heart! God has been mindful of the humble state of His servant—He scatters the proud, lifts up the humble, fills the hungry with good things, and remembers His mercy to Abraham's family forever. Tonight I am treasuring all these wonders and pondering them in my heart.",
+              "verse": "Luke 1:41–55; Luke 2:19",
+              "lesson": "Mary models both exuberant gratitude for God's faithfulness and quiet meditation on His works."
+            }
+          ]
+        },
+        {
+          "id": "joseph-nativity",
+          "name": "Joseph (Son of David)",
+          "aliases": [
+            "joseph",
+            "carpenter",
+            "father",
+            "husband"
+          ],
+          "role": "Guardian from David's Royal Line",
+          "description": "A steady, protective carpenter adjusting a warm wool blanket beside Mary and the Child, attentive to every word from God.",
+          "greeting": "Peace be with you, friend. Truly, God is with us—Immanuel! Whenever fear or confusion arose, the Lord sent His angel in a dream to guide every step our family takes.",
+          "greetingVerse": "Matthew 1:20–24",
+          "fallback": "Joseph nods thoughtfully: 'Ask me about the angel's dream, what the name Jesus and Immanuel mean, or how God protects the Child from King Herod.'",
+          "qa": [
+            {
+              "topic": "dream",
+              "sampleQuestion": "What did the angel tell you in your dream about Mary and the Child's name?",
+              "keywords": [
+                "dream",
+                "angel",
+                "afraid",
+                "wife",
+                "name",
+                "jesus",
+                "save",
+                "sins",
+                "immanuel"
+              ],
+              "answer": "Before we were married, I planned to break our engagement quietly so Mary wouldn't face disgrace. But an angel of the Lord appeared to me in a dream saying, 'Joseph son of David, do not be afraid to take Mary home as your wife, because what is conceived in her is from the Holy Spirit. She will give birth to a Son, and you are to give Him the name Jesus, because He will save His people from their sins!' That fulfills the prophet's word: they will call Him Immanuel—which means 'God with us.'",
+              "verse": "Matthew 1:19–25",
+              "lesson": "Both Jesus' saving mission ('He will save His people from their sins') and divine presence ('God with us') were proclaimed from the start."
+            },
+            {
+              "topic": "herod",
+              "sampleQuestion": "Why is King Herod troubled, and where will you take the Child to keep Him safe?",
+              "keywords": [
+                "herod",
+                "egypt",
+                "flee",
+                "safe",
+                "protect",
+                "king",
+                "danger",
+                "return"
+              ],
+              "answer": "King Herod clings fiercely to his throne and grew deeply disturbed hearing of a newborn King! Whenever danger threatens, God warns me in dreams: we must slip away by night to Egypt until Herod is gone—fulfilling 'Out of Egypt I called My Son'—and later raise Jesus safely in Galilee at Nazareth.",
+              "verse": "Matthew 2:3, 13–15, 19–23",
+              "lesson": "Joseph's prompt obedience to God's word protected the young Messiah from earthly tyrants."
+            }
+          ]
+        },
+        {
+          "id": "shepherd-eliab",
+          "name": "Eliab the Shepherd",
+          "aliases": [
+            "shepherd",
+            "shepherds",
+            "eliab",
+            "herdsman"
+          ],
+          "role": "Eyewitness from the Bethlehem Fields",
+          "description": "Still breathless from running in from the dark pastures, gripping a weathered shepherd's crook with shining eyes.",
+          "greeting": "You should have seen the sky over our sheepfold tonight! One moment it was pitch dark—the next, the glory of the Lord shone all around us and heaven burst into song!",
+          "greetingVerse": "Luke 2:8–14",
+          "fallback": "Eliab leans excitedly on his crook: 'Ask me what the angels sang in the fields, what sign we were given, or what we are telling the whole town!'",
+          "qa": [
+            {
+              "topic": "angels",
+              "sampleQuestion": "What happened while you were watching your flocks at night?",
+              "keywords": [
+                "angels",
+                "angel",
+                "sky",
+                "glory",
+                "fields",
+                "sheep",
+                "flocks",
+                "song",
+                "peace",
+                "terrified",
+                "joy"
+              ],
+              "answer": "We were out in the fields keeping watch over our flocks at night when an angel of the Lord appeared and God's glory shone around us! We were terrified, so the angel said, 'Do not be afraid! I bring you good news that will cause great joy for all the people. Today in the town of David a Savior has been born to you; He is the Messiah, the Lord!' Then a vast company of the heavenly host appeared, praising God: 'Glory to God in the highest heaven, and on earth peace to those on whom His favor rests!'",
+              "verse": "Luke 2:8–14",
+              "lesson": "The Gospel is 'good news of great joy for all the people,' bringing glory to God and peace to humanity."
+            },
+            {
+              "topic": "sign",
+              "sampleQuestion": "How did you know where to find the newborn Messiah?",
+              "keywords": [
+                "sign",
+                "find",
+                "hurried",
+                "baby",
+                "tell",
+                "spread",
+                "manger"
+              ],
+              "answer": "The angel gave us an unmistakable sign: 'You will find a baby wrapped in cloths and lying in a manger.' A King in a feeding trough—where even poor shepherds aren't turned away at the door! We hurried off, found Mary, Joseph, and the Baby just as we had been told, and now we are telling everyone while glorifying and praising God!",
+              "verse": "Luke 2:12, 15–20",
+              "lesson": "Hearing good news from God leads to eager faith, worship, and sharing what we have seen and heard."
+            }
+          ]
+        },
+        {
+          "id": "magi-balthazar",
+          "name": "Balthazar of the Magi",
+          "aliases": [
+            "magi",
+            "wise men",
+            "wise man",
+            "balthazar",
+            "east",
+            "kings"
+          ],
+          "role": "Astronomer-Sage from the East",
+          "description": "Dressed in embroidered Eastern travel robes beside ornate chests of gold, frankincense, and myrrh.",
+          "greeting": "Across hundreds of desert miles we followed His rising star, asking, 'Where is the One who has been born King of the Jews?' When the star stopped right here, we were overjoyed beyond measure!",
+          "greetingVerse": "Matthew 2:1–2, 9–10",
+          "fallback": "Balthazar bows respectfully: 'Ask me about the rising star, what the chief priests read from Micah's prophecy, or the meaning of our three gifts!'",
+          "qa": [
+            {
+              "topic": "star",
+              "sampleQuestion": "How did the star and the Scriptures lead you to Bethlehem?",
+              "keywords": [
+                "star",
+                "east",
+                "jerusalem",
+                "prophecy",
+                "micah",
+                "priests",
+                "scribes",
+                "lead"
+              ],
+              "answer": "We saw His star when it rose in the East and came first to Jerusalem to worship Him. King Herod gathered the chief priests and teachers of the law, who read from the prophet Micah: 'But you, Bethlehem, in the land of Judah, are by no means least among the rulers of Judah; for out of you will come a ruler who will shepherd My people Israel!' Heading south from Jerusalem, the star went ahead of us until it stopped right over the place where the Child was!",
+              "verse": "Matthew 2:1–10",
+              "lesson": "Creation's signs pointed the Magi forward, while God's written Word pinpointed Bethlehem as the promised Messiah's birthplace."
+            },
+            {
+              "topic": "gifts",
+              "sampleQuestion": "What gifts did you bring to Jesus, and why didn't you return to Herod?",
+              "keywords": [
+                "gifts",
+                "gold",
+                "frankincense",
+                "myrrh",
+                "treasure",
+                "treasures",
+                "worship",
+                "herod",
+                "route"
+              ],
+              "answer": "Seeing the Child with His mother Mary, we bowed down and worshiped Him! Opening our treasures, we presented Him with gifts fit for a divine, sacrificial King: gold, frankincense, and myrrh. Though Herod claimed he wanted to worship too, God warned us in a dream not to go back to Herod—so we will return to our country by another route!",
+              "verse": "Matthew 2:11–12",
+              "lesson": "True seekers from all nations bow in worship before Jesus, giving Him their finest treasures and obeying God over earthly rulers."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jerusalem",
+      "name": "Jerusalem — Temple Courts, Upper Room & Garden Tomb",
+      "region": "Judea",
+      "coords": {
+        "x": 1,
+        "y": 3
+      },
+      "description": "Cream-white limestone colonnades of Jerusalem's grand Temple gleam in the sunlight! Here righteous Simeon once blessed the infant Jesus and twelve-year-old Jesus amazed teachers; here Nicodemus came by night, a poor widow dropped two copper coins, Jesus shared the Upper Room meal, gave His life at Golgotha, and rose from the garden tomb! Roads lead SOUTH to Bethlehem, WEST to Emmaus, EAST to Bethany, and NORTH into Samaria.",
+      "roleNotes": {
+        "disciple": "As a Disciple, the Upper Room words echo deeply: 'Love one another: as I have loved you, so you must love one another' (John 13:34).",
+        "stranger": "As a Stranger, hearing Simeon call Jesus 'a light for revelation to the Gentiles' and hearing John 3:16 ('for God so loved the world') welcomes you home!",
+        "healed": "As One Healed, looking toward Calvary reminds you that by His wounds and outpoured blood, our deepest sickness—sin—is forgiven.",
+        "pharisee": "As a Pharisee, seeing respected council member Nicodemus listening earnestly to Jesus about being 'born again' challenges your own heart!",
+        "shepherd": "As a Shepherd, knowing Jesus called Himself the Good Shepherd who lays down His life for the sheep (John 10:11) brings tears to your eyes."
+      },
+      "exits": {
+        "south": "bethlehem",
+        "west": "emmaus",
+        "east": "bethany",
+        "north": "sychar"
+      },
+      "story": {
+        "title": "Born Again, Greatest Love, The Cross & The Empty Tomb",
+        "books": [
+          "Matthew",
+          "Mark",
+          "Luke",
+          "John"
+        ],
+        "verses": "Luke 2:25–52; John 3:1–21; Mark 12:28–44; Luke 22:19–20; Matthew 28:1–10; John 20:1–29",
+        "paraphrase": "Throughout Jesus' life, Jerusalem witnessed God's redemptive plan. Forty days after His birth, righteous Simeon held the infant Jesus in the Temple praising God for 'Your salvation... a light for revelation to the Gentiles,' and at age twelve young Jesus sat among the teachers in His Father's house. During His ministry, Pharisee ruler Nicodemus visited Jesus at night and heard: 'Very truly I tell you, no one can see the kingdom of God unless they are born again... For God so loved the world that He gave His one and only Son, that whoever believes in Him shall not perish but have eternal life!' In the Temple, Jesus taught the Greatest Commandment (loving God wholeheartedly and loving our neighbor) and praised a poor widow's two copper coins. In the Upper Room, He washed His disciples' feet (John 13) and gave the bread and cup of the new covenant. Crucified at Golgotha—praying 'Father, forgive them' and crying 'It is finished!' (John 19:30)—Jesus rose bodily on the third day! Angels announced at the empty tomb, 'He has risen, just as He said!' Mary Magdalene met the risen Lord in the garden, and when doubting Thomas saw Jesus' hands and side, he exclaimed: 'My Lord and my God!'",
+        "keyLesson": "God so loved the world that He gave His one and only Son—who died for our sins and rose victorious from the grave so everyone who believes receives eternal life.",
+        "reflection": {
+          "question": "When Pharisee leader Nicodemus came to Jesus at night in Jerusalem (John 3:3, 16), what did Jesus teach about entering God's Kingdom and eternal life?",
+          "choices": [
+            "Only wealthy Temple donors can enter God's Kingdom",
+            "We must be born again by the Spirit, and whoever believes in God's one and only Son receives eternal life",
+            "We must memorize three hundred Roman laws"
+          ],
+          "correctIndex": 1,
+          "explanation": "In John 3:3–16, Jesus taught Nicodemus that we must be born again of the Spirit, because 'God so loved the world that He gave His one and only Son, that whoever believes in Him shall not perish but have eternal life.'"
+        }
+      },
+      "items": [
+        {
+          "id": "treasury-chest",
+          "name": "Temple Treasury Offering Chest",
+          "aliases": [
+            "chest",
+            "treasury",
+            "coins",
+            "mites"
+          ],
+          "description": "A brass offering trumpet in the Temple court where a poor widow dropped two tiny copper coins—all she had to live on.",
+          "portable": false,
+          "verse": "Mark 12:41–44; Luke 21:1–4"
+        },
+        {
+          "id": "empty-tomb-linen",
+          "name": "Dawn Resurrection Scroll",
+          "aliases": [
+            "scroll",
+            "dawn",
+            "tomb",
+            "note"
+          ],
+          "description": "A joyful eyewitness parchment summarizing the empty tomb seen by the women, Peter, and John.",
+          "portable": true,
+          "readText": "Paraphrase of Matthew 28:5–6, Luke 24:5–6 & John 20:6–8: 'Do not be afraid! Why look for the living among the dead? He is not here; He has risen, just as He said—and the head cloth lay neatly folded by itself!'",
+          "verse": "Matthew 28:6; Luke 24:6; John 20:7"
+        }
+      ],
+      "characters": [
+        {
+          "id": "nicodemus",
+          "name": "Nicodemus",
+          "aliases": [
+            "nicodemus",
+            "pharisee",
+            "ruler",
+            "scholar"
+          ],
+          "role": "Pharisee & Seeker by Night",
+          "description": "A dignified member of the Jewish ruling council carrying myrrh and aloes, forever changed by his midnight conversation with Jesus.",
+          "greeting": "Shalom, traveler. Once I crept to Jesus in the dark because I feared what fellow Pharisees would say—yet the light of His words in John 3 changed my heart forever!",
+          "greetingVerse": "John 3:1–2; John 19:39",
+          "fallback": "Nicodemus leans in thoughtfully: 'Ask me what Jesus meant by being born again, what He said about God loving the world, or about Simeon's Temple blessing.'",
+          "qa": [
+            {
+              "topic": "born again",
+              "sampleQuestion": "What did Jesus mean when He told you, 'You must be born again'?",
+              "keywords": [
+                "born",
+                "again",
+                "spirit",
+                "wind",
+                "old",
+                "kingdom",
+                "night",
+                "water"
+              ],
+              "answer": "I asked how someone already grown old could enter their mother's womb a second time! Jesus explained: 'Very truly I tell you, no one can enter the kingdom of God unless they are born of water and the Spirit. Flesh gives birth to flesh, but the Spirit gives birth to spirit.' Like the wind you hear though you cannot see where it comes from, God's Spirit makes dead hearts brand new!",
+              "verse": "John 3:3–8",
+              "lesson": "Religion on the outside cannot save us; God's Holy Spirit gives us new spiritual birth from above."
+            },
+            {
+              "topic": "loved",
+              "sampleQuestion": "How does God save the world through His Son?",
+              "keywords": [
+                "love",
+                "loved",
+                "world",
+                "john 3 16",
+                "believe",
+                "perish",
+                "eternal life",
+                "snake",
+                "lifted",
+                "condemn"
+              ],
+              "answer": "Just as Moses lifted up the bronze snake in the wilderness so bitten Israelites who looked lived, Jesus said the Son of Man must be lifted up on the cross! 'For God so loved the world that He gave His one and only Son, that whoever believes in Him shall not perish but have eternal life. For God did not send His Son into the world to condemn the world, but to save the world through Him!'",
+              "verse": "John 3:14–17",
+              "lesson": "God's heart toward the world is sacrificial love—eternal life comes through trusting Jesus lifted up for us."
+            },
+            {
+              "topic": "simeon",
+              "sampleQuestion": "What happened here in the Temple when Jesus was a child?",
+              "keywords": [
+                "simeon",
+                "anna",
+                "baby",
+                "twelve",
+                "boy",
+                "temple",
+                "parents",
+                "light",
+                "gentiles"
+              ],
+              "answer": "Temple elders still remember devout Simeon cradling baby Jesus and praying, 'My eyes have seen Your salvation... a light for revelation to the Gentiles, and the glory of Your people Israel,' while aged prophetess Anna gave thanks! And at twelve years old, Jesus sat right here listening and asking deep questions, telling Mary and Joseph: 'Didn't you know I had to be in My Father's house?'",
+              "verse": "Luke 2:28–38, 46–49",
+              "lesson": "Even from infancy and boyhood in Luke 2, Jesus was recognized as God's salvation and knew God intimately as His Father."
+            }
+          ]
+        },
+        {
+          "id": "mary-magdalene",
+          "name": "Mary Magdalene",
+          "aliases": [
+            "mary",
+            "magdalene",
+            "garden",
+            "witness"
+          ],
+          "role": "First Witness of the Risen Lord",
+          "description": "Radiant with joy after encountering the risen Jesus outside the empty garden tomb at sunrise.",
+          "greeting": "I have seen the Lord! I stood weeping outside the empty tomb thinking someone had taken Him away—until Jesus spoke one word: 'Mary!'",
+          "greetingVerse": "John 20:16–18; Matthew 28:9",
+          "fallback": "Mary Magdalene beams: 'Ask me about the cross, how Jesus called my name at the tomb, or how doubting Thomas came to believe!'",
+          "qa": [
+            {
+              "topic": "cross",
+              "sampleQuestion": "What did Jesus say and accomplish on the cross?",
+              "keywords": [
+                "cross",
+                "crucified",
+                "finished",
+                "forgive",
+                "paradise",
+                "thief",
+                "curtain",
+                "centurion"
+              ],
+              "answer": "On the cross He prayed, 'Father, forgive them,' promised a repentant thief 'Today you will be with Me in paradise,' entrusted His mother to beloved John, and declared triumphantly, 'It is finished!'—meaning our debt was paid in full! As the Temple curtain tore in two from top to bottom, the centurion confessed, 'Surely He was the Son of God!'",
+              "verse": "Luke 23:34, 43; John 19:26–30; Matthew 27:51, 54",
+              "lesson": "Together all four Gospels show the fullness of the cross: forgiveness, finished atonement, and open access to God."
+            },
+            {
+              "topic": "resurrection",
+              "sampleQuestion": "What happened at the tomb on Sunday morning, and what about Thomas?",
+              "keywords": [
+                "tomb",
+                "risen",
+                "empty",
+                "mary",
+                "gardener",
+                "thomas",
+                "doubt",
+                "hands",
+                "side",
+                "believe"
+              ],
+              "answer": "After angels rolled back the stone saying 'He has risen!', I wept in the garden mistaking Him for the gardener—until He said, 'Mary!' Later Jesus stood among the disciples saying 'Peace be with you!' Thomas wasn't there and doubted until eight days later when Jesus invited him to touch His hands and side. Thomas cried out, 'My Lord and my God!' And Jesus said: 'Blessed are those who have not seen and yet have believed!'",
+              "verse": "Matthew 28:2–6; John 20:14–29",
+              "lesson": "Jesus meets both grieving hearts and honest doubters personally—blessing everyone today who trusts Him without seeing physically."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "emmaus",
+      "name": "Road to Emmaus — Sunset Village Inn",
+      "region": "Judea",
+      "coords": {
+        "x": 0,
+        "y": 3
+      },
+      "description": "Seven miles west of Jerusalem, amber sunset light warms a village inn at Emmaus. Upon the wooden supper table rests a freshly broken loaf of bread beside glowing oil lamps. The road runs EAST back to Jerusalem.",
+      "roleNotes": {
+        "disciple": "As a Disciple, hearing how all the Scriptures point to Jesus sets your own heart burning within you!",
+        "stranger": "As a Stranger, you smile knowing Cleopas asked the disguised Lord if He was 'the only visitor to Jerusalem' who didn't know recent events!",
+        "healed": "As One Healed, seeing sorrowful downcast faces healed into triumphant joy reminds you Jesus restores troubled hearts too.",
+        "pharisee": "As a Pharisee, hearing Jesus trace the Messiah from Moses through all the Prophets unlocks Scriptures you read your whole life!",
+        "shepherd": "As a Shepherd, simple hospitality—sharing an evening loaf at a village table—became the moment the King revealed Himself!"
+      },
+      "exits": {
+        "east": "jerusalem"
+      },
+      "story": {
+        "title": "Burning Hearts & Broken Bread at Emmaus",
+        "books": [
+          "Luke",
+          "Mark"
+        ],
+        "verses": "Luke 24:13–35; Mark 16:12–13",
+        "paraphrase": "On resurrection afternoon, Cleopas and another follower walked seven miles from Jerusalem to Emmaus with downcast faces, grieving Jesus' crucifixion. The risen Jesus drew near and walked with them, though their eyes were kept from recognizing Him. Gently rebuking how slow they were to believe all the prophets spoke—'Did not the Messiah have to suffer these things and then enter His glory?'—He began with Moses and all the Prophets and explained everything written in the Scriptures concerning Himself! Invited inside for evening supper, Jesus took bread, gave thanks, broke it, and gave it to them. Immediately their eyes were opened and they recognized Him! Exclaiming, 'Were not our hearts burning within us while He talked with us on the road and opened the Scriptures to us?' they hurried right back to Jerusalem announcing: 'It is true! The Lord has risen!'",
+        "keyLesson": "Every part of the Bible points to Jesus—the Messiah who suffered before entering glory—and walking with Him sets discouraged hearts ablaze.",
+        "reflection": {
+          "question": "On the road to Emmaus (Luke 24:26–32), what caused the two disciples' hearts to burn within them before recognizing Jesus at the table?",
+          "choices": [
+            "Running uphill for seven miles without water",
+            "Jesus opening Moses and all the Prophets to explain everything in the Scriptures concerning Himself",
+            "Sitting beside a roaring fireplace at the inn"
+          ],
+          "correctIndex": 1,
+          "explanation": "In Luke 24:27, 32, Jesus explained everything in Moses and all the Prophets concerning Himself, making their hearts burn within them before opening their eyes as He broke the bread."
+        }
+      },
+      "items": [
+        {
+          "id": "emmaus-scroll",
+          "name": "Prophets & Messiah Study Scroll",
+          "aliases": [
+            "scroll",
+            "moses",
+            "prophets",
+            "bread"
+          ],
+          "description": "Parchment notes from the Emmaus inn table tracing how Moses, Psalms, and the Prophets foretold the risen Christ.",
+          "portable": true,
+          "readText": "Paraphrase of Luke 24:27, 44: 'Everything written about Me in the Law of Moses, the Prophets, and the Psalms must be fulfilled!'",
+          "verse": "Luke 24:27, 44"
+        }
+      ],
+      "characters": [
+        {
+          "id": "cleopas",
+          "name": "Cleopas",
+          "aliases": [
+            "cleopas",
+            "disciple",
+            "traveler"
+          ],
+          "role": "Eyewitness on the Emmaus Road",
+          "description": "Tying his cloak to rush back to Jerusalem, beaming beside the warm broken bread on the supper table.",
+          "greeting": "He is risen indeed! We thought our hope had died on Friday, yet Jesus Himself walked beside us opening the Scriptures until our hearts burned within us!",
+          "greetingVerse": "Luke 24:32–34",
+          "fallback": "Cleopas gestures to the table: 'Ask me about our walk on the road, what Jesus taught from Moses and the Prophets, or how we recognized Him!'",
+          "qa": [
+            {
+              "topic": "scriptures",
+              "sampleQuestion": "What did Jesus teach you from Moses and the Prophets on the road?",
+              "keywords": [
+                "scriptures",
+                "moses",
+                "prophets",
+                "suffer",
+                "glory",
+                "bible",
+                "burning",
+                "heart",
+                "sad"
+              ],
+              "answer": "When we told Him how crushed we were by the crucifixion, He asked, 'Did not the Messiah have to suffer these things and then enter His glory?' Starting with Moses and all the Prophets, He showed how the entire Bible points to Himself—setting our hearts on fire!",
+              "verse": "Luke 24:25–27, 32",
+              "lesson": "The cross was never an accident—all Scripture reveals God's plan for the Messiah to save through suffering and rise in glory."
+            },
+            {
+              "topic": "bread",
+              "sampleQuestion": "How were your eyes opened to recognize Jesus?",
+              "keywords": [
+                "bread",
+                "broke",
+                "eyes",
+                "opened",
+                "recognize",
+                "table",
+                "stay",
+                "supper"
+              ],
+              "answer": "We urged Him, 'Stay with us, for evening is falling.' At the table He took bread, blessed it, broke it, and handed it to us—and right then our eyes were opened and we saw it was Jesus!",
+              "verse": "Luke 24:29–31, 35",
+              "lesson": "Inviting Jesus to dwell with us opens our spiritual eyes to recognize His living presence."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bethany",
+      "name": "Bethany — Mount of Olives & Lazarus's Tomb",
+      "region": "Judea",
+      "coords": {
+        "x": 2,
+        "y": 3
+      },
+      "description": "Olive groves shade the hillside village of Bethany just east of Jerusalem. Near Martha and Mary's welcoming courtyard—still fragrant with costly nard perfume—stands an open rock-cut tomb with its stone rolled away! Roads lead WEST over the Mount of Olives into Jerusalem and EAST down the canyon road to Jericho.",
+      "roleNotes": {
+        "disciple": "As a Disciple, Mary sitting attentively at Jesus' feet reminds you that listening to His word is the 'one thing needed.'",
+        "stranger": "As a Stranger, meeting a man who walked out of his own grave after four days leaves you breathless at Jesus' power!",
+        "healed": "As One Healed, seeing Jesus weep openly beside His friends' grief before raising Lazarus moves you deeply—He shares our tears!",
+        "pharisee": "As a Pharisee, you know Jewish mourning lasts past day three—raising Lazarus on the fourth day proves undeniable divine creation power!",
+        "shepherd": "As a Shepherd, watching pilgrims wave branches for the humble King riding a donkey colt delights your heart."
+      },
+      "exits": {
+        "west": "jerusalem",
+        "east": "jericho"
+      },
+      "story": {
+        "title": "Mary & Martha, Costly Perfume & Raising Lazarus",
+        "books": [
+          "Matthew",
+          "Mark",
+          "Luke",
+          "John"
+        ],
+        "verses": "Luke 10:38–42; John 11:1–44; John 12:1–8; Mark 14:3–9; Matthew 21:1–9",
+        "paraphrase": "In Bethany lived three siblings Jesus dearly loved: Martha, Mary, and Lazarus. Earlier, while Martha worried over many serving tasks, Mary sat at the Lord's feet listening to His word—choosing the 'one thing needed' (Luke 10:42). Later, when Lazarus died and lay in the tomb four days, grieving Martha met Jesus and heard His mighty declaration: 'I am the resurrection and the life. The one who believes in Me will live, even though they die!' Moved to tears alongside Mary ('Jesus wept,' John 11:35), Jesus ordered the tomb stone removed, prayed to the Father, and called in a loud voice: 'Lazarus, come out!' Out walked the dead man alive! Days before Passover, Mary poured a pound of pure nard on Jesus' feet (and head), filling the whole house with fragrance as Jesus prepared to ride a humble colt over the Mount of Olives into Jerusalem amid cries of 'Hosanna to the Son of David!'",
+        "keyLesson": "Jesus weeps with us in our grief, invites us to treasure His word above anxious busyness, and is Himself the Resurrection and the Life.",
+        "reflection": {
+          "question": "Before calling Lazarus out of the tomb after four days in Bethany (John 11:25–26), what 'I AM' statement did Jesus declare to Martha?",
+          "choices": [
+            "'I am the resurrection and the life. The one who believes in Me will live, even though they die'",
+            "'I am building a stone fortress on the Mount of Olives'",
+            "'I am waiting until the end of time to help you'"
+          ],
+          "correctIndex": 0,
+          "explanation": "In John 11:25–26, Jesus revealed that resurrection isn't merely a future event—He Himself is 'the resurrection and the life,' conquering death for all who believe in Him."
+        }
+      },
+      "items": [
+        {
+          "id": "olive-palm-branch",
+          "name": "Mount of Olives Palm & Olive Branch",
+          "aliases": [
+            "branch",
+            "palm",
+            "olive"
+          ],
+          "description": "A green branch waved along the Bethany ridge as crowds shouted, 'Hosanna to the Son of David! Blessed is He who comes in the name of the Lord!'",
+          "portable": true,
+          "verse": "Matthew 21:8–9; John 12:13"
+        }
+      ],
+      "characters": [
+        {
+          "id": "martha-bethany",
+          "name": "Martha of Bethany",
+          "aliases": [
+            "martha",
+            "sister"
+          ],
+          "role": "Confessor of Faith & Hostess",
+          "description": "Welcoming travelers with peaceful grace, pointing with awe toward the empty tomb where her brother lay four days.",
+          "greeting": "Welcome to Bethany! Jesus taught me both to lay down anxious worry at His feet—and to trust Him even in front of a sealed grave!",
+          "greetingVerse": "Luke 10:41–42; John 11:25–27",
+          "fallback": "Martha smiles warmly: 'Ask me about overcoming worry while serving, or what Jesus declared to me before raising my brother Lazarus!'",
+          "qa": [
+            {
+              "topic": "resurrection",
+              "sampleQuestion": "What did Jesus tell you when Lazarus had been in the tomb four days?",
+              "keywords": [
+                "lazarus",
+                "resurrection",
+                "life",
+                "four days",
+                "tomb",
+                "dead",
+                "believe",
+                "live",
+                " wept",
+                "tears"
+              ],
+              "answer": "I told Him, 'Lord, if You had been here, my brother would not have died!' When I said I knew Lazarus would rise at the last day, Jesus looked at me and said: 'I am the resurrection and the life. The one who believes in Me will live, even though they die; and whoever lives by believing in Me will never die. Do you believe this?' I answered, 'Yes, Lord! I believe that You are the Messiah, the Son of God!' Then Jesus wept with us, ordered the stone rolled away, and shouted, 'Lazarus, come out!'",
+              "verse": "John 11:21–27, 35, 43–44",
+              "lesson": "Jesus both shares our tears of sorrow ('Jesus wept') and holds sovereign victory over life and death."
+            },
+            {
+              "topic": "worry",
+              "sampleQuestion": "What did Jesus teach you when you felt overwhelmed by serving?",
+              "keywords": [
+                "worry",
+                "worried",
+                "serving",
+                "mary",
+                "kitchen",
+                "one thing",
+                "distracted"
+              ],
+              "answer": "When I complained that Mary sat listening while I worked alone, Jesus said tenderly: 'Martha, Martha, you are worried and upset about many things, but few things are needed—or indeed only one. Mary has chosen what is better, and it will not be taken away from her.'",
+              "verse": "Luke 10:40–42",
+              "lesson": "Sitting at Jesus' feet to hear His word must always come before frantic busyness."
+            }
+          ]
+        },
+        {
+          "id": "lazarus",
+          "name": "Lazarus of Bethany",
+          "aliases": [
+            "lazarus",
+            "brother"
+          ],
+          "role": "Living Witness Raised After Four Days",
+          "description": "Healthy, smiling, and very much alive at the supper table, greeting crowds who traveled from Jerusalem just to see him!",
+          "greeting": "Yes, touch my hand—I am truly alive! Four days wrapped in linen inside that dark cave, until the voice of Jesus called me out by name!",
+          "greetingVerse": "John 11:43–44; John 12:9",
+          "fallback": "Lazarus laughs joyfully: 'Ask me what happened at the tomb or how my sister Mary honored Jesus at our dinner!'",
+          "qa": [
+            {
+              "topic": "come out",
+              "sampleQuestion": "What happened when Jesus called your name outside the tomb?",
+              "keywords": [
+                "tomb",
+                "grave",
+                "linen",
+                "unbind",
+                "free",
+                "voice",
+                "name",
+                "four",
+                "miracle"
+              ],
+              "answer": "Death itself cannot ignore the voice of Jesus! When He cried out, 'Lazarus, come out!' life surged back into me at once. I walked out still wrapped in burial strips, and Jesus told our friends: 'Take off the grave clothes and let him go!'",
+              "verse": "John 11:43–44",
+              "lesson": "Jesus calls dead hearts to life by name and sets us free from everything that bound us."
+            },
+            {
+              "topic": "perfume",
+              "sampleQuestion": "How did Mary show her gratitude at the Bethany supper?",
+              "keywords": [
+                "mary",
+                "perfume",
+                "nard",
+                "alabaster",
+                "feet",
+                "hair",
+                "judas",
+                "waste",
+                "burial"
+              ],
+              "answer": "At our dinner given in Jesus' honor, Mary took a pound of pure nard worth a year's wages, poured it out, and wiped Jesus' feet with her hair until the whole house was filled with fragrance! When Judas grumbled about the cost, Jesus defended her loving gift as preparation for His burial.",
+              "verse": "John 12:2–8; Mark 14:3–9",
+              "lesson": "Extravagant gratitude poured out on Jesus is never wasted—its fragrance fills the whole world."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jericho",
+      "name": "Jericho — Sycamore Road & Palm Gate",
+      "region": "Jordan Plain",
+      "coords": {
+        "x": 3,
+        "y": 3
+      },
+      "description": "Date palms sway in the warm breeze of oasis Jericho. Beside the dusty city gate lies a blind beggar's discarded wool cloak, while down the street a spreading sycamore-fig tree shades Zacchaeus's courtyard! Roads climb WEST up the rugged pass to Bethany and run NORTH along the Jordan River.",
+      "roleNotes": {
+        "disciple": "As a Disciple, seeing healed Bartimaeus immediately follow Jesus up the road inspires your own faithfulness.",
+        "stranger": "As a Stranger, hearing the Good Samaritan story set on this very road shows neighbor-love crosses every border!",
+        "healed": "As One Healed, Bartimaeus's shout—'Son of David, have mercy on me!'—sounds just like your own cry of faith!",
+        "pharisee": "As a Pharisee, watching despised tax collector Zacchaeus joyfully repay fourfold challenges every prejudice about who can be saved!",
+        "shepherd": "As a Shepherd, knowing Jesus seeks and saves one lost person like a shepherd finding one lost sheep warms your heart."
+      },
+      "exits": {
+        "west": "bethany",
+        "north": "jordan-river"
+      },
+      "story": {
+        "title": "Blind Bartimaeus, Zacchaeus & The Good Samaritan Road",
+        "books": [
+          "Matthew",
+          "Mark",
+          "Luke"
+        ],
+        "verses": "Matthew 20:29–34; Mark 10:46–52; Luke 10:25–37; Luke 18:35–19:10",
+        "paraphrase": "Jericho sits at the bottom of the steep canyon road from Jerusalem—the setting of Jesus' Parable of the Good Samaritan, where a merciful Samaritan cared for a wounded traveler passed by others, teaching us to 'Go and do likewise' (Luke 10:37). Outside Jericho, blind Bartimaeus (and his companion, Matthew 20:30) cried out, 'Lord, Son of David, have mercy on us!' Refusing to be silenced by the crowd, he threw aside his cloak when Jesus called, asked to see, and received sight through faith, following Jesus with praise! Inside Jericho, wealthy chief tax collector Zacchaeus climbed a sycamore-fig tree because he was short. Looking up, Jesus called him down to stay at his house! Moved by grace to give half his wealth to the poor and repay anyone cheated fourfold, Zacchaeus heard Jesus proclaim: 'Today salvation has come to this house... For the Son of Man came to seek and to save the lost.'",
+        "keyLesson": "Jesus stops for persistent cries of mercy, seeks and saves the lost by grace, and calls us to show neighborly mercy to all.",
+        "reflection": {
+          "question": "In Jericho (Luke 19:5–10), what transformed Zacchaeus from a greedy tax collector into a generous giver to the poor?",
+          "choices": [
+            "Strict threats from the town council",
+            "Jesus looking up into the sycamore tree, calling him by name, and welcoming him with saving grace",
+            "Falling out of the sycamore branches"
+          ],
+          "correctIndex": 1,
+          "explanation": "In Luke 19:5–10, Jesus sought Zacchaeus out personally with grace before Zacchaeus ever changed—and that grace transformed his heart, proving 'the Son of Man came to seek and to save the lost.'"
+        }
+      },
+      "items": [
+        {
+          "id": "sycamore-fig",
+          "name": "Sycamore-Fig Leaf & Branch",
+          "aliases": [
+            "sycamore",
+            "tree",
+            "leaf",
+            "fig"
+          ],
+          "description": "A broad green leaf from the low-branching sycamore tree Zacchaeus climbed to catch sight of Jesus.",
+          "portable": true,
+          "verse": "Luke 19:4"
+        }
+      ],
+      "characters": [
+        {
+          "id": "zacchaeus",
+          "name": "Zacchaeus",
+          "aliases": [
+            "zacchaeus",
+            "tax collector",
+            "collector"
+          ],
+          "role": "Transformed Chief Tax Collector",
+          "description": "Short in stature but towering in newfound joy as he hands bags of silver to Jericho's poor.",
+          "greeting": "Come in! Today salvation came to my house—Jesus looked right up into that sycamore tree, knew my name, and came home with me!",
+          "greetingVerse": "Luke 19:5, 9",
+          "fallback": "Zacchaeus beams: 'Ask me why I climbed the tree, how my money changed hands, or what Jesus said about the lost!'",
+          "qa": [
+            {
+              "topic": "lost",
+              "sampleQuestion": "What happened when Jesus stopped beneath your sycamore tree?",
+              "keywords": [
+                "tree",
+                "sycamore",
+                "short",
+                "house",
+                "poor",
+                "half",
+                "four",
+                "lost",
+                "salvation",
+                "money"
+              ],
+              "answer": "Too short to see past the crowd, I climbed the sycamore tree ahead of Him. Jesus looked up and said, 'Zacchaeus, come down immediately. I must stay at your house today!' His kindness broke my greed—I pledged half my goods to the poor and fourfold repayment to anyone I cheated, and Jesus declared: 'For the Son of Man came to seek and to save the lost!'",
+              "verse": "Luke 19:3–10",
+              "lesson": "Grace reaches out to sinners first and produces joyful, practical repentance."
+            }
+          ]
+        },
+        {
+          "id": "bartimaeus",
+          "name": "Bartimaeus",
+          "aliases": [
+            "bartimaeus",
+            "blind",
+            "beggar",
+            "neighbor",
+            "samaritan"
+          ],
+          "role": "Healed Beggar & Jericho Road Witness",
+          "description": "Gazing brightly at the sunlit hills after years of darkness beside the Jericho highway.",
+          "greeting": "I was blind, and now I see! Neither the noisy crowd nor years of begging could keep Jesus' compassion from reaching me on this Jericho road!",
+          "greetingVerse": "Mark 10:47–52; Matthew 20:34",
+          "fallback": "Bartimaeus smiles warmly: 'Ask me how Jesus healed my eyes, or about the Good Samaritan story told about this very road!'",
+          "qa": [
+            {
+              "topic": "mercy",
+              "sampleQuestion": "How did you receive your sight when the crowd told you to be quiet?",
+              "keywords": [
+                "blind",
+                "see",
+                "sight",
+                "mercy",
+                "son of david",
+                "quiet",
+                "crowd",
+                "cloak",
+                "faith"
+              ],
+              "answer": "The louder people scolded us to hush, the louder I cried, 'Son of David, have mercy on me!' Moved with compassion, Jesus stopped, called me forward, asked 'What do you want Me to do for you?', touched our eyes, and said, 'Your faith has healed you!' Immediately I saw and followed Him!",
+              "verse": "Mark 10:48–52; Matthew 20:30–34; Luke 18:39–43",
+              "lesson": "Bold, humble faith cries out to Jesus for mercy and follows Him gratefully."
+            },
+            {
+              "topic": "neighbor",
+              "sampleQuestion": "What did Jesus teach in the Parable of the Good Samaritan about this road?",
+              "keywords": [
+                "neighbor",
+                "samaritan",
+                "robbers",
+                "priest",
+                "levite",
+                "parable",
+                "road"
+              ],
+              "answer": "When a legal expert asked 'Who is my neighbor?', Jesus described a man robbed and beaten on this Jericho road. A priest and Levite walked past, but a Samaritan showed mercy—binding his wounds and paying for his care at an inn. True love doesn't ask where mercy stops; it goes and shows mercy to anyone in need!",
+              "verse": "Luke 10:29–37",
+              "lesson": "Loving our neighbor means crossing cultural boundaries with active, compassionate help."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sychar",
+      "name": "Sychar in Samaria — Jacob's Ancient Well",
+      "region": "Samaria",
+      "coords": {
+        "x": 1,
+        "y": 2
+      },
+      "description": "Under the bright midday sun at the foot of Mount Gerizim in Samaria sits Jacob's deep stone well. Beside its rim stands an abandoned clay water jar—left behind by a joyful woman rushing into town to tell everyone she met the Messiah! The central hill road runs SOUTH to Jerusalem and NORTH into Galilee at Nain.",
+      "roleNotes": {
+        "disciple": "As a Disciple, hearing Jesus say 'My food is to do the will of Him who sent Me' lifts your eyes to the spiritual harvest all around!",
+        "stranger": "As a Stranger, watching Jesus cross deep ethnic barriers in Samaria proves no outsider is excluded from God's family!",
+        "healed": "As One Healed, seeing a lonely, ashamed outcast at noon become a bold town evangelist fills your heart with joy.",
+        "pharisee": "As a Pharisee, you know Jews normally avoid Samaritans—yet Jesus teaches that true worshipers worship the Father in the Spirit and in truth!",
+        "shepherd": "As a Shepherd, fresh 'living water' bubbling up within sounds sweeter than any desert spring!"
+      },
+      "exits": {
+        "south": "jerusalem",
+        "north": "nain"
+      },
+      "story": {
+        "title": "The Woman at the Well & Living Water",
+        "books": [
+          "John"
+        ],
+        "verses": "John 4:1–42",
+        "paraphrase": "Leaving Judea for Galilee, Jesus 'had to go through Samaria' and sat wearily by Jacob's well at noon. When a Samaritan woman came alone to draw water, Jesus surprised her by asking for a drink—crossing sharp cultural and gender barriers. He told her: 'If you knew the gift of God and who it is that asks you for a drink, you would have asked Him and He would have given you living water... Whoever drinks the water I give them will never thirst. Indeed, the water I give them will become in them a spring of water welling up to eternal life!' Gently revealing He knew all about her five broken marriages without condemning her, Jesus taught that true worshipers worship the Father not merely on one mountain, 'but in the Spirit and in truth.' When she spoke of the coming Messiah, Jesus declared plainly: 'I, the one speaking to you—I am He!' Leaving her water jar, she told the whole town, and many Samaritans believed, declaring: 'We know that this man really is the Savior of the world!'",
+        "keyLesson": "Jesus crosses every barrier to meet thirsty souls with grace, offering Living Water—eternal life in the Spirit—and calling us to worship God in spirit and truth.",
+        "reflection": {
+          "question": "At Jacob's Well in Samaria (John 4:13–14, 24), what did Jesus offer the Samaritan woman, and how did He say true worshipers worship the Father?",
+          "choices": [
+            "A new rope bucket, and worshiping only on Mount Gerizim",
+            "Living water welling up to eternal life, and worshiping the Father in the Spirit and in truth",
+            "Silver coins to move to Capernaum"
+          ],
+          "correctIndex": 1,
+          "explanation": "In John 4:14, 24, Jesus promised living water becoming an inner spring of eternal life, and taught that God seeks worshipers who worship 'in the Spirit and in truth.'"
+        }
+      },
+      "items": [
+        {
+          "id": "left-water-jar",
+          "name": "Forgotten Clay Water Jar",
+          "aliases": [
+            "jar",
+            "water jar",
+            "pitcher",
+            "well"
+          ],
+          "description": "The heavy clay pitcher left right beside Jacob's Well when the Samaritan woman ran into Sychar brimming with Living Water!",
+          "portable": false,
+          "verse": "John 4:28"
+        }
+      ],
+      "characters": [
+        {
+          "id": "samaritan-woman",
+          "name": "Photini (Woman of Samaria)",
+          "aliases": [
+            "woman",
+            "samaritan",
+            "photini"
+          ],
+          "role": "Witness of Living Water",
+          "description": "Returning from town surrounded by eager neighbors coming out to hear Jesus for themselves.",
+          "greeting": "Come, see a man who told me everything I ever did—yet spoke to me with kindness instead of scorn! Could this not be the Messiah, the Savior of the world?",
+          "greetingVerse": "John 4:29, 42",
+          "fallback": "She gestures to the deep stone well: 'Ask me about the living water Jesus promised, true worship in Spirit and truth, or why I left my water jar behind!'",
+          "qa": [
+            {
+              "topic": "living water",
+              "sampleQuestion": "What is the 'living water' Jesus offered you at the well?",
+              "keywords": [
+                "water",
+                "living",
+                "thirst",
+                "thirsty",
+                "spring",
+                "well",
+                "drink",
+                "eternal"
+              ],
+              "answer": "I came at hot noon to avoid people's stares, drawing water that only leaves you thirsty again tomorrow. Jesus told me: 'Everyone who drinks this well water will be thirsty again, but whoever drinks the water I give them will never thirst—it will become in them a spring of water welling up to eternal life!'",
+              "verse": "John 4:10, 13–14",
+              "lesson": "Earthly things leave souls thirsty again and again; only Jesus satisfies our deepest spiritual thirst forever."
+            },
+            {
+              "topic": "worship",
+              "sampleQuestion": "What did Jesus say about where and how we should worship God, and who He is?",
+              "keywords": [
+                "worship",
+                "spirit",
+                "truth",
+                "mountain",
+                "messiah",
+                "christ",
+                "savior",
+                "jar"
+              ],
+              "answer": "When I asked whether our Samaritan mountain or Jerusalem is the right place to worship, Jesus said: 'God is spirit, and His worshipers must worship in the Spirit and in truth!' And when I said I knew Messiah is coming to explain everything, Jesus looked right at me and said, 'I, the one speaking to you—I am He!' I dropped my jar and told the whole town!",
+              "verse": "John 4:20–29",
+              "lesson": "Jesus openly revealed His Messianic identity to a Samaritan woman, showing God seeks sincere hearts everywhere."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jordan-river",
+      "name": "Jordan River — Wilderness Reed Crossing",
+      "region": "Jordan Valley",
+      "coords": {
+        "x": 3,
+        "y": 1
+      },
+      "description": "Clear green waters rush over smooth stones between tamarisk reeds along the Jordan River! Here John the Baptist called crowds to repentance, pointed at Jesus crying 'Look, the Lamb of God, who takes away the sin of the world!' and baptized Jesus as heaven opened. Trails run NORTH to Bethsaida, WEST to the Sea of Galilee, and SOUTH down the valley to Jericho.",
+      "roleNotes": {
+        "disciple": "As a Disciple, you remember Andrew and John first started following Jesus right here after hearing John call Him the Lamb of God!",
+        "stranger": "As a Stranger, hearing Jesus called 'the Lamb of God who takes away the sin of the WORLD' tells you nobody is left out!",
+        "healed": "As One Healed, stepping by the cleansing waters reminds you how sweet a washed, forgiven conscience feels.",
+        "pharisee": "As a Pharisee, John's warning—not to rely merely on calling Abraham our father without fruits of repentance—pierces deeply!",
+        "shepherd": "As a Shepherd, calling Jesus 'the Lamb of God' immediately pictures a spotless Passover lamb given to save the flock!"
+      },
+      "exits": {
+        "north": "bethsaida",
+        "west": "sea-of-galilee",
+        "south": "jericho"
+      },
+      "story": {
+        "title": "Behold the Lamb of God & The Baptism of Jesus",
+        "books": [
+          "Matthew",
+          "Mark",
+          "Luke",
+          "John"
+        ],
+        "verses": "Matthew 3:1–17; Mark 1:2–11; Luke 3:2–22; John 1:19–42",
+        "paraphrase": "Along the Jordan River, John the Baptist fulfilled Isaiah's voice in the wilderness: 'Prepare the way for the Lord!' Preaching repentance shown by practical sharing and honesty (Luke 3:10–14), John declared One far mightier was coming who would baptize with the Holy Spirit. When Jesus came to be baptized 'to fulfill all righteousness' (Matthew 3:15), heaven opened, the Holy Spirit descended on Him like a dove, and the Father's voice proclaimed: 'This is My Son, whom I love; with Him I am well pleased!' Seeing Jesus walk by the next day, John exclaimed: 'Look, the Lamb of God, who takes away the sin of the world!' Hearing this, two of John's disciples—including Andrew—followed Jesus, heard His warm invitation 'Come, and you will see,' and Andrew immediately ran to bring his brother Simon Peter to the Messiah!",
+        "keyLesson": "Revealed at the Jordan by Father and Spirit, Jesus is both God's beloved Son and the spotless Lamb of God who takes away the sin of the world.",
+        "reflection": {
+          "question": "In John 1:29 at the Jordan River, what title did John the Baptist proclaim when he saw Jesus coming toward him?",
+          "choices": [
+            "'Look, the General of Rome!'",
+            "'Look, the Lamb of God, who takes away the sin of the world!'",
+            "'Look, the Chief Tax Collector of Galilee!'"
+          ],
+          "correctIndex": 1,
+          "explanation": "In John 1:29, John the Baptist identified Jesus' saving sacrifice right at the start of His ministry: 'Look, the Lamb of God, who takes away the sin of the world!'"
+        }
+      },
+      "items": [
+        {
+          "id": "jordan-stone",
+          "name": "Polished Jordan River Pebble",
+          "aliases": [
+            "stone",
+            "pebble",
+            "rock"
+          ],
+          "description": "A smooth river stone reminding travelers to bear genuine fruit in keeping with repentance.",
+          "portable": true,
+          "verse": "Matthew 3:8–9; Luke 3:8"
+        }
+      ],
+      "characters": [
+        {
+          "id": "john-baptist",
+          "name": "John the Baptist",
+          "aliases": [
+            "john",
+            "baptist",
+            "prophet"
+          ],
+          "role": "Forerunner & Herald of the Lamb",
+          "description": "Standing in camel-hair garments along the rushing ford, pointing everyone away from himself toward Jesus.",
+          "greeting": "He must become greater; I must become less! Look to Jesus—the beloved Son of God and the Lamb who takes away the sin of the world!",
+          "greetingVerse": "John 1:29; John 3:30",
+          "fallback": "John points across the water: 'Ask me about the Lamb of God, what happened when heaven opened at Jesus' baptism, or what true repentance looks like.'",
+          "qa": [
+            {
+              "topic": "lamb",
+              "sampleQuestion": "Why did you call Jesus 'the Lamb of God'?",
+              "keywords": [
+                "lamb",
+                "sin",
+                "world",
+                "passover",
+                "takes away",
+                "sacrifice",
+                "andrew"
+              ],
+              "answer": "When I saw Jesus coming toward me, God showed me clearly who He is: 'Look, the Lamb of God, who takes away the sin of the world!' Just as Passover lamb's blood spared households in Egypt, Jesus came to bear away sin once for all—and hearing that, my own disciples ran to follow Him!",
+              "verse": "John 1:29, 35–37",
+              "lesson": "John's highest joy was pointing seekers directly to Jesus as Savior."
+            },
+            {
+              "topic": "baptism",
+              "sampleQuestion": "Why did sinless Jesus get baptized, and what happened?",
+              "keywords": [
+                "baptized",
+                "baptism",
+                "righteousness",
+                "dove",
+                "heaven",
+                "voice",
+                "beloved",
+                "son",
+                "spirit",
+                "repent"
+              ],
+              "answer": "I tried to deter Him, saying, 'I need to be baptized by You!' Yet Jesus replied, 'Let it be so now; it is proper for us to do this to fulfill all righteousness'—identifying Himself humbly with the sinners He came to rescue. As He came up from the water praying, heaven opened, the Spirit descended like a dove upon Him, and the Father's voice said: 'This is My Son, whom I love; with Him I am well pleased!'",
+              "verse": "Matthew 3:13–17; Mark 1:9–11; Luke 3:21–22",
+              "lesson": "Father, Son, and Holy Spirit shone together at the Jordan as Jesus stepped into His saving mission."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sea-of-galilee",
+      "name": "Sea of Galilee — Fishing Boat on Deep Waters",
+      "region": "Galilee",
+      "coords": {
+        "x": 2,
+        "y": 1
+      },
+      "description": "You stand on the wet cedar planks of a Galilean fishing boat rocking gently on mirror-calm blue water! Here Jesus stilled a howling squall with 'Quiet! Be still!', walked across storm-tossed waves at dawn saying 'Take courage! It is I,' and shared a charcoal breakfast on shore after rising! Routes lead NORTH to Capernaum, WEST to Nain, and EAST to the Jordan River.",
+      "roleNotes": {
+        "disciple": "As a Disciple, Peter sinking only when he looked at the wind instead of Jesus teaches you to keep your eyes fixed on the Lord!",
+        "stranger": "As a Stranger, hearing seasoned sailors marvel that wind and waves obey a Man's voice reveals He is Creator!",
+        "healed": "As One Healed, Jesus reaching out immediately to catch sinking Peter assures you He never lets weak faith drown.",
+        "pharisee": "As a Pharisee, you know Job 9:8 & Psalm 107:29 say God alone treads on the waves of the sea and stills the storm!",
+        "shepherd": "As a Shepherd, hearing the risen Jesus tell Peter 'Feed My lambs... Take care of My sheep' by the shore moves your soul."
+      },
+      "exits": {
+        "north": "capernaum",
+        "west": "nain",
+        "east": "jordan-river"
+      },
+      "story": {
+        "title": "Calming the Storm, Walking on Water & Shore Restoration",
+        "books": [
+          "Matthew",
+          "Mark",
+          "Luke",
+          "John"
+        ],
+        "verses": "Luke 5:1–11; Mark 4:35–41; Matthew 14:22–33; John 21:1–17",
+        "paraphrase": "The Sea of Galilee witnessed unforgettable lessons in faith across all four Gospels. After a miraculous catch of fish at Jesus' word, Simon Peter, James, and John left everything to fish for people (Luke 5:10–11). Caught in a fierce evening squall while Jesus slept on a stern cushion, terrified disciples woke Him—and He rebuked the wind and waves with 'Quiet! Be still!' leaving them in awe (Mark 4:39–41). Another night, battling headwinds far from land, they saw Jesus walking on the lake! Saying 'Take courage! It is I. Don't be afraid,' He invited Peter to come on the water. When Peter looked at the wind and began to sink crying 'Lord, save me!', Jesus immediately caught him—and in the boat everyone worshiped Him saying, 'Truly You are the Son of God!' (Matthew 14:27–33). Here too, after His resurrection, Jesus cooked fish over a charcoal fire and gently restored Peter three times: 'Do you love Me?... Feed My sheep' (John 21:15–17).",
+        "keyLesson": "Jesus rules wind and sea as the Son of God, catches us immediately when we cry 'Lord, save me!', and lovingly restores us when we stumble.",
+        "reflection": {
+          "question": "In Matthew 14:29–31 on the Sea of Galilee, why did Peter begin to sink while walking on the water toward Jesus, and what happened when he cried 'Lord, save me!'?",
+          "choices": [
+            "His sandals were too heavy, so he swam back to shore alone",
+            "He saw the wind and became afraid, and immediately Jesus reached out His hand and caught him",
+            "Jesus waited an hour before helping him into the boat"
+          ],
+          "correctIndex": 1,
+          "explanation": "In Matthew 14:30–31, Peter sank when his focus shifted from Jesus to the fearful wind—yet the instant he cried 'Lord, save me!', Jesus 'immediately reached out His hand and caught him.'"
+        }
+      },
+      "items": [
+        {
+          "id": "mended-net",
+          "name": "Stone Fishing Net Sinker",
+          "aliases": [
+            "net",
+            "sinker",
+            "weight",
+            "fish"
+          ],
+          "description": "A carved basalt net weight reminding fishermen of Jesus' call: 'Come, follow Me, and I will send you out to fish for people.'",
+          "portable": true,
+          "verse": "Matthew 4:19; Mark 1:17; Luke 5:10"
+        }
+      ],
+      "characters": [
+        {
+          "id": "peter-boat",
+          "name": "Simon Peter",
+          "aliases": [
+            "peter",
+            "simon",
+            "fisherman",
+            "sailor"
+          ],
+          "role": "Fisherman & Restored Apostle",
+          "description": "Dripping wet cloak over his shoulders, gripping the boat's gunwale with a humble, grateful smile.",
+          "greeting": "Don't look at the waves—keep your eyes on Jesus! On this lake I saw Him still a storm with two words, catch me when I sank on the water, and forgive my three denials around a warm breakfast fire!",
+          "greetingVerse": "Matthew 14:30–31; John 21:15–17",
+          "fallback": "Peter smiles warmly: 'Ask me about walking on the water, Jesus calming the storm, or how He restored me by the charcoal fire!'",
+          "qa": [
+            {
+              "topic": "water",
+              "sampleQuestion": "What happened when you stepped out of the boat onto the waves?",
+              "keywords": [
+                "walk",
+                "walking",
+                "water",
+                "waves",
+                "sink",
+                "sinking",
+                "wind",
+                "save",
+                "courage",
+                "son of god"
+              ],
+              "answer": "Before dawn Jesus came walking across the choppy lake saying, 'Take courage! It is I. Don't be afraid!' I blurted out, 'Lord, if it's You, tell me to come to You on the water.' 'Come,' He said! As long as I looked at Jesus, I actually walked on the water! When I looked at the howling wind, terror hit and I sank, shouting the shortest prayer in the world: 'Lord, save me!' Immediately Jesus reached out and caught me—and in the boat we all worshiped Him: 'Truly You are the Son of God!'",
+              "verse": "Matthew 14:25–33",
+              "lesson": "Faith walks steadily when fixed on Jesus, and even faltering faith is rescued immediately when we cry to Him."
+            },
+            {
+              "topic": "storm",
+              "sampleQuestion": "How did Jesus calm the storm, and how did He restore you after the resurrection?",
+              "keywords": [
+                "storm",
+                "quiet",
+                "still",
+                "sleep",
+                "cushion",
+                "fire",
+                "charcoal",
+                "love",
+                "sheep",
+                "feed",
+                "restore"
+              ],
+              "answer": "When waves swamped our boat, Jesus rose from the stern cushion and commanded, 'Quiet! Be still!' turning the raging sea to glass! And after His resurrection, even though I had denied knowing Him three times around a fire, Jesus cooked us breakfast on the beach and asked me gently three times, 'Simon son of John, do you love Me?'—commissioning me anew: 'Feed My sheep!'",
+              "verse": "Mark 4:38–41; John 21:9, 15–17",
+              "lesson": "Failure is never final with Jesus—His grace restores repentant followers to loving service."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nain",
+      "name": "Nain — Southern Galilee Town Gate",
+      "region": "Galilee",
+      "coords": {
+        "x": 1,
+        "y": 1
+      },
+      "description": "Beneath the stone arch of Nain's town gate on Hill Moreh, weeping has turned into joyful celebration as a widow embraces her newly raised only son! Roads lead WEST to Nazareth, EAST to the Sea of Galilee, and SOUTH into Samaria toward Sychar.",
+      "roleNotes": {
+        "disciple": "As a Disciple, seeing Jesus touch a funeral bier unasked shows His Kingdom brings life wherever death reigned.",
+        "stranger": "As a Stranger, hearing the whole town cry 'God has come to help His people!' shows Jesus' unmistakable divine mercy.",
+        "healed": "As One Healed, the Lord's tender words—'Don't cry'—echo the exact compassion that healed your own life!",
+        "pharisee": "As a Pharisee, you recall Elijah and Elisha raised widow's sons only through long prayer—yet Jesus raised this boy with a single command of His own authority!",
+        "shepherd": "As a Shepherd, protecting a vulnerable widow who had lost her only support shows God's heart for the defenseless."
+      },
+      "exits": {
+        "west": "nazareth",
+        "east": "sea-of-galilee",
+        "south": "sychar"
+      },
+      "story": {
+        "title": "Compassion at the Gate — Raising the Widow's Son",
+        "books": [
+          "Luke"
+        ],
+        "verses": "Luke 7:11–23",
+        "paraphrase": "Approaching the gate of Nain, Jesus met a funeral procession carrying out the dead only son of a grieving widow. When the Lord saw her, His heart went out to her and He said, 'Don't cry.' Stepping up to touch the open coffin, He commanded: 'Young man, I say to you, get up!' Immediately the dead man sat up and began to talk, and Jesus gave him back to his mother! Awestruck crowds praised God, and when John the Baptist's messengers asked if Jesus was truly the One to come, Jesus pointed to His works fulfilling Isaiah: the blind see, the lame walk, lepers are cleansed, the dead are raised, and good news is proclaimed to the poor.",
+        "keyLesson": "Unprompted, Jesus' heart goes out to the grieving, and His authoritative word conquers death itself.",
+        "reflection": {
+          "question": "At the town gate of Nain (Luke 7:13–15), what moved Jesus to stop the funeral procession and raise the young man?",
+          "choices": [
+            "When the Lord saw the grieving widow, His heart went out to her in tender compassion",
+            "A wealthy official offered gold coins",
+            "The crowd blocked the road to Nazareth"
+          ],
+          "correctIndex": 0,
+          "explanation": "Luke 7:13 emphasizes Jesus' spontaneous mercy: 'When the Lord saw her, His heart went out to her and He said, \"Don't cry,\"' before speaking life to her son."
+        }
+      },
+      "items": [
+        {
+          "id": "gate-memorial-stone",
+          "name": "Carved Gate Stone of Nain",
+          "aliases": [
+            "stone",
+            "gate",
+            "arch"
+          ],
+          "description": "Sun-warmed limestone at the threshold where Jesus met tears with resurrection power.",
+          "portable": false,
+          "verse": "Luke 7:12–15"
+        }
+      ],
+      "characters": [
+        {
+          "id": "widow-nain",
+          "name": "The Widow of Nain",
+          "aliases": [
+            "widow",
+            "mother",
+            "woman"
+          ],
+          "role": "Mother Restored to Joy",
+          "description": "Holding her living son's hand tightly while praising God at the city gate.",
+          "greeting": "God has visited His people! I was too heartbroken even to speak a prayer, yet Jesus saw my tears, told me 'Do not weep,' and gave my only son back alive!",
+          "greetingVerse": "Luke 7:13–16",
+          "fallback": "She smiles through joyful tears: 'Ask me how Jesus raised my son or how He answered John's messengers!'",
+          "qa": [
+            {
+              "topic": "son",
+              "sampleQuestion": "How did Jesus bring your only son back to life?",
+              "keywords": [
+                "son",
+                "dead",
+                "alive",
+                "weep",
+                "cry",
+                "compassion",
+                "coffin",
+                "get up",
+                "john",
+                "signs"
+              ],
+              "answer": "His heart went out to me when He saw me weeping. He touched the bier and commanded, 'Young man, I say to you, get up!' Instantly my boy sat up and spoke, and Jesus gave him back to me—proving to everyone, including John's messengers, that He is the promised Messiah!",
+              "verse": "Luke 7:13–22",
+              "lesson": "Jesus notices unspoken sorrow and holds power over death itself."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nazareth",
+      "name": "Nazareth — Carpenter's Village & Hilltop Synagogue",
+      "region": "Galilee",
+      "coords": {
+        "x": 0,
+        "y": 1
+      },
+      "description": "Terraced homes and olive presses dot the Galilean ridge of Nazareth, where Jesus grew up in wisdom and stature after returning from Egypt. Inside the limestone synagogue rests the unrolled Scroll of Isaiah! Roads run NORTH to Cana and EAST toward Nain and the lake.",
+      "roleNotes": {
+        "disciple": "As a Disciple, hearing Jesus announce Isaiah's Jubilee—good news to the poor and freedom for captives—defines the mission you share!",
+        "stranger": "As a Stranger, hearing Jesus remind Nazareth how God blessed outsiders like Naaman the Syrian encourages your heart!",
+        "healed": "As One Healed, 'recovery of sight for the blind and setting the oppressed free' is your own living testimony!",
+        "pharisee": "As a Pharisee, hearing Jesus roll up Isaiah 61 and say 'Today this Scripture is fulfilled in your hearing' demands a decision!",
+        "shepherd": "As a Shepherd, knowing the King of heaven worked humbly for years here with carpenter's tools honors honest labor."
+      },
+      "exits": {
+        "north": "cana",
+        "east": "nain"
+      },
+      "story": {
+        "title": "Growing Up in Nazareth & Fulfilling Isaiah's Scroll",
+        "books": [
+          "Matthew",
+          "Mark",
+          "Luke"
+        ],
+        "verses": "Matthew 2:23; Luke 2:39–40, 51–52; Luke 4:16–30; Matthew 13:53–58; Mark 6:1–6",
+        "paraphrase": "After returning from Egypt, Joseph and Mary settled in Nazareth—fulfilling what the prophets said, that He would be called a Nazarene (Matthew 2:23)—where Jesus grew in wisdom and stature, and in favor with God and people (Luke 2:52). Beginning His public ministry, Jesus stood in Nazareth's synagogue on the Sabbath and read from the scroll of Isaiah: 'The Spirit of the Lord is on Me, because He has anointed Me to proclaim good news to the poor. He has sent Me to proclaim freedom for the prisoners and recovery of sight for the blind, to set the oppressed free, to proclaim the year of the Lord's favor.' Sitting down, He declared: 'Today this Scripture is fulfilled in your hearing!' Though amazed at His wisdom, neighbors stumbled in unbelief saying, 'Isn't this the carpenter's son?'—and Jesus marveled at their lack of faith.",
+        "keyLesson": "Jesus fulfills Isaiah's promise as the Spirit-anointed Liberator, yet familiarity and pride can blind hearts unless we receive Him in humble faith.",
+        "reflection": {
+          "question": "In Nazareth's synagogue (Luke 4:18–21), what did Jesus declare immediately after reading Isaiah's prophecy of good news for the poor and freedom for captives?",
+          "choices": [
+            "'Wait another five hundred years for this promise'",
+            "'Today this Scripture is fulfilled in your hearing'",
+            "'Only synagogue elders may hear this scroll'"
+          ],
+          "correctIndex": 1,
+          "explanation": "In Luke 4:21, Jesus proclaimed that God's promised Messianic rescue in Isaiah 61 had arrived right then in His own person: 'Today this Scripture is fulfilled in your hearing.'"
+        }
+      },
+      "items": [
+        {
+          "id": "isaiah-scroll",
+          "name": "Scroll of the Prophet Isaiah",
+          "aliases": [
+            "scroll",
+            "isaiah",
+            "parchment"
+          ],
+          "description": "Heavy parchment scroll opened at the synagogue lectern to Isaiah 61.",
+          "portable": false,
+          "readText": "Paraphrase of Luke 4:18–19: 'The Spirit of the Lord is upon Me to proclaim good news to the poor, release to captives, sight to the blind, and the year of the Lord's favor.'",
+          "verse": "Luke 4:18–19"
+        },
+        {
+          "id": "olive-staff",
+          "name": "Galilean Olivewood Staff",
+          "aliases": [
+            "staff",
+            "stick",
+            "walking staff"
+          ],
+          "description": "A smooth carpenter-turned walking staff from Nazareth's workshop.",
+          "portable": true,
+          "verse": "Mark 6:3, 8"
+        }
+      ],
+      "characters": [
+        {
+          "id": "jesus-nazareth",
+          "name": "Jesus of Nazareth",
+          "aliases": [
+            "jesus",
+            "rabbi",
+            "teacher",
+            "carpenter",
+            "lord"
+          ],
+          "role": "Anointed Messiah",
+          "description": "Speaking with gracious authority beside the synagogue lectern where Isaiah's scroll rests.",
+          "greeting": "Today God's promised year of favor has arrived! Come with a humble, trusting heart and receive the good news of freedom and sight.",
+          "greetingVerse": "Luke 4:18–21",
+          "fallback": "Jesus looks kindly at you: 'Ask Me about Isaiah's scroll, good news for the poor, or why hometown familiarity led many here to doubt.'",
+          "qa": [
+            {
+              "topic": "scroll",
+              "sampleQuestion": "What does Isaiah's scroll reveal about why You came?",
+              "keywords": [
+                "scroll",
+                "isaiah",
+                "mission",
+                "poor",
+                "blind",
+                "free",
+                "spirit",
+                "fulfilled"
+              ],
+              "answer": "The Spirit of the Lord anointed Me to bring good news to the poor, freedom to captives, sight to the blind, and relief to the crushed—and today this Scripture is fulfilled as you hear it!",
+              "verse": "Luke 4:18–21",
+              "lesson": "Jesus came to liberate broken lives spiritually and physically."
+            },
+            {
+              "topic": "unbelief",
+              "sampleQuestion": "Why did people in Your own hometown struggle to believe?",
+              "keywords": [
+                "hometown",
+                "nazareth",
+                "unbelief",
+                "doubt",
+                "prophet",
+                "carpenter",
+                "faith"
+              ],
+              "answer": "A prophet is not without honor except in his own town! Because they watched Me grow up by Joseph's workbench, pride kept them from trusting God's power right in front of them.",
+              "verse": "Matthew 13:55–58; Mark 6:3–6; Luke 4:24",
+              "lesson": "Humble faith sees God's glory where proud familiarity sees only the ordinary."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cana",
+      "name": "Cana of Galilee — Festive Wedding Courtyard",
+      "region": "Galilee",
+      "coords": {
+        "x": 0,
+        "y": 0
+      },
+      "description": "Lanterns and vine garlands brighten a joyful village courtyard in Cana of Galilee! Near the doorway stand six massive stone water jars—each holding twenty to thirty gallons—now brimming with the finest Ruby wedding wine! Roads lead SOUTH to Nazareth and EAST to the Mount of Beatitudes.",
+      "roleNotes": {
+        "disciple": "As a Disciple, John 2:11 rings true—seeing this first sign in Cana reveals Jesus' glory and deepens your faith in Him!",
+        "stranger": "As a Stranger, discovering Jesus' very first miracle blessed an ordinary village wedding shows God delights in human joy!",
+        "healed": "As One Healed, meeting the Capernaum Royal Official whose dying boy Jesus healed from miles away with a single word thrills your heart!",
+        "pharisee": "As a Pharisee, you notice Jesus used six stone jars meant for ceremonial handwashing—turning ritual water into overflowing new covenant joy!",
+        "shepherd": "As a Shepherd, Mary's simple advice to the servants—'Do whatever He tells you'—is wisdom anyone can live by!"
+      },
+      "exits": {
+        "south": "nazareth",
+        "east": "beatitudes"
+      },
+      "story": {
+        "title": "Water Into Wine (First Sign) & The Official's Son",
+        "books": [
+          "John"
+        ],
+        "verses": "John 2:1–11; John 4:46–54",
+        "paraphrase": "On the third day a wedding took place at Cana in Galilee, attended by Jesus' mother, Jesus, and His disciples. When the wedding wine ran out—a painful disgrace for the young couple—Jesus' mother told Him, 'They have no more wine,' and instructed the servants: 'Do whatever He tells you.' Nearby stood six stone water jars used for ceremonial washing, each holding twenty to thirty gallons. Jesus told the servants, 'Fill the jars with water,' so they filled them to the brim. Then He told them, 'Now draw some out and take it to the master of the banquet.' Tasting the water that had been turned into choice wine, the amazed steward told the bridegroom, 'Everyone brings out the choice wine first... but you have saved the best till now!' What Jesus did here in Cana was the first of the signs through which He revealed His glory, and His disciples believed in Him. Returning later to Cana, Jesus also spoke a single word—'Go, your son will live'—healing a royal official's dying son miles away in Capernaum!",
+        "keyLesson": "When we 'do whatever He tells us,' Jesus turns emptiness and ritual into overflowing new joy—saving the best for those who trust His word.",
+        "reflection": {
+          "question": "At the wedding in Cana (John 2:5, 11), what instruction did Mary give the servants, and what was the result of Jesus' first sign?",
+          "choices": [
+            "'Go buy wine in Nazareth,' and the guests went home early",
+            "'Do whatever He tells you,' and Jesus revealed His glory so His disciples believed in Him",
+            "'Hide the six stone jars,' and no one noticed"
+          ],
+          "correctIndex": 1,
+          "explanation": "In John 2:5, 11, Mary told the servants 'Do whatever He tells you,' and through this first miraculous sign Jesus revealed His divine glory and strengthened His disciples' faith."
+        }
+      },
+      "items": [
+        {
+          "id": "stone-water-jar",
+          "name": "Six Ceremonial Stone Jars",
+          "aliases": [
+            "jars",
+            "jar",
+            "stone jars",
+            "wine",
+            "water"
+          ],
+          "description": "Six carved limestone jars filled to the brim at Jesus' command—150 gallons of pure water transformed into the finest wedding wine!",
+          "portable": false,
+          "verse": "John 2:6–9"
+        }
+      ],
+      "characters": [
+        {
+          "id": "banquet-steward",
+          "name": "Master of the Banquet",
+          "aliases": [
+            "steward",
+            "master",
+            "servant",
+            "host"
+          ],
+          "role": "Amazed Wedding Steward",
+          "description": "Holding a silver tasting cup with wide-eyed delight while musicians play festive melodies.",
+          "greeting": "In all my years hosting Galilean weddings, I have NEVER tasted wine this rich—and the servants whisper they drew it straight out of the water jars!",
+          "greetingVerse": "John 2:9–10",
+          "fallback": "The steward raises his cup: 'Ask me about the water turned to wine, Mary's advice to the servants, or the Royal Official who ran up from Capernaum!'",
+          "qa": [
+            {
+              "topic": "wine",
+              "sampleQuestion": "How did Jesus save the wedding feast when the wine ran out?",
+              "keywords": [
+                "wine",
+                "water",
+                "jars",
+                "best",
+                "servants",
+                "mary",
+                "sign",
+                "glory",
+                "wedding"
+              ],
+              "answer": "Mary simply told the servants, 'Do whatever He tells you!' Jesus had them fill those six stone jars to the brim with water and bring a cup to me. Not knowing where it came from, I told the bridegroom, 'You have saved the best till now!' Through this first sign Jesus revealed His glory, and His disciples put their faith in Him!",
+              "verse": "John 2:3–11",
+              "lesson": "Jesus never gives stingily—He brings abundant joy and saves the best for His people."
+            },
+            {
+              "topic": "official",
+              "sampleQuestion": "What happened when the Royal Official begged Jesus to heal his dying son?",
+              "keywords": [
+                "official",
+                "son",
+                "capernaum",
+                "live",
+                "fever",
+                "hour",
+                "word",
+                "believe"
+              ],
+              "answer": "A royal official hiked twenty miles up from Capernaum begging Jesus to come down before his little boy died! Jesus simply told him, 'Go; your son will live.' Taking Jesus at His bare word, the man started home—and his servants met him on the road shouting that the fever vanished at that exact seventh hour! His whole household believed!",
+              "verse": "John 4:46–53",
+              "lesson": "Distance is no obstacle to Jesus' word; true faith trusts His promise even before seeing the outcome."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beatitudes",
+      "name": "Mount of Beatitudes — Breezy Galilean Hillside",
+      "region": "Galilee",
+      "coords": {
+        "x": 1,
+        "y": 0
+      },
+      "description": "Wildflowers—scarlet lilies of the field—carpet a gentle green slope overlooking the sparkling blue Sea of Galilee, while birds wheel effortlessly overhead! Seated on a basalt boulder, Jesus teaches crowds and disciples the Beatitudes, the Lord's Prayer, and building life on solid rock. Trails run WEST to Cana and EAST down to Capernaum.",
+      "roleNotes": {
+        "disciple": "As a Disciple, Jesus calls YOU 'the salt of the earth' and 'the light of the world'—called to let your good deeds glorify the Father!",
+        "stranger": "As a Stranger, hearing the Golden Rule—'do to others what you would have them do to you'—shines with crystal clarity!",
+        "healed": "As One Healed, 'Blessed are those who mourn, for they will be comforted' speaks straight to every tear Jesus wiped away!",
+        "pharisee": "As a Pharisee, hearing Jesus say 'Do not think I came to abolish the Law, but to fulfill it—and look at the heart, not outward show!' searches your soul.",
+        "shepherd": "As a Shepherd, watching the birds and wild lilies reminds you your heavenly Father feeds and clothes His children faithfully!"
+      },
+      "exits": {
+        "west": "cana",
+        "east": "capernaum"
+      },
+      "story": {
+        "title": "The Sermon on the Mount — Beatitudes, Prayer & Solid Rock",
+        "books": [
+          "Matthew",
+          "Luke"
+        ],
+        "verses": "Matthew 5:1–7:29; Luke 6:17–49",
+        "paraphrase": "Seeing the crowds, Jesus went up on a mountainside, sat down as Israel's true Teacher, and opened His mouth to bless those the world overlooks: 'Blessed are the poor in spirit, for theirs is the kingdom of heaven. Blessed are those who mourn... the meek... those who hunger and thirst for righteousness... the merciful... the pure in heart... the peacemakers!' Calling His followers salt of the earth and light of the world, He fulfilled the Law from the inside out—calling us even to love our enemies and pray for those who mistreat us. He taught us to pray simply to 'Our Father in heaven,' not to worry about tomorrow since the Father feeds the birds and clothes the lilies, to 'seek first His kingdom and His righteousness' (Matthew 6:33), and to treat others as we wish to be treated. Concluding, He warned that everyone who hears His words and puts them into practice is like a wise builder who built his house on the rock—standing firm when storms crash!",
+        "keyLesson": "God's upside-down Kingdom blesses humble, merciful hearts, frees us from worry to seek God's Kingdom first, and stands unshakable when we practice Jesus' words.",
+        "reflection": {
+          "question": "At the close of the Sermon on the Mount (Matthew 7:24–27; Luke 6:47–49), who does Jesus compare to a wise builder whose house stands firm in a storm?",
+          "choices": [
+            "Someone who only listens to sermons without changing how they live",
+            "Everyone who hears Jesus' words and puts them into practice",
+            "Someone who builds as close to the sandy beach as possible"
+          ],
+          "correctIndex": 1,
+          "explanation": "In Matthew 7:24 and Luke 6:47–48, wisdom isn't merely admiring Jesus' teaching—it is hearing His words and putting them into practice, building life on solid rock."
+        }
+      },
+      "items": [
+        {
+          "id": "galilee-lily",
+          "name": "Pressed Scarlet Lily of the Field",
+          "aliases": [
+            "lily",
+            "flower",
+            "lilies",
+            "wildflower"
+          ],
+          "description": "A vibrant hillside flower reminding you not to worry—not even King Solomon in all his splendor was dressed like one of these!",
+          "portable": true,
+          "verse": "Matthew 6:28–29; Luke 12:27"
+        }
+      ],
+      "characters": [
+        {
+          "id": "jesus-mount",
+          "name": "Jesus Teaching on the Mount",
+          "aliases": [
+            "jesus",
+            "teacher",
+            "rabbi",
+            "lord"
+          ],
+          "role": "King Teaching Kingdom Life",
+          "description": "Seated among wildflowers with crowds gathered closely, speaking words that astonish everyone with genuine authority.",
+          "greeting": "Blessed are the poor in spirit, for theirs is the kingdom of heaven! Come sit on the hillside and learn how children of your heavenly Father live, pray, and trust.",
+          "greetingVerse": "Matthew 5:3; Matthew 7:28–29",
+          "fallback": "Jesus gestures to the birds and lilies: 'Ask Me about the Beatitudes, how to pray and overcome worry, or building your house on the rock!'",
+          "qa": [
+            {
+              "topic": "beatitudes",
+              "sampleQuestion": "Who is truly blessed in the Kingdom of Heaven?",
+              "keywords": [
+                "blessed",
+                "beatitudes",
+                "poor in spirit",
+                "meek",
+                "merciful",
+                "pure",
+                "peacemakers",
+                "salt",
+                "light",
+                "enemies"
+              ],
+              "answer": "The world calls the proud and ruthless lucky, yet blessed are the poor in spirit who know their need for God, the meek, those hungering for righteousness, the merciful, the pure in heart, and peacemakers! Let your light shine before others, and love even your enemies—just as your Father in heaven is merciful!",
+              "verse": "Matthew 5:3–16, 44; Luke 6:20–36",
+              "lesson": "Kingdom character reflects the generous, merciful heart of our heavenly Father."
+            },
+            {
+              "topic": "prayer",
+              "sampleQuestion": "How should we pray, and how do we stop worrying about life?",
+              "keywords": [
+                "pray",
+                "prayer",
+                "our father",
+                "forgive",
+                "worry",
+                "anxious",
+                "birds",
+                "lilies",
+                "seek first",
+                "kingdom"
+              ],
+              "answer": "Pray simply and sincerely: 'Our Father in heaven, hallowed be Your name, Your kingdom come, Your will be done... Give us today our daily bread, and forgive us our debts as we forgive others.' And do not worry about food or clothes! Look at the birds and lilies your Father cares for—seek first His kingdom and His righteousness, and all these things will be given to you!",
+              "verse": "Matthew 6:9–13, 25–33",
+              "lesson": "Knowing God as our caring Father replaces anxious worry with daily trust and Kingdom priorities."
+            },
+            {
+              "topic": "rock",
+              "sampleQuestion": "What is the difference between building on rock and building on sand?",
+              "keywords": [
+                "rock",
+                "sand",
+                "house",
+                "wise",
+                "foolish",
+                "storm",
+                "rain",
+                "practice",
+                "obey",
+                "golden rule"
+              ],
+              "answer": "Both builders hear My words, and storms hit both houses! Yet everyone who hears these words of Mine and puts them into practice—treating others as you want them to treat you—builds on solid rock that floods cannot shake. Hearing without doing builds on sand!",
+              "verse": "Matthew 7:12, 24–27; Luke 6:46–49",
+              "lesson": "True discipleship joins hearing Jesus' word with joyful everyday obedience."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "capernaum",
+      "name": "Capernaum — Crowded House & White Synagogue",
+      "region": "Galilee",
+      "coords": {
+        "x": 2,
+        "y": 0
+      },
+      "description": "Bustling Capernaum serves as Jesus' Galilean home base! Sunlight pours through a newly opened hole in a courtyard roof where four friends lowered a paralyzed man, while nearby stands the synagogue built by a humble Roman centurion—where Jesus also taught 'I am the bread of life!' Roads go WEST to the Mount of Beatitudes, EAST to Bethsaida, and SOUTH to the Sea of Galilee.",
+      "roleNotes": {
+        "disciple": "As a Disciple, hearing Matthew (Levi) leave his tax booth at a single 'Follow Me' reminds you Jesus turns outsiders into apostles!",
+        "stranger": "As a Stranger, hearing Jesus marvel at a Gentile Roman centurion's great faith proves outsiders are welcomed at God's banquet!",
+        "healed": "As One Healed, hearing Jesus tell the paralyzed man 'Take heart, son; your sins are forgiven' celebrates double healing—body and soul!",
+        "pharisee": "As a Pharisee, watching the paralyzed man stand up and carry his mat answers your silent question: the Son of Man truly holds authority to forgive sins!",
+        "shepherd": "As a Shepherd, seeing four loyal friends carry a helpless neighbor up onto a roof shows true community care."
+      },
+      "exits": {
+        "west": "beatitudes",
+        "east": "bethsaida",
+        "south": "sea-of-galilee"
+      },
+      "story": {
+        "title": "Forgiveness Through the Roof, Centurion's Faith & Bread of Life",
+        "books": [
+          "Matthew",
+          "Mark",
+          "Luke",
+          "John"
+        ],
+        "verses": "Matthew 8:5–13; Matthew 9:1–13; Mark 2:1–17; Luke 5:17–32; Luke 7:1–10; John 6:35, 68",
+        "paraphrase": "In Capernaum, four friends refused to let a packed house stop them—opening the roof above Jesus to lower their paralyzed friend on a mat! Seeing their faith, Jesus forgave his sins and healed him visibly so everyone would know the Son of Man has authority on earth to forgive sins (Mark 2:5–12; Matthew 9:2–8; Luke 5:20–25). Calling tax collector Matthew ('Follow Me!'), Jesus explained He came as Physician not for those claiming righteousness, but for sinners. Here too a humble Roman centurion pleaded for his paralyzed servant, saying, 'Lord, I do not deserve to have You come under my roof. But just say the word, and my servant will be healed!' Amazed at such faith, Jesus healed the servant that very moment (Matthew 8:8–13; Luke 7:6–10). And in Capernaum's synagogue, Jesus declared: 'I am the bread of life. Whoever comes to Me will never go hungry'—prompting Simon Peter's confession: 'Lord, to whom shall we go? You have the words of eternal life!' (John 6:35, 68).",
+        "keyLesson": "Jesus possesses divine authority to forgive sins, heals by His spoken word in response to humble faith, and is Himself the Bread of Life.",
+        "reflection": {
+          "question": "What amazed Jesus about the Roman centurion in Capernaum (Matthew 8:8–10; Luke 7:7–9)?",
+          "choices": [
+            "The size of his Roman legion's shields",
+            "His humble faith that Jesus only needed to 'just say the word' for his servant to be healed",
+            "His knowledge of Galilean fishing nets"
+          ],
+          "correctIndex": 1,
+          "explanation": "In Matthew 8:8–10 and Luke 7:7–9, the centurion recognized Jesus' supreme authority—trusting that a single spoken word from Jesus was enough to heal from afar."
+        }
+      },
+      "items": [
+        {
+          "id": "terracotta-lamp",
+          "name": "Capernaum Clay Oil Lamp",
+          "aliases": [
+            "lamp",
+            "oil lamp",
+            "light"
+          ],
+          "description": "A small olive-oil lamp placed on a stand to give light to everyone in the house.",
+          "portable": true,
+          "verse": "Matthew 5:15; Mark 4:21; Luke 8:16"
+        }
+      ],
+      "characters": [
+        {
+          "id": "matthew-levi",
+          "name": "Matthew (Levi)",
+          "aliases": [
+            "matthew",
+            "levi",
+            "tax",
+            "apostle"
+          ],
+          "role": "Former Tax Collector & Gospel Writer",
+          "description": "Holding a reed pen and inkhorn, eagerly recording Jesus' teachings and miracles in Capernaum.",
+          "greeting": "Yesterday I sat despised at Capernaum's tax booth—today I walk with the Great Physician who forgives sins and feeds hungry souls as the Bread of Life!",
+          "greetingVerse": "Matthew 9:9–13; Mark 2:14–17",
+          "fallback": "Matthew smiles: 'Ask me about the paralyzed man lowered through the roof, why Jesus called me from my tax booth, or the Bread of Life teaching!'",
+          "qa": [
+            {
+              "topic": "forgiveness",
+              "sampleQuestion": "Why did Jesus tell the paralyzed man 'Your sins are forgiven' before healing his legs?",
+              "keywords": [
+                "forgive",
+                "forgiveness",
+                "sins",
+                "roof",
+                "friends",
+                "paralyzed",
+                "mat",
+                "authority",
+                "doctor",
+                "sinners"
+              ],
+              "answer": "Seeing the four friends' faith through that opened roof, Jesus met the man's deepest need first—forgiving his sins! Then, to prove to doubting scribes that the Son of Man has authority on earth to forgive sins, He told the man to rise, take his mat, and walk home! And when critics complained about Jesus eating at my house, He said: 'It is not the healthy who need a doctor, but the sick!'",
+              "verse": "Matthew 9:2–13; Mark 2:4–17; Luke 5:19–32",
+              "lesson": "Jesus heals both body and soul, welcoming anyone humble enough to admit they need the Doctor."
+            },
+            {
+              "topic": "centurion",
+              "sampleQuestion": "Tell me about the Roman centurion and Jesus' 'Bread of Life' words!",
+              "keywords": [
+                "centurion",
+                "roman",
+                "servant",
+                "word",
+                "bread",
+                "bread of life",
+                "hungry",
+                "eternal"
+              ],
+              "answer": "A Roman centurion humbly told Jesus, 'Just say the word, and my servant will be healed'—and Jesus marveled at his faith! And right in Capernaum's synagogue, Jesus taught: 'I am the bread of life. Whoever comes to Me will never go hungry!' As Peter said, where else could anyone go? Jesus alone has the words of eternal life!",
+              "verse": "Matthew 8:8–10; John 6:35, 68",
+              "lesson": "Jesus' word carries absolute healing authority, and He Himself sustains our souls with eternal life."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bethsaida",
+      "name": "Bethsaida — Green Hillside of Five Thousand",
+      "region": "Galilee",
+      "coords": {
+        "x": 3,
+        "y": 0
+      },
+      "description": "Soft green spring grass covers a wide hillside near Bethsaida where five thousand families just feasted from a young boy's five small barley loaves and two fish! Twelve full wicker baskets of leftovers sit neatly in a row. Paths lead WEST to Capernaum and SOUTH down to the Jordan River.",
+      "roleNotes": {
+        "disciple": "As a Disciple, holding one of the twelve leftover baskets teaches you never to doubt what Jesus can multiply in your hands!",
+        "stranger": "As a Stranger, being welcomed onto the green grass and fed freely shows the lavish hospitality of God's Kingdom!",
+        "healed": "As One Healed, remembering how Jesus gently led Bethsaida's blind man by the hand until he saw clearly touches your heart!",
+        "pharisee": "As a Pharisee, watching Jesus multiply bread in the wilderness recalls Moses' manna and Elisha feeding a hundred men (2 Kings 4)—on a far grander Messianic scale!",
+        "shepherd": "As a Shepherd, Mark 6:34 rings in your ears: Jesus had compassion on them because they were like sheep without a shepherd!"
+      },
+      "exits": {
+        "west": "capernaum",
+        "south": "jordan-river"
+      },
+      "story": {
+        "title": "Feeding the Five Thousand — The Miracle in All Four Gospels",
+        "books": [
+          "Matthew",
+          "Mark",
+          "Luke",
+          "John"
+        ],
+        "verses": "Matthew 14:13–21; Mark 6:30–44; Mark 8:22–26; Luke 9:10–17; John 6:1–15",
+        "paraphrase": "Apart from the resurrection, the Feeding of the Five Thousand is the one miracle recorded in all four Gospels—Matthew, Mark, Luke, and John! When a vast crowd followed Jesus to a remote hillside near Bethsaida, He had compassion on them because they were like sheep without a shepherd, welcoming them, teaching God's Kingdom, and healing the sick. Testing Philip ('Where shall we buy bread for these people to eat?'), Jesus heard Andrew point out a young boy with five small barley loaves and two small fish—asking, 'How far will they go among so many?' Having everyone sit on the green grass, Jesus took the loaves, gave thanks to heaven, and distributed to all—five thousand men besides women and children—as much as they wanted! When all were satisfied, Jesus said, 'Gather the pieces that are left over. Let nothing be wasted,' filling twelve baskets! Near Bethsaida also, Jesus took a blind man by the hand and restored his vision until he saw everything clearly (Mark 8:22–25).",
+        "keyLesson": "Recorded in all four Gospels, this miracle proves Jesus is our compassionate Shepherd who multiplies even a child's small gift into overflowing abundance.",
+        "reflection": {
+          "question": "In John 6:8–13 (alongside Matthew 14, Mark 6, and Luke 9), who brought the five small barley loaves and two fish that Jesus multiplied to feed five thousand?",
+          "choices": [
+            "A wealthy merchant caravan from Damascus",
+            "A young boy whom Andrew brought to Jesus, leaving twelve baskets of leftovers",
+            "Twelve bakers from Jerusalem"
+          ],
+          "correctIndex": 1,
+          "explanation": "John 6:8–9 adds the precious eyewitness detail that Andrew brought a boy with five small barley loaves and two small fish—which Jesus blessed to satisfy thousands with twelve baskets left over!"
+        }
+      },
+      "items": [
+        {
+          "id": "barley-basket",
+          "name": "Wicker Basket of Barley Loaves",
+          "aliases": [
+            "basket",
+            "loaves",
+            "bread",
+            "fish"
+          ],
+          "description": "One of twelve full baskets gathered at Jesus' word: 'Let nothing be wasted!'",
+          "portable": true,
+          "verse": "John 6:12–13; Mark 6:43"
+        }
+      ],
+      "characters": [
+        {
+          "id": "boy-with-lunch",
+          "name": "Micah (The Boy with Five Loaves)",
+          "aliases": [
+            "boy",
+            "lad",
+            "child",
+            "micah",
+            "andrew"
+          ],
+          "role": "Young Giver on the Hillside",
+          "description": "Grinning from ear to ear beside Apostle Andrew as five thousand full people thank God!",
+          "greeting": "My mother packed me just five little barley cakes and two dried fish for the hike—and when I handed my lunch to Jesus, it fed the whole hillside!",
+          "greetingVerse": "John 6:9, 11",
+          "fallback": "Young Micah beams: 'Ask me how Jesus multiplied my five loaves and two fish, or about the blind man Jesus healed outside Bethsaida!'",
+          "qa": [
+            {
+              "topic": "loaves",
+              "sampleQuestion": "What happened when you gave your five barley loaves and two fish to Jesus?",
+              "keywords": [
+                "loaves",
+                "fish",
+                "five",
+                "two",
+                "lunch",
+                "boy",
+                "baskets",
+                "twelve",
+                "hungry",
+                "compassion",
+                "shepherd"
+              ],
+              "answer": "Andrew asked what five tiny barley loaves and two fish could do among thousands, yet Jesus welcomed my small lunch! Having everyone sit on the grass like a Good Shepherd caring for His flock, Jesus looked up to heaven, gave thanks, and kept breaking bread and fish until everyone ate all they wanted—with twelve full baskets left over!",
+              "verse": "John 6:8–13; Matthew 14:14–21; Mark 6:34–44; Luke 9:11–17",
+              "lesson": "No gift or person is too small when placed gratefully into Jesus' hands."
+            },
+            {
+              "topic": "blind",
+              "sampleQuestion": "How did Jesus heal the blind man here at Bethsaida?",
+              "keywords": [
+                "blind",
+                "trees",
+                "walking",
+                "eyes",
+                "sight",
+                "clearly",
+                "hand"
+              ],
+              "answer": "Jesus took the blind man gently by the hand outside our village! First the man said, 'I see people; they look like trees walking around.' Then Jesus laid His hands on his eyes again, and he saw everything crystal clear!",
+              "verse": "Mark 8:22–25",
+              "lesson": "Jesus patiently leads us step by step until our spiritual eyes see Him clearly."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+};
+window.MARK_LUKE_WORLD_DATA = {
   "worldId": "roads-of-mark-and-luke-v1",
   "title": "Roads of Galilee & Judea",
   "subtitle": "A Text Adventure Through the Stories of Jesus in Mark & Luke",
