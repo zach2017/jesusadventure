@@ -1,18 +1,20 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="lantern">
+<html lang="en" data-theme="nativity">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Footsteps of Jesus — Four Gospels Text Adventure</title>
+  <meta name="theme-color" content="#091912" />
+  <title>Footsteps of Jesus — Christian Christmas &amp; Four Gospels Adventure</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
+            display: ['"Cinzel"', '"Crimson Pro"', 'Georgia', 'serif'],
             serif: ['"Crimson Pro"', 'Georgia', 'Cambria', 'serif'],
             sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
             mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace']
@@ -26,77 +28,107 @@
       --reader-font-pt: 16pt;
     }
 
+    /* =====================================================================
+       THEME 1 (DEFAULT): NATIVITY — Sacred Evergreen, Liturgical Crimson & Bethlehem Gold
+       ===================================================================== */
     :root,
-    html[data-theme="lantern"] {
-      --bg-app: #12100e;
-      --bg-panel: #1b1714;
-      --bg-elevated: #25201b;
-      --bg-input: #14110f;
-      --bg-quote: #231d16;
-      --border-subtle: #352d25;
-      --border-accent: #d97706;
-      --text-primary: #f5efe6;
-      --text-secondary: #d4c5b3;
-      --text-muted: #9a8875;
-      --accent: #f59e0b;
-      --accent-soft: rgba(245, 158, 11, 0.15);
-      --accent-text: #fbbf24;
-      --verse-badge-bg: rgba(180, 83, 9, 0.26);
-      --verse-badge-text: #fcd34d;
-      --cmd-echo: #38bdf8;
-      --success: #34d399;
-      --map-land: #1f1a16;
+    html[data-theme="nativity"] {
+      --bg-app: #081711;
+      --bg-panel: #0e241b;
+      --bg-elevated: #153326;
+      --bg-input: #07130d;
+      --bg-quote: #251318;
+      --bg-header-grad: linear-gradient(135deg, #2b0b12 0%, #10291e 55%, #0c2118 100%);
+      --bg-cta-grad: linear-gradient(135deg, #9b1c2c 0%, #7a1421 100%);
+      --cta-text: #fff9ec;
+      --cta-border: #eab308;
+      --border-subtle: #244a38;
+      --border-crimson: #962635;
+      --border-accent: #d9ae43;
+      --text-primary: #fdf8ee;
+      --text-secondary: #e5dbc5;
+      --text-muted: #9eb7a9;
+      --accent: #e8be52;
+      --accent-soft: rgba(232, 190, 82, 0.16);
+      --accent-text: #f7d97e;
+      --crimson-soft: rgba(155, 28, 44, 0.36);
+      --crimson-text: #fecdd3;
+      --verse-badge-bg: rgba(139, 25, 40, 0.48);
+      --verse-badge-text: #fde68a;
+      --cmd-echo: #f7d97e;
+      --success: #4ade80;
+      --map-land: #0b1e16;
       --map-water: rgba(56, 189, 248, 0.18);
-      --map-water-stroke: rgba(56, 189, 248, 0.45);
-      --map-road: #4b3f33;
+      --map-water-stroke: rgba(125, 211, 252, 0.45);
+      --map-road: #38614c;
     }
 
-    html[data-theme="parchment"] {
-      --bg-app: #f4ece0;
-      --bg-panel: #fbf7f0;
-      --bg-elevated: #efe4d2;
+    /* =====================================================================
+       THEME 2: BETHLEHEM IVORY — Candlelit Parchment, Nativity Crimson, Evergreen & Gold
+       ===================================================================== */
+    html[data-theme="bethlehem"] {
+      --bg-app: #f7efe0;
+      --bg-panel: #fdf9f0;
+      --bg-elevated: #f3e8d4;
       --bg-input: #ffffff;
-      --bg-quote: #f5ead6;
-      --border-subtle: #d6c5ab;
-      --border-accent: #9a3412;
-      --text-primary: #261d15;
-      --text-secondary: #4e3d2f;
-      --text-muted: #7b6652;
-      --accent: #9a3412;
-      --accent-soft: rgba(154, 52, 18, 0.11);
-      --accent-text: #9a3412;
-      --verse-badge-bg: rgba(154, 52, 18, 0.12);
-      --verse-badge-text: #7c2d12;
-      --cmd-echo: #0369a1;
+      --bg-quote: #f9ece8;
+      --bg-header-grad: linear-gradient(135deg, #fffaf0 0%, #f6e7d4 60%, #edf4ee 100%);
+      --bg-cta-grad: linear-gradient(135deg, #991b1b 0%, #7f1d1d 100%);
+      --cta-text: #fffbeb;
+      --cta-border: #b45309;
+      --border-subtle: #d9c5a3;
+      --border-crimson: #991b1b;
+      --border-accent: #991b1b;
+      --text-primary: #221612;
+      --text-secondary: #4a342a;
+      --text-muted: #6c5b4f;
+      --accent: #991b1b;
+      --accent-soft: rgba(153, 27, 27, 0.10);
+      --accent-text: #88131d;
+      --crimson-soft: rgba(20, 83, 45, 0.11);
+      --crimson-text: #14532d;
+      --verse-badge-bg: rgba(20, 83, 45, 0.12);
+      --verse-badge-text: #14532d;
+      --cmd-echo: #14532d;
       --success: #15803d;
-      --map-land: #f6ecdc;
+      --map-land: #f6ecda;
       --map-water: rgba(14, 165, 233, 0.22);
       --map-water-stroke: rgba(2, 132, 199, 0.48);
-      --map-road: #b8a386;
+      --map-road: #b69f76;
     }
 
-    html[data-theme="zork-crt"] {
-      --bg-app: #050b06;
-      --bg-panel: #09130b;
-      --bg-elevated: #0f1f12;
-      --bg-input: #050b06;
-      --bg-quote: #0c1a0f;
-      --border-subtle: #1b3b22;
-      --border-accent: #22c55e;
-      --text-primary: #86efac;
-      --text-secondary: #4ade80;
-      --text-muted: #229954;
-      --accent: #22c55e;
-      --accent-soft: rgba(34, 197, 94, 0.15);
-      --accent-text: #86efac;
-      --verse-badge-bg: rgba(34, 197, 94, 0.18);
-      --verse-badge-text: #bbf7d0;
-      --cmd-echo: #fef08a;
-      --success: #4ade80;
-      --map-land: #08130a;
-      --map-water: rgba(34, 197, 94, 0.12);
-      --map-water-stroke: rgba(74, 222, 128, 0.45);
-      --map-road: #1b4325;
+    /* =====================================================================
+       THEME 3: MIDNIGHT MASS — Silent Night Navy, Advent Crimson & Starlight Gold
+       ===================================================================== */
+    html[data-theme="midnight"] {
+      --bg-app: #080d1c;
+      --bg-panel: #0f172e;
+      --bg-elevated: #172342;
+      --bg-input: #070b17;
+      --bg-quote: #231326;
+      --bg-header-grad: linear-gradient(135deg, #2a0d1d 0%, #101a38 60%, #0b142c 100%);
+      --bg-cta-grad: linear-gradient(135deg, #9f1239 0%, #7c132d 100%);
+      --cta-text: #fffbeb;
+      --cta-border: #facc15;
+      --border-subtle: #283a66;
+      --border-crimson: #9f1239;
+      --border-accent: #eab308;
+      --text-primary: #f8fafc;
+      --text-secondary: #dce4f4;
+      --text-muted: #93a6c8;
+      --accent: #facc15;
+      --accent-soft: rgba(250, 204, 21, 0.14);
+      --accent-text: #fde047;
+      --crimson-soft: rgba(159, 18, 57, 0.38);
+      --crimson-text: #fecdd3;
+      --verse-badge-bg: rgba(159, 18, 57, 0.45);
+      --verse-badge-text: #fde68a;
+      --cmd-echo: #fde047;
+      --success: #34d399;
+      --map-land: #0c1428;
+      --map-water: rgba(56, 189, 248, 0.18);
+      --map-water-stroke: rgba(125, 211, 252, 0.45);
+      --map-road: #3b5080;
     }
 
     body {
@@ -104,19 +136,43 @@
       color: var(--text-primary);
       height: 100vh;
       height: 100dvh;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Subtle festive gold hairline shimmer on top header */
+    .christmas-header {
+      background: var(--bg-header-grad);
+      border-bottom: 1px solid var(--border-subtle);
+      box-shadow: 0 2px 14px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Primary Sacred Christmas CTA Button */
+    .cta-primary {
+      background: var(--bg-cta-grad);
+      color: var(--cta-text);
+      border: 1.5px solid var(--cta-border);
+      box-shadow: 0 4px 14px rgba(139, 25, 40, 0.35);
+      transition: transform 0.12s ease, filter 0.15s ease, box-shadow 0.15s ease;
+      touch-action: manipulation;
+    }
+    .cta-primary:hover {
+      filter: brightness(1.08);
+    }
+    .cta-primary:active {
+      transform: scale(0.985);
     }
 
     /* Scalable 12pt - 36pt reader typography */
     .scalable-reader {
       font-size: var(--reader-font-pt);
-      line-height: 1.52;
+      line-height: 1.55;
       overflow-wrap: break-word;
       word-break: break-word;
     }
 
     .scalable-reader .reader-title {
       font-size: 1.15em;
-      line-height: 1.3;
+      line-height: 1.28;
     }
 
     .scalable-reader .reader-sub {
@@ -125,12 +181,8 @@
     }
 
     .scalable-reader .reader-chip {
-      font-size: clamp(11px, 0.68em, 20px);
+      font-size: clamp(12px, 0.7em, 20px);
       line-height: 1.3;
-    }
-
-    html[data-theme="zork-crt"] .narrative-body {
-      font-family: "JetBrains Mono", ui-monospace, monospace;
     }
 
     .theme-panel {
@@ -169,14 +221,20 @@
     .verse-pill {
       background-color: var(--verse-badge-bg);
       color: var(--verse-badge-text);
-      border: 1px solid var(--border-subtle);
+      border: 1px solid var(--border-accent);
+    }
+
+    .crimson-pill {
+      background-color: var(--crimson-soft);
+      color: var(--crimson-text);
+      border: 1px solid var(--border-crimson);
     }
 
     .quick-chip {
       background-color: var(--bg-elevated);
       border: 1px solid var(--border-subtle);
-      color: var(--text-secondary);
-      transition: all 0.15s ease;
+      color: var(--text-primary);
+      transition: all 0.14s ease;
       touch-action: manipulation;
     }
 
@@ -185,6 +243,48 @@
       border-color: var(--accent);
       color: var(--accent-text);
       background-color: var(--accent-soft);
+    }
+
+    .quick-chip:active {
+      transform: scale(0.98);
+    }
+
+    /* Sacred Artwork Card Frame */
+    .sacred-art-frame {
+      position: relative;
+      overflow: hidden;
+      border-radius: 0.875rem;
+      border: 1.5px solid var(--border-accent);
+      background-color: #0b1611;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.32);
+    }
+
+    .sacred-art-overlay {
+      background: linear-gradient(to top, rgba(8, 18, 13, 0.92) 0%, rgba(8, 18, 13, 0.45) 48%, rgba(8, 18, 13, 0.05) 100%);
+    }
+
+    /* Mobile Bottom Nav Active Indicator */
+    .mobile-nav-btn {
+      position: relative;
+      touch-action: manipulation;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .mobile-nav-btn[data-active="true"]::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 16%;
+      right: 16%;
+      height: 3px;
+      border-radius: 0 0 9999px 9999px;
+      background-color: var(--accent);
+    }
+
+    /* City 3-Step Flow Stepper */
+    .flow-step-pill {
+      transition: all 0.15s ease;
+      touch-action: manipulation;
     }
 
     @keyframes routeDash {
@@ -215,7 +315,6 @@
       animation: pulseHalo 2s ease-in-out infinite;
     }
 
-    /* Hide scrollbar on horizontal chip strip while allowing smooth touch swipe */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -225,8 +324,8 @@
     }
 
     ::-webkit-scrollbar {
-      width: 7px;
-      height: 7px;
+      width: 6px;
+      height: 6px;
     }
     ::-webkit-scrollbar-track {
       background: transparent;
@@ -241,38 +340,42 @@
 
   <!-- Floating Score Toast Notification -->
   <div id="score-toast"
-       class="fixed top-16 right-4 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-300 font-mono text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl shadow-lg"
-       style="background-color: var(--bg-elevated); color: var(--success); border: 1px solid var(--success);">
+       class="fixed top-16 right-3 sm:right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-300 font-mono text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl shadow-xl"
+       style="background-color: var(--bg-elevated); color: var(--success); border: 1.5px solid var(--success);">
     +50 pts
   </div>
 
-  <!-- Top Header: Mobile-First Responsive Bar with Score, Role, & 12-36pt Font Controls -->
-  <header class="theme-panel border-b px-2.5 sm:px-5 py-2 shrink-0 z-20">
-    <div class="max-w-[1480px] mx-auto flex flex-wrap items-center justify-between gap-2">
+  <!-- ===================================================================== -->
+  <!-- TOP HEADER: Sacred Christmas Crest, Clean Single-Row Mobile Controls  -->
+  <!-- ===================================================================== -->
+  <header class="christmas-header px-2.5 sm:px-5 py-2 shrink-0 z-20">
+    <div class="max-w-[1480px] mx-auto flex items-center justify-between gap-2">
 
-      <!-- Left: Brand + Role Pill -->
-      <div class="flex items-center gap-2 min-w-0">
-        <div class="w-8 h-8 rounded-lg flex items-center justify-center font-mono font-bold text-sm shrink-0"
-             style="background-color: var(--accent-soft); color: var(--accent-text); border: 1px solid var(--border-accent);">
-          &gt;_
-        </div>
+      <!-- Left: Bethlehem Star & Cross Crest + Title -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button id="btn-open-gallery-crest" type="button"
+                class="w-9 h-9 rounded-xl flex items-center justify-center text-base font-bold shrink-0 shadow-md transition active:scale-95"
+                style="background: var(--bg-cta-grad); color: var(--cta-text); border: 1.5px solid var(--cta-border);"
+                title="Open Sacred Christmas Art Gallery" aria-label="Open Sacred Art Gallery">
+          ✦
+        </button>
         <div class="min-w-0">
           <div class="flex items-center gap-1.5">
-            <h1 id="world-title" class="font-serif font-bold text-sm sm:text-lg tracking-tight truncate max-w-[165px] sm:max-w-xs md:max-w-md">
+            <h1 id="world-title" class="font-display font-bold text-sm sm:text-lg tracking-wide truncate max-w-[148px] sm:max-w-xs md:max-w-md theme-accent-text">
               Footsteps of Jesus
             </h1>
             <span id="custom-world-badge" class="hidden text-[10px] font-mono px-1.5 py-0.5 rounded-full verse-pill shrink-0">
               Custom
             </span>
           </div>
-          <p id="world-subtitle" class="text-[11px] theme-muted truncate hidden md:block">
-            Matthew · Mark · Luke · John
+          <p id="world-subtitle" class="text-[11px] theme-muted truncate hidden sm:block">
+            Nativity &amp; Four Gospels · Matthew · Mark · Luke · John
           </p>
         </div>
       </div>
 
-      <!-- Center (Desktop): Zork Status Strip -->
-      <div class="hidden xl:flex items-center gap-4 font-mono text-xs px-3 py-1.5 rounded-lg theme-elevated border">
+      <!-- Center (Desktop): Live Gospel Progress Strip -->
+      <div class="hidden xl:flex items-center gap-4 font-mono text-xs px-3.5 py-1.5 rounded-xl theme-elevated border">
         <div>
           <span class="theme-muted">CITY:</span>
           <span id="status-location" class="font-semibold theme-accent-text ml-1">BETHLEHEM</span>
@@ -294,120 +397,163 @@
         </div>
       </div>
 
-      <!-- Right: Score, Role Button, 12-36pt Font Stepper, & Menu Controls -->
-      <div class="flex items-center gap-1.5 flex-wrap justify-end">
+      <!-- Right: Score, Role, Art Gallery & Controls (Clean on Mobile, Expanded on Desktop) -->
+      <div class="flex items-center gap-1.5 shrink-0">
         <!-- Live Score Badge -->
         <button id="btn-score-badge" type="button"
-                class="verse-pill font-mono text-xs font-bold px-2.5 py-1.5 rounded-lg flex items-center gap-1 shrink-0"
-                title="Points earned from visiting cities, reading Bible stories, asking questions, and passing quizzes">
+                class="verse-pill font-mono text-xs font-bold px-2.5 py-2 rounded-xl flex items-center gap-1 shrink-0 min-h-[38px]"
+                title="View points & learner rank">
           <span>★</span>
           <span id="status-score">0</span>
-          <span class="hidden sm:inline font-normal opacity-80">pts</span>
+          <span class="hidden sm:inline font-normal opacity-85">pts</span>
         </button>
 
         <!-- Traveler Role Selector Pill -->
         <button id="btn-open-role-modal" type="button"
-                class="quick-chip font-mono text-xs px-2.5 py-1.5 rounded-lg flex items-center gap-1 shrink-0"
-                title="Choose or change your Biblical Traveler Role">
+                class="quick-chip font-mono text-xs px-2.5 py-2 rounded-xl flex items-center gap-1 shrink-0 min-h-[38px]"
+                title="Choose your Biblical Traveler Role">
           <span id="active-role-icon">👣</span>
-          <span id="active-role-name" class="max-w-[84px] sm:max-w-none truncate">Disciple</span>
+          <span id="active-role-name" class="hidden xs:inline sm:inline max-w-[72px] sm:max-w-none truncate">Disciple</span>
         </button>
 
-        <!-- Font Size Controls (12pt - 36pt) -->
-        <div class="flex items-center rounded-lg theme-elevated border overflow-hidden shrink-0"
+        <!-- Sacred Art Gallery Quick Button -->
+        <button id="btn-open-gallery" type="button"
+                class="quick-chip text-xs font-mono px-2.5 py-2 rounded-xl flex items-center gap-1 shrink-0 min-h-[38px]"
+                title="View Sacred Artwork (Black Jesus, Nativity & Gospels)">
+          <span>🖼</span>
+          <span class="hidden md:inline">Art</span>
+        </button>
+
+        <!-- Desktop Font Size Controls (12pt - 36pt) -->
+        <div class="hidden md:flex items-center rounded-xl theme-elevated border overflow-hidden shrink-0"
              role="group" aria-label="Reading font size controls (12pt to 36pt)">
           <button id="btn-font-decrease" type="button"
-                  class="px-2.5 py-1.5 font-mono text-xs font-bold hover:opacity-80 active:scale-95 transition min-w-[34px] min-h-[34px]"
+                  class="px-2.5 py-1.5 font-mono text-xs font-bold hover:opacity-80 active:scale-95 transition min-w-[34px] min-h-[38px]"
                   title="Decrease font size (down to 12pt)" aria-label="Decrease font size">
             A-
           </button>
           <button id="btn-font-reset" type="button"
-                  class="px-1.5 py-1 font-mono text-[11px] theme-accent-text border-x min-w-[40px] text-center"
+                  class="px-1.5 py-1 font-mono text-[11px] theme-accent-text border-x min-w-[42px] text-center min-h-[38px]"
                   style="border-color: var(--border-subtle);"
                   title="Current reading size (12pt–36pt). Tap to reset to 16pt">
             <span id="font-size-label">16pt</span>
           </button>
           <button id="btn-font-increase" type="button"
-                  class="px-2.5 py-1.5 font-mono text-xs font-bold hover:opacity-80 active:scale-95 transition min-w-[34px] min-h-[34px]"
+                  class="px-2.5 py-1.5 font-mono text-xs font-bold hover:opacity-80 active:scale-95 transition min-w-[34px] min-h-[38px]"
                   title="Increase font size (up to 36pt)" aria-label="Increase font size">
             A+
           </button>
         </div>
 
-        <!-- World Data / Theme / More -->
-        <button id="btn-open-world-modal" type="button"
-                class="quick-chip text-xs font-mono px-2.5 py-1.5 rounded-lg flex items-center gap-1 min-h-[34px]"
-                title="Upload or export World JSON & Schema">
-          <span>JSON</span>
+        <!-- Desktop Theme / JSON / Help / Reset -->
+        <button id="btn-theme" type="button"
+                class="quick-chip text-xs font-mono px-2.5 py-2 rounded-xl hidden lg:inline-flex items-center gap-1 min-h-[38px]"
+                title="Switch Christmas Theme (Nativity / Bethlehem Ivory / Midnight Mass)">
+          <span>🎄</span>
+          <span id="theme-label">Nativity</span>
         </button>
 
-        <button id="btn-theme" type="button"
-                class="quick-chip text-xs font-mono px-2 py-1.5 rounded-lg hidden sm:inline-flex min-h-[34px]"
-                title="Switch theme (Lantern / Parchment / Zork CRT)">
-          <span id="theme-label">Lantern</span>
+        <button id="btn-open-world-modal" type="button"
+                class="quick-chip text-xs font-mono px-2.5 py-2 rounded-xl hidden lg:inline-flex items-center min-h-[38px]"
+                title="Upload or export World JSON & Schema">
+          JSON
         </button>
 
         <button id="btn-help" type="button"
-                class="quick-chip text-xs font-mono px-2 py-1.5 rounded-lg min-h-[34px]"
+                class="quick-chip text-xs font-mono px-2.5 py-2 rounded-xl hidden lg:inline-flex items-center min-h-[38px]"
                 title="Help & Commands">
           ?
         </button>
 
         <button id="btn-reset" type="button"
-                class="quick-chip text-xs font-mono px-2 py-1.5 rounded-lg hidden md:inline-flex hover:!border-red-500/70 hover:!text-red-400 min-h-[34px]"
+                class="quick-chip text-xs font-mono px-2.5 py-2 rounded-xl hidden xl:inline-flex items-center hover:!border-red-400 hover:!text-red-300 min-h-[38px]"
                 title="Reset current world progress">
           Reset
+        </button>
+
+        <!-- Mobile / Tablet Quick Menu Button (Font, Theme, JSON, Help, Reset) -->
+        <button id="btn-open-mobile-menu" type="button"
+                class="quick-chip text-xs font-mono font-bold px-2.5 py-2 rounded-xl lg:hidden flex items-center gap-1 min-h-[38px]"
+                aria-label="Open settings and menu" title="Font size, Christmas themes & options">
+          <span>☰</span>
+          <span class="hidden sm:inline">Menu</span>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Main Workspace Split: Left Zork Adventure | Right Interactive Map, Story & Journal -->
+  <!-- ===================================================================== -->
+  <!-- MAIN WORKSPACE: Left Guided Journey | Right Map, Story & Journal      -->
+  <!-- ===================================================================== -->
   <main class="flex-1 min-h-0 max-w-[1480px] w-full mx-auto grid grid-cols-1 lg:grid-cols-12 overflow-hidden">
 
-    <!-- LEFT COLUMN: Live Travel Route Banner + Zork Terminal + Input -->
+    <!-- LEFT COLUMN: Route Banner + Guided Step Flow + Narrative + Mobile Action Dock -->
     <section id="adventure-pane" class="lg:col-span-7 xl:col-span-8 flex flex-col min-h-0 lg:border-r" style="border-color: var(--border-subtle);">
 
-      <!-- Live City-to-City Travel Strip (Visible on Mobile & Desktop as You Travel!) -->
-      <div class="theme-panel border-b px-3 sm:px-5 py-2 shrink-0" style="border-color: var(--border-subtle);">
+      <!-- Live City Route Strip + Guided 3-Step City Flow -->
+      <div class="theme-panel border-b px-3 sm:px-5 py-2 shrink-0 space-y-2" style="border-color: var(--border-subtle);">
         <div class="flex items-center justify-between gap-2">
           <div id="travel-route-banner" class="flex items-center gap-1.5 text-xs font-mono min-w-0 truncate">
-            <!-- Dynamically shows e.g. Bethlehem ──🚶──▶ Jerusalem · Judea -->
+            <!-- Dynamically shows e.g. Bethlehem ──★──▶ Jerusalem · Judea -->
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
             <span id="save-indicator" class="hidden sm:inline-flex items-center gap-1 text-[10px] font-mono theme-muted">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
               <span id="save-indicator-text">Saved</span>
             </span>
             <button id="btn-toggle-inline-map" type="button"
-                    class="quick-chip text-xs font-mono px-2.5 py-1 rounded-lg flex items-center gap-1">
+                    class="quick-chip text-xs font-mono px-2.5 py-1.5 rounded-xl flex items-center gap-1 min-h-[34px]">
               <span>🗺️</span>
               <span id="inline-map-toggle-label">Map</span>
             </button>
           </div>
         </div>
 
-        <!-- Collapsible Inline Journey Map Drawer (Great for watching city-to-city travel on Mobile!) -->
-        <div id="inline-map-drawer" class="hidden pt-2.5 mt-2 border-t" style="border-color: var(--border-subtle);">
+        <!-- Guided 3-Step Flow Bar (Tappable so mobile users always know what to do next!) -->
+        <div id="city-flow-stepper" class="grid grid-cols-3 gap-1.5" aria-label="City journey steps">
+          <!-- Populated dynamically by renderCityFlowStepper() -->
+        </div>
+
+        <!-- Collapsible Inline Journey Map Drawer -->
+        <div id="inline-map-drawer" class="hidden pt-2 mt-1 border-t" style="border-color: var(--border-subtle);">
           <div id="inline-svg-map" class="w-full max-w-md mx-auto"></div>
         </div>
       </div>
 
-      <!-- Narrative Scroll Output (Scales 12pt - 36pt!) -->
+      <!-- Narrative & Illustrated Scroll Feed (Scales 12pt - 36pt!) -->
       <div id="terminal-output"
-           class="narrative-body scalable-reader font-serif flex-1 overflow-y-auto px-3.5 sm:px-7 py-4 space-y-4"
+           class="narrative-body scalable-reader font-serif flex-1 overflow-y-auto px-3 sm:px-7 py-3.5 space-y-4"
            aria-live="polite">
       </div>
 
-      <!-- Contextual Touch-Friendly Quick Action Chips -->
-      <div class="px-3 sm:px-6 pt-2 pb-1.5 border-t shrink-0" style="border-color: var(--border-subtle); background-color: var(--bg-panel);">
-        <div class="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar" id="quick-actions">
+      <!-- ================================================================= -->
+      <!-- MOBILE-FIRST GUIDED ACTION DOCK (Big Touch Buttons + Smart Flow!) -->
+      <!-- ================================================================= -->
+      <div id="mobile-action-dock" class="border-t px-3 sm:px-6 pt-2.5 pb-2 shrink-0 space-y-2"
+           style="border-color: var(--border-subtle); background-color: var(--bg-panel);">
+
+        <!-- Smart Primary CTA Row (Next Recommended Step) + Keyboard Toggle -->
+        <div class="flex items-center gap-2">
+          <div id="primary-flow-cta" class="flex-1 min-w-0">
+            <!-- Dynamically rendered prominent Christmas crimson/gold CTA button -->
+          </div>
+          <button id="btn-toggle-keyboard" type="button"
+                  class="lg:hidden quick-chip px-3 py-2.5 rounded-xl font-mono text-xs font-semibold shrink-0 flex items-center gap-1 min-h-[44px]"
+                  title="Show or hide text command input" aria-expanded="false">
+            <span>⌨️</span>
+            <span class="hidden xs:inline">Type</span>
+          </button>
+        </div>
+
+        <!-- Contextual Tappable Buttons (Travel Roads, People, Questions, Objects) -->
+        <div id="quick-actions" class="flex flex-wrap gap-1.5 max-h-[116px] overflow-y-auto no-scrollbar">
+          <!-- Dynamically rendered touch-friendly buttons -->
         </div>
       </div>
 
-      <!-- Classic Zork Command Prompt (`text-base` 16px prevents iOS auto-zoom on focus!) -->
-      <form id="command-form" class="px-3 sm:px-6 pb-2.5 sm:pb-3.5 pt-1 shrink-0" style="background-color: var(--bg-panel);">
-        <div class="theme-input border rounded-xl px-3 py-2 flex items-center gap-2 focus-within:ring-2 focus-within:ring-amber-500/40">
+      <!-- Classic Zork Command Prompt (Hidden by default on Mobile until '⌨️ Type' tapped; always shown on Desktop lg+) -->
+      <form id="command-form" class="hidden lg:block px-3 sm:px-6 pb-2.5 sm:pb-3 pt-1 shrink-0" style="background-color: var(--bg-panel);">
+        <div class="theme-input border rounded-xl px-3 py-2 flex items-center gap-2 focus-within:ring-2 focus-within:ring-amber-400/50">
           <span class="font-mono font-bold text-base select-none theme-accent-text">&gt;</span>
           <input
             id="command-input"
@@ -415,23 +561,22 @@
             autocomplete="off"
             autocapitalize="sentences"
             spellcheck="false"
-            placeholder="Command or question (e.g. north, story, talk to mary, ask joseph about dream)..."
-            class="w-full bg-transparent font-mono text-base sm:text-sm focus:outline-none placeholder:opacity-50"
+            placeholder="Type a command or question (north, story, talk to mary, quiz)..."
+            class="w-full bg-transparent font-mono text-base sm:text-sm focus:outline-none placeholder:opacity-55"
           />
           <button type="submit"
-                  class="text-xs font-mono font-semibold px-3.5 py-2 rounded-lg shrink-0 transition min-h-[38px]"
-                  style="background-color: var(--accent-soft); color: var(--accent-text); border: 1px solid var(--border-accent);">
+                  class="cta-primary text-xs font-mono font-bold px-3.5 py-2 rounded-lg shrink-0 min-h-[38px]">
             Go
           </button>
         </div>
         <div class="hidden sm:flex items-center justify-between mt-1 px-1 text-[11px] font-mono theme-muted">
-          <span>Type <strong class="theme-secondary">n/s/e/w</strong> · <strong class="theme-secondary">story</strong> · <strong class="theme-secondary">talk to [person]</strong> · <strong class="theme-secondary">ask [question]</strong> · <strong class="theme-secondary">quiz</strong> · <strong class="theme-secondary">role</strong></span>
+          <span>Tap buttons above or type <strong class="theme-secondary">n/s/e/w</strong> · <strong class="theme-secondary">story</strong> · <strong class="theme-secondary">talk to [person]</strong> · <strong class="theme-secondary">ask [question]</strong> · <strong class="theme-secondary">quiz</strong></span>
           <span>↑/↓ History · Tab Complete</span>
         </div>
       </form>
     </section>
 
-    <!-- RIGHT COLUMN: Interactive SVG Travel Map, Story Reader & Scripture Journal -->
+    <!-- RIGHT COLUMN: Interactive SVG Map, Illustrated Gospel Story & Journal -->
     <aside id="companion-pane" class="hidden lg:flex lg:col-span-5 xl:col-span-4 flex-col min-h-0 theme-panel overflow-hidden">
       <!-- Desktop Companion Tabs -->
       <div class="hidden lg:flex border-b px-3 pt-2.5 gap-1 shrink-0" style="border-color: var(--border-subtle);">
@@ -441,7 +586,7 @@
         </button>
         <button type="button" data-side-tab="story"
                 class="side-tab-btn px-3 py-2 text-xs font-mono font-semibold rounded-t-lg border-b-2 transition">
-          📜 Gospel Story
+          📖 Gospel Story
         </button>
         <button type="button" data-side-tab="journal"
                 class="side-tab-btn px-3 py-2 text-xs font-mono font-semibold rounded-t-lg border-b-2 transition flex items-center gap-1.5">
@@ -456,7 +601,7 @@
         <!-- TAB 1: INTERACTIVE SVG TRAVEL MAP & SCENE -->
         <div id="side-panel-map" class="space-y-4">
           <!-- Score & Rank Progress Card -->
-          <div class="theme-elevated border rounded-xl p-3.5 space-y-2.5">
+          <div class="theme-elevated border rounded-2xl p-3.5 space-y-2.5">
             <div class="flex items-center justify-between text-xs font-mono">
               <div>
                 <span class="theme-muted">RANK:</span>
@@ -464,23 +609,24 @@
               </div>
               <span id="progress-percent" class="theme-accent-text font-bold">0%</span>
             </div>
-            <div class="w-full h-2 rounded-full overflow-hidden" style="background-color: var(--bg-input);">
-              <div id="progress-bar" class="h-full transition-all duration-300" style="width: 8%; background-color: var(--accent);"></div>
+            <div class="w-full h-2.5 rounded-full overflow-hidden" style="background-color: var(--bg-input);">
+              <div id="progress-bar" class="h-full transition-all duration-300 rounded-full"
+                   style="width: 8%; background: linear-gradient(90deg, #b91c1c 0%, var(--accent) 100%);"></div>
             </div>
             <div class="grid grid-cols-4 gap-1.5 pt-1 text-center font-mono text-[10px] sm:text-[11px]">
-              <div class="rounded-lg p-1.5" style="background-color: var(--bg-panel);">
+              <div class="rounded-xl p-2 border" style="background-color: var(--bg-panel); border-color: var(--border-subtle);">
                 <div id="stat-score-card" class="font-bold text-sm theme-accent-text">0</div>
                 <div class="theme-muted">Points</div>
               </div>
-              <div class="rounded-lg p-1.5" style="background-color: var(--bg-panel);">
+              <div class="rounded-xl p-2 border" style="background-color: var(--bg-panel); border-color: var(--border-subtle);">
                 <div id="stat-visited" class="font-bold text-sm theme-accent-text">1/14</div>
                 <div class="theme-muted">Cities</div>
               </div>
-              <div class="rounded-lg p-1.5" style="background-color: var(--bg-panel);">
+              <div class="rounded-xl p-2 border" style="background-color: var(--bg-panel); border-color: var(--border-subtle);">
                 <div id="stat-stories" class="font-bold text-sm theme-accent-text">0/14</div>
                 <div class="theme-muted">Stories</div>
               </div>
-              <div class="rounded-lg p-1.5" style="background-color: var(--bg-panel);">
+              <div class="rounded-xl p-2 border" style="background-color: var(--bg-panel); border-color: var(--border-subtle);">
                 <div id="stat-reflections" class="font-bold text-sm theme-accent-text">0/14</div>
                 <div class="theme-muted">Quizzes</div>
               </div>
@@ -488,12 +634,12 @@
           </div>
 
           <!-- Illustrated Interactive SVG Map -->
-          <div class="theme-elevated border rounded-xl p-3.5">
+          <div class="theme-elevated border rounded-2xl p-3.5">
             <div class="flex items-center justify-between mb-2">
-              <h2 class="text-xs font-mono font-semibold uppercase tracking-wider theme-secondary">
-                Holy Land Journey Map
+              <h2 class="text-xs font-mono font-semibold uppercase tracking-wider theme-accent-text">
+                ✦ Holy Land Journey Map
               </h2>
-              <span id="current-region-badge" class="text-[11px] font-mono verse-pill px-2 py-0.5 rounded">
+              <span id="current-region-badge" class="text-[11px] font-mono verse-pill px-2.5 py-0.5 rounded-full">
                 Judea
               </span>
             </div>
@@ -503,96 +649,98 @@
             </div>
 
             <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono theme-muted mt-2 pt-2 border-t" style="border-color: var(--border-subtle);">
-              <span>● You Are Here</span>
+              <span>★ You Are Here</span>
               <span>━ Traveled Road</span>
               <span>✓ Mastered</span>
-              <span>Tap adjacent city to travel</span>
+              <span>Tap glowing city to travel</span>
             </div>
           </div>
 
           <!-- People, Objects & Satchel -->
-          <div class="theme-elevated border rounded-xl p-3.5 space-y-3">
+          <div class="theme-elevated border rounded-2xl p-3.5 space-y-3">
             <div>
-              <h3 class="text-xs font-mono font-semibold uppercase tracking-wider theme-muted mb-1.5">
+              <h3 class="text-xs font-mono font-semibold uppercase tracking-wider theme-muted mb-2">
                 People Here (Tap to Greet &amp; Ask)
               </h3>
-              <div id="scene-characters" class="flex flex-wrap gap-1.5"></div>
+              <div id="scene-characters" class="flex flex-wrap gap-2"></div>
             </div>
 
-            <div class="border-t pt-2.5" style="border-color: var(--border-subtle);">
-              <h3 class="text-xs font-mono font-semibold uppercase tracking-wider theme-muted mb-1.5">
+            <div class="border-t pt-3" style="border-color: var(--border-subtle);">
+              <h3 class="text-xs font-mono font-semibold uppercase tracking-wider theme-muted mb-2">
                 Objects in Scene
               </h3>
-              <div id="scene-items" class="flex flex-wrap gap-1.5"></div>
+              <div id="scene-items" class="flex flex-wrap gap-2"></div>
             </div>
 
-            <div class="border-t pt-2.5" style="border-color: var(--border-subtle);">
-              <h3 class="text-xs font-mono font-semibold uppercase tracking-wider theme-muted mb-1.5">
+            <div class="border-t pt-3" style="border-color: var(--border-subtle);">
+              <h3 class="text-xs font-mono font-semibold uppercase tracking-wider theme-muted mb-2">
                 Traveler's Satchel (<span id="inventory-count">0</span>)
               </h3>
-              <div id="scene-inventory" class="flex flex-wrap gap-1.5"></div>
+              <div id="scene-inventory" class="flex flex-wrap gap-2"></div>
             </div>
 
             <!-- Mobile-accessible Theme & Reset strip -->
-            <div class="lg:hidden border-t pt-2.5 flex items-center justify-between gap-2" style="border-color: var(--border-subtle);">
-              <button id="btn-mobile-theme" type="button" class="quick-chip text-xs font-mono px-3 py-2 rounded-lg flex-1">
-                Switch Theme
+            <div class="lg:hidden border-t pt-3 flex items-center justify-between gap-2" style="border-color: var(--border-subtle);">
+              <button id="btn-mobile-theme" type="button" class="quick-chip text-xs font-mono px-3 py-2.5 rounded-xl flex-1 min-h-[42px]">
+                🎄 Switch Theme
               </button>
-              <button id="btn-mobile-reset" type="button" class="quick-chip text-xs font-mono px-3 py-2 rounded-lg text-red-400">
-                Reset Progress
+              <button id="btn-mobile-reset" type="button" class="quick-chip text-xs font-mono px-3 py-2.5 rounded-xl text-rose-300 min-h-[42px]">
+                ↺ Reset
               </button>
             </div>
           </div>
         </div>
 
-        <!-- TAB 2: GOSPEL STORY & QUIZ -->
+        <!-- TAB 2: ILLUSTRATED GOSPEL STORY & QUIZ -->
         <div id="side-panel-story" class="hidden space-y-4 scalable-reader font-serif">
-          <div class="theme-elevated border rounded-xl p-4 space-y-3">
+          <!-- Illustrated Sacred Art Banner for Current City -->
+          <div id="story-panel-art" class="font-sans"></div>
+
+          <div class="theme-elevated border rounded-2xl p-4 space-y-3">
             <div class="flex flex-wrap items-center gap-1.5 font-sans" id="story-book-badges"></div>
-            <h2 id="story-panel-title" class="reader-title font-bold"></h2>
+            <h2 id="story-panel-title" class="reader-title font-display font-bold theme-accent-text"></h2>
             <div id="story-panel-verses" class="reader-sub font-mono theme-accent-text"></div>
             <div id="story-panel-paraphrase" class="theme-secondary space-y-2 border-t pt-3" style="border-color: var(--border-subtle);"></div>
-            <div class="theme-quote rounded-r-lg p-3 mt-2">
-              <div class="reader-sub font-mono uppercase tracking-wider theme-accent-text mb-1">Key Takeaway</div>
+            <div class="theme-quote rounded-r-xl p-3.5 mt-2">
+              <div class="reader-sub font-mono uppercase tracking-wider theme-accent-text mb-1">✦ Key Takeaway</div>
               <p id="story-panel-lesson"></p>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 font-sans">
               <button id="btn-mark-story-read" type="button"
-                      class="py-2.5 px-3 rounded-lg font-mono text-xs font-semibold transition"
-                      style="background-color: var(--accent-soft); color: var(--accent-text); border: 1px solid var(--border-accent);">
-                📜 Read Story (+50 pts)
+                      class="cta-primary py-3 px-3.5 rounded-xl font-mono text-xs font-bold min-h-[44px]">
+                📖 Read Story (+50 pts)
               </button>
               <button id="btn-open-story-quiz" type="button"
-                      class="quick-chip py-2.5 px-3 rounded-lg font-mono text-xs font-semibold">
+                      class="quick-chip py-3 px-3.5 rounded-xl font-mono text-xs font-bold min-h-[44px]">
                 ✦ Take Story Quiz (+75 pts)
               </button>
             </div>
           </div>
 
           <!-- Inline Reflection Card -->
-          <div id="reflection-card" class="theme-elevated border rounded-xl p-4 space-y-3 font-sans">
-            <div class="flex items-center justify-between">
+          <div id="reflection-card" class="theme-elevated border rounded-2xl p-4 space-y-3 font-sans">
+            <div class="flex items-center justify-between gap-2">
               <span class="text-xs font-mono font-semibold uppercase tracking-wider theme-accent-text">
-                City Comprehension Quiz
+                ✦ City Comprehension Quiz
               </span>
-              <span id="reflection-status-badge" class="text-[11px] font-mono px-2 py-0.5 rounded verse-pill">
+              <span id="reflection-status-badge" class="text-[11px] font-mono px-2.5 py-0.5 rounded-full verse-pill">
                 +75 pts
               </span>
             </div>
             <p id="reflection-question" class="font-serif text-base font-semibold leading-snug"></p>
             <div id="reflection-choices" class="space-y-2"></div>
-            <div id="reflection-feedback" class="hidden text-xs leading-relaxed p-3 rounded-lg border"></div>
+            <div id="reflection-feedback" class="hidden text-xs leading-relaxed p-3 rounded-xl border"></div>
           </div>
         </div>
 
-        <!-- TAB 3: SCRIPTURE JOURNAL -->
+        <!-- TAB 3: SCRIPTURE JOURNAL & SACRED GALLERY PREVIEW -->
         <div id="side-panel-journal" class="hidden space-y-3 scalable-reader font-serif">
-          <div class="theme-elevated border rounded-xl p-3.5 space-y-2 font-sans">
+          <div class="theme-elevated border rounded-2xl p-3.5 space-y-2.5 font-sans">
             <div class="flex items-center justify-between gap-2">
-              <h2 class="text-xs font-mono font-semibold uppercase tracking-wider theme-secondary">
-                Learned Verses &amp; Answers
+              <h2 class="text-xs font-mono font-semibold uppercase tracking-wider theme-accent-text">
+                ★ Learned Verses &amp; Answers
               </h2>
-              <select id="journal-filter" class="theme-input border rounded-lg px-2.5 py-1.5 text-xs font-mono">
+              <select id="journal-filter" class="theme-input border rounded-xl px-2.5 py-2 text-xs font-mono min-h-[38px]">
                 <option value="all">All 4 Gospels</option>
                 <option value="Matthew">Matthew</option>
                 <option value="Mark">Mark</option>
@@ -601,8 +749,13 @@
               </select>
             </div>
             <p class="text-xs theme-muted">
-              Points &amp; Scripture paraphrases from all four Gospels are saved automatically in localStorage.
+              Points &amp; Scripture paraphrases from all four Gospels are saved automatically in your browser.
             </p>
+            <button type="button" data-action="open-gallery"
+                    class="quick-chip w-full py-2.5 px-3 rounded-xl text-xs font-mono font-semibold flex items-center justify-center gap-2 min-h-[42px]">
+              <span>🖼</span>
+              <span>Browse Sacred Christmas &amp; Black Jesus Art Gallery</span>
+            </button>
           </div>
           <div id="journal-entries" class="space-y-2.5"></div>
         </div>
@@ -611,46 +764,305 @@
     </aside>
   </main>
 
-  <!-- Sticky Mobile Bottom Navigation Bar (4 Thumb-Friendly Tabs) -->
-  <nav class="lg:hidden theme-panel border-t grid grid-cols-4 shrink-0 z-20 pb-[env(safe-area-inset-bottom)]"
+  <!-- ===================================================================== -->
+  <!-- STICKY MOBILE BOTTOM NAVIGATION BAR (4 Large Thumb-Friendly Tabs)     -->
+  <!-- ===================================================================== -->
+  <nav class="lg:hidden theme-panel border-t grid grid-cols-4 shrink-0 z-20 pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_16px_rgba(0,0,0,0.28)]"
        style="border-color: var(--border-subtle);" aria-label="Mobile navigation">
-    <button type="button" data-mobile-nav="adventure"
-            class="mobile-nav-btn py-2.5 flex flex-col items-center justify-center gap-0.5 font-mono text-[11px] font-semibold">
-      <span class="text-sm">&gt;_</span>
-      <span>Adventure</span>
+    <button type="button" data-mobile-nav="adventure" data-active="true"
+            class="mobile-nav-btn py-2.5 min-h-[56px] flex flex-col items-center justify-center gap-0.5 font-mono text-[11px] font-semibold">
+      <span class="text-base leading-none">✦</span>
+      <span>Journey</span>
     </button>
-    <button type="button" data-mobile-nav="map"
-            class="mobile-nav-btn py-2.5 flex flex-col items-center justify-center gap-0.5 font-mono text-[11px]">
-      <span class="text-sm">🗺️</span>
-      <span>Map (<span id="mobile-map-badge">1/14</span>)</span>
+    <button type="button" data-mobile-nav="map" data-active="false"
+            class="mobile-nav-btn py-2.5 min-h-[56px] flex flex-col items-center justify-center gap-0.5 font-mono text-[11px]">
+      <span class="text-base leading-none">🗺️</span>
+      <span>Map <span id="mobile-map-badge" class="opacity-85">1/14</span></span>
     </button>
-    <button type="button" data-mobile-nav="story"
-            class="mobile-nav-btn py-2.5 flex flex-col items-center justify-center gap-0.5 font-mono text-[11px]">
-      <span class="text-sm">📜</span>
+    <button type="button" data-mobile-nav="story" data-active="false"
+            class="mobile-nav-btn py-2.5 min-h-[56px] flex flex-col items-center justify-center gap-0.5 font-mono text-[11px]">
+      <span class="text-base leading-none">📖</span>
       <span>Story</span>
     </button>
-    <button type="button" data-mobile-nav="journal"
-            class="mobile-nav-btn py-2.5 flex flex-col items-center justify-center gap-0.5 font-mono text-[11px]">
-      <span class="text-sm">★</span>
-      <span>Journal (<span id="mobile-journal-badge">0</span>)</span>
+    <button type="button" data-mobile-nav="journal" data-active="false"
+            class="mobile-nav-btn py-2.5 min-h-[56px] flex flex-col items-center justify-center gap-0.5 font-mono text-[11px]">
+      <span class="text-base leading-none">★</span>
+      <span>Journal <span id="mobile-journal-badge" class="opacity-85">0</span></span>
     </button>
   </nav>
 
   <!-- ===================================================================== -->
-  <!-- MODAL 1: CHOOSE YOUR BIBLICAL TRAVELER ROLE                           -->
+  <!-- MODAL 0: MOBILE QUICK MENU (Font Size, Christmas Themes, Art, Tools)  -->
   <!-- ===================================================================== -->
-  <div id="role-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-3 sm:p-4 backdrop-blur-xs">
-    <div class="theme-panel border rounded-2xl max-w-2xl w-full max-h-[90dvh] flex flex-col overflow-hidden shadow-2xl">
-      <div class="px-5 py-3.5 border-b flex items-center justify-between shrink-0" style="border-color: var(--border-subtle);">
+  <div id="mobile-menu-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/75 p-0 sm:p-4 backdrop-blur-xs">
+    <div class="theme-panel border-t sm:border rounded-t-3xl sm:rounded-2xl max-w-md w-full max-h-[90dvh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="px-5 py-4 border-b flex items-center justify-between shrink-0" style="border-color: var(--border-subtle);">
         <div>
-          <span class="text-[11px] font-mono uppercase tracking-wider theme-accent-text">Traveler Persona</span>
-          <h2 class="font-serif font-bold text-xl">Who Will You Be on the Roads of the Gospels?</h2>
+          <span class="text-[11px] font-mono uppercase tracking-wider theme-accent-text">✦ Christmas Edition</span>
+          <h2 class="font-display font-bold text-lg">Settings &amp; Journey Tools</h2>
         </div>
-        <button id="btn-close-role-modal" type="button" class="quick-chip px-3 py-1.5 rounded-lg text-xs font-mono">
+        <button id="btn-close-mobile-menu" type="button" class="quick-chip px-3.5 py-2 rounded-xl text-xs font-mono font-semibold min-h-[40px]">
+          Done
+        </button>
+      </div>
+
+      <div class="p-4 sm:p-5 overflow-y-auto space-y-5">
+        <!-- Font Size Stepper (Big Thumb Controls) -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono uppercase tracking-wider theme-muted">Reading Text Size</span>
+            <span id="mobile-font-size-label" class="text-xs font-mono font-bold theme-accent-text">16pt</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2">
+            <button id="btn-mobile-font-dec" type="button" class="quick-chip py-3 rounded-xl font-mono text-sm font-bold min-h-[46px]">
+              A- Smaller
+            </button>
+            <button id="btn-mobile-font-reset" type="button" class="quick-chip py-3 rounded-xl font-mono text-xs font-semibold min-h-[46px]">
+              Reset (16pt)
+            </button>
+            <button id="btn-mobile-font-inc" type="button" class="quick-chip py-3 rounded-xl font-mono text-sm font-bold min-h-[46px]">
+              A+ Larger
+            </button>
+          </div>
+        </div>
+
+        <!-- Sacred Christmas Theme Picker -->
+        <div class="space-y-2">
+          <span class="text-xs font-mono uppercase tracking-wider theme-muted block">Sacred Christmas Color Scheme</span>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" data-pick-theme="nativity"
+                    class="theme-pick-btn quick-chip p-2.5 rounded-xl text-center space-y-1.5 min-h-[72px]">
+              <div class="flex justify-center gap-1">
+                <span class="w-4 h-4 rounded-full border border-amber-300" style="background:#0e241b;"></span>
+                <span class="w-4 h-4 rounded-full border border-amber-300" style="background:#9b1c2c;"></span>
+                <span class="w-4 h-4 rounded-full border border-amber-200" style="background:#e8be52;"></span>
+              </div>
+              <div class="font-mono text-[11px] font-bold">Nativity</div>
+            </button>
+            <button type="button" data-pick-theme="bethlehem"
+                    class="theme-pick-btn quick-chip p-2.5 rounded-xl text-center space-y-1.5 min-h-[72px]">
+              <div class="flex justify-center gap-1">
+                <span class="w-4 h-4 rounded-full border border-stone-400" style="background:#fdf9f0;"></span>
+                <span class="w-4 h-4 rounded-full border border-stone-400" style="background:#991b1b;"></span>
+                <span class="w-4 h-4 rounded-full border border-stone-400" style="background:#14532d;"></span>
+              </div>
+              <div class="font-mono text-[11px] font-bold">Ivory</div>
+            </button>
+            <button type="button" data-pick-theme="midnight"
+                    class="theme-pick-btn quick-chip p-2.5 rounded-xl text-center space-y-1.5 min-h-[72px]">
+              <div class="flex justify-center gap-1">
+                <span class="w-4 h-4 rounded-full border border-amber-300" style="background:#0f172e;"></span>
+                <span class="w-4 h-4 rounded-full border border-amber-300" style="background:#9f1239;"></span>
+                <span class="w-4 h-4 rounded-full border border-amber-200" style="background:#facc15;"></span>
+              </div>
+              <div class="font-mono text-[11px] font-bold">Midnight</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick Action Buttons -->
+        <div class="space-y-2">
+          <span class="text-xs font-mono uppercase tracking-wider theme-muted block">Journey Shortcuts</span>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="btn-menu-gallery" type="button" class="quick-chip py-3 px-3 rounded-xl text-xs font-mono font-semibold flex items-center justify-center gap-1.5 min-h-[46px]">
+              <span>🖼</span><span>Art Gallery</span>
+            </button>
+            <button id="btn-menu-role" type="button" class="quick-chip py-3 px-3 rounded-xl text-xs font-mono font-semibold flex items-center justify-center gap-1.5 min-h-[46px]">
+              <span>👣</span><span>Change Role</span>
+            </button>
+            <button id="btn-menu-world" type="button" class="quick-chip py-3 px-3 rounded-xl text-xs font-mono font-semibold flex items-center justify-center gap-1.5 min-h-[46px]">
+              <span>📂</span><span>Worlds / JSON</span>
+            </button>
+            <button id="btn-menu-help" type="button" class="quick-chip py-3 px-3 rounded-xl text-xs font-mono font-semibold flex items-center justify-center gap-1.5 min-h-[46px]">
+              <span>❓</span><span>How to Play</span>
+            </button>
+          </div>
+          <button id="btn-menu-welcome" type="button" class="quick-chip w-full py-2.5 px-3 rounded-xl text-xs font-mono font-semibold flex items-center justify-center gap-1.5 min-h-[44px]">
+            <span>✦</span><span>Show Welcome Intro Banner</span>
+          </button>
+          <button id="btn-menu-reset" type="button" class="quick-chip w-full py-3 px-3 rounded-xl text-xs font-mono font-semibold text-rose-300 min-h-[44px]">
+            ↺ Reset Journey Progress
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: FIRST-TIME WELCOME BANNER POPUP (Explains Game & Experience)   -->
+  <!-- ===================================================================== -->
+  <div id="welcome-modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/85 p-3 sm:p-5 backdrop-blur-xs"
+       role="dialog" aria-modal="true" aria-labelledby="welcome-modal-title">
+    <div class="theme-panel border-2 rounded-2xl max-w-2xl w-full max-h-[92dvh] flex flex-col overflow-hidden shadow-2xl"
+         style="border-color: var(--border-accent);">
+
+      <!-- Hero Nativity Christmas Banner -->
+      <div class="relative shrink-0">
+        <img src="./images/black-jesus-nativity.jpg"
+             alt="The Nativity in Bethlehem — Mary, Joseph, and Baby Black Jesus beneath the Star of Bethlehem"
+             class="w-full h-40 sm:h-52 object-cover block" />
+        <div class="sacred-art-overlay absolute inset-0 flex flex-col justify-between p-3.5 sm:p-5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="verse-pill text-[11px] font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded-full shadow">
+              ✦ Christian Christmas &amp; Four Gospels
+            </span>
+            <button id="btn-close-welcome-modal" type="button"
+                    class="w-9 h-9 rounded-xl flex items-center justify-center font-mono text-sm font-bold text-amber-100 bg-black/55 border border-amber-300/40 hover:bg-black/75 transition"
+                    aria-label="Close welcome banner">
+              ✕
+            </button>
+          </div>
+          <div>
+            <h2 id="welcome-modal-title" class="font-display font-bold text-xl sm:text-2xl text-amber-100 drop-shadow">
+              Welcome to Footsteps of Jesus
+            </h2>
+            <p class="font-serif text-sm sm:text-base text-amber-50/95 drop-shadow">
+              An interactive journey from Bethlehem’s manger to Galilee &amp; Jerusalem across Matthew, Mark, Luke, and John.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scrollable Explanation Body -->
+      <div class="p-4 sm:p-5 overflow-y-auto space-y-3.5">
+        <p class="font-serif text-sm sm:text-base theme-secondary leading-relaxed">
+          Step into the Christmas Nativity and walk the roads of the Holy Land at your own pace. Every city brings sacred artwork, Gospel stories, eyewitness conversations, and quizzes—designed for effortless tapping on mobile or classic commands on desktop.
+        </p>
+
+        <!-- 4 Experience Highlights -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div class="theme-elevated border rounded-xl p-3 flex items-start gap-2.5">
+            <span class="text-lg shrink-0 leading-none mt-0.5">👣</span>
+            <div>
+              <h3 class="font-mono text-xs font-bold theme-accent-text uppercase tracking-wide">1. Choose Your Role</h3>
+              <p class="text-xs theme-secondary mt-0.5 leading-snug">
+                Walk as a Disciple, Shepherd, Person Healed, Pharisee, or Curious Stranger—each role unlocks unique insights at every stop.
+              </p>
+            </div>
+          </div>
+
+          <div class="theme-elevated border rounded-xl p-3 flex items-start gap-2.5">
+            <span class="text-lg shrink-0 leading-none mt-0.5">📖</span>
+            <div>
+              <h3 class="font-mono text-xs font-bold theme-accent-text uppercase tracking-wide">2. Guided Buttons &amp; Map</h3>
+              <p class="text-xs theme-secondary mt-0.5 leading-snug">
+                Follow the 1-2-3 flow buttons to read each Gospel story (+50 pts), tap cities on the Holy Land Map, and collect keepsakes.
+              </p>
+            </div>
+          </div>
+
+          <div class="theme-elevated border rounded-xl p-3 flex items-start gap-2.5">
+            <span class="text-lg shrink-0 leading-none mt-0.5">💬</span>
+            <div>
+              <h3 class="font-mono text-xs font-bold theme-accent-text uppercase tracking-wide">3. Talk to Witnesses</h3>
+              <p class="text-xs theme-secondary mt-0.5 leading-snug">
+                Greet Mary, Joseph, Balthazar, Peter, and Jesus. Tap suggested questions to save Scripture answers to your Journal (+15 pts).
+              </p>
+            </div>
+          </div>
+
+          <div class="theme-elevated border rounded-xl p-3 flex items-start gap-2.5">
+            <span class="text-lg shrink-0 leading-none mt-0.5">★</span>
+            <div>
+              <h3 class="font-mono text-xs font-bold theme-accent-text uppercase tracking-wide">4. Quizzes &amp; Sacred Art</h3>
+              <p class="text-xs theme-secondary mt-0.5 leading-snug">
+                Pass story checkpoints (+75 pts) to climb ranks, switch Christmas themes, resize text (12–36pt), and tap any artwork to enlarge.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="theme-quote rounded-r-xl px-3.5 py-2.5 text-xs sm:text-sm font-serif theme-secondary">
+          “The true light, which gives light to everyone, was coming into the world.” — <strong class="theme-accent-text font-mono text-xs">John 1:9</strong>
+        </div>
+      </div>
+
+      <!-- Sticky Footer Action Buttons -->
+      <div class="px-4 sm:px-5 py-3.5 border-t flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 shrink-0"
+           style="border-color: var(--border-subtle); background-color: var(--bg-panel);">
+        <button id="btn-welcome-skip" type="button"
+                class="quick-chip px-4 py-2.5 rounded-xl text-xs font-mono font-semibold min-h-[44px] order-2 sm:order-1">
+          Skip &amp; Explore Now
+        </button>
+        <button id="btn-welcome-begin" type="button"
+                class="cta-primary px-5 py-3 rounded-xl text-xs sm:text-sm font-mono font-bold min-h-[48px] order-1 sm:order-2 flex items-center justify-center gap-2">
+          <span>✦</span>
+          <span>Begin Journey &amp; Choose Role →</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: SACRED CHRISTMAS ART GALLERY & FULL-SIZE LIGHTBOX              -->
+  <!-- ===================================================================== -->
+  <div id="gallery-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-3 sm:p-5 backdrop-blur-xs">
+    <div class="theme-panel border-2 rounded-2xl max-w-4xl w-full max-h-[92dvh] flex flex-col overflow-hidden shadow-2xl"
+         style="border-color: var(--border-accent);">
+      <div class="px-4 sm:px-5 py-3.5 border-b flex items-center justify-between gap-2 shrink-0" style="border-color: var(--border-subtle);">
+        <div>
+          <span class="text-[11px] font-mono uppercase tracking-wider theme-accent-text font-bold">✦ Sacred Christmas &amp; Gospel Gallery</span>
+          <h2 class="font-display font-bold text-lg sm:text-xl">Black Jesus &amp; Scenes of the Four Gospels</h2>
+        </div>
+        <button id="btn-close-gallery-modal" type="button" class="quick-chip px-3.5 py-2 rounded-xl text-xs font-mono font-semibold min-h-[40px]">
           Close
         </button>
       </div>
-      <div class="p-4 sm:p-5 overflow-y-auto space-y-3">
+
+      <div class="p-4 sm:p-5 overflow-y-auto space-y-4">
+        <!-- Featured Large Preview -->
+        <div id="gallery-featured" class="sacred-art-frame">
+          <img id="gallery-featured-img" src="./images/black-jesus-nativity.jpg" alt="The Nativity in Bethlehem"
+               class="w-full max-h-[44vh] object-cover block" />
+          <div class="p-3.5 sm:p-4" style="background-color: var(--bg-elevated);">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+              <h3 id="gallery-featured-title" class="font-display font-bold text-base sm:text-lg theme-accent-text">
+                The Nativity in Bethlehem
+              </h3>
+              <span id="gallery-featured-verse" class="verse-pill text-xs font-mono px-2.5 py-0.5 rounded-full">
+                Luke 2:1–20
+              </span>
+            </div>
+            <p id="gallery-featured-caption" class="font-serif text-sm sm:text-base theme-secondary">
+              Mary and Joseph watch tenderly over Baby Jesus in the manger beneath the Star of Bethlehem.
+            </p>
+          </div>
+        </div>
+
+        <!-- Selectable Artwork Thumbnails Grid -->
+        <div id="gallery-thumbs" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+          <!-- Populated dynamically by renderGalleryModal() -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: CHOOSE YOUR BIBLICAL TRAVELER ROLE                           -->
+  <!-- ===================================================================== -->
+  <div id="role-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-3 sm:p-4 backdrop-blur-xs">
+    <div class="theme-panel border-2 rounded-2xl max-w-2xl w-full max-h-[90dvh] flex flex-col overflow-hidden shadow-2xl"
+         style="border-color: var(--border-accent);">
+      <div class="px-5 py-3.5 border-b flex items-center justify-between shrink-0" style="border-color: var(--border-subtle);">
+        <div>
+          <span class="text-[11px] font-mono uppercase tracking-wider theme-accent-text font-bold">✦ Traveler Persona</span>
+          <h2 class="font-display font-bold text-lg sm:text-xl">Who Will You Be on the Roads of the Gospels?</h2>
+        </div>
+        <button id="btn-close-role-modal" type="button" class="quick-chip px-3.5 py-2 rounded-xl text-xs font-mono font-semibold min-h-[40px]">
+          Close
+        </button>
+      </div>
+      <div class="p-4 sm:p-5 overflow-y-auto space-y-3.5">
+        <!-- Mini Nativity Welcome Strip inside Role Modal -->
+        <div class="sacred-art-frame">
+          <img src="./images/black-jesus-nativity.jpg" alt="The Nativity in Bethlehem — Mary, Joseph and Baby Black Jesus"
+               class="w-full h-32 sm:h-40 object-cover block" />
+          <div class="sacred-art-overlay absolute inset-0 flex items-end p-3">
+            <p class="text-xs sm:text-sm font-serif text-amber-50 drop-shadow">
+              “For unto you is born this day in the city of David a Savior, who is Christ the Lord.” — <strong class="text-amber-300">Luke 2:11</strong>
+            </p>
+          </div>
+        </div>
         <p class="text-xs sm:text-sm theme-secondary">
           Choose a perspective for your journey through Matthew, Mark, Luke, and John. Each city reveals unique insights tailored to your role—and you can switch roles anytime!
         </p>
@@ -664,7 +1076,7 @@
   <!-- ===================================================================== -->
   <!-- MODAL 2: ROADSIDE STORY POPUP QUIZ (Triggers at Points of Travel!)    -->
   <!-- ===================================================================== -->
-  <div id="quiz-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-3 sm:p-4 backdrop-blur-xs">
+  <div id="quiz-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/82 p-3 sm:p-4 backdrop-blur-xs">
     <div class="theme-panel border-2 rounded-2xl max-w-xl w-full max-h-[90dvh] flex flex-col overflow-hidden shadow-2xl"
          style="border-color: var(--border-accent);">
       <div class="px-4 sm:px-5 py-3.5 border-b flex items-center justify-between gap-2 shrink-0" style="border-color: var(--border-subtle);">
@@ -672,7 +1084,7 @@
           <div id="quiz-modal-kicker" class="text-[11px] font-mono uppercase tracking-wider theme-accent-text font-bold">
             ✦ Roadside Story Checkpoint · +75 Points
           </div>
-          <h2 id="quiz-modal-city" class="font-serif font-bold text-lg sm:text-xl">Bethlehem — The Nativity</h2>
+          <h2 id="quiz-modal-city" class="font-display font-bold text-base sm:text-xl">Bethlehem — The Nativity</h2>
         </div>
         <span id="quiz-modal-verses" class="verse-pill text-xs font-mono px-2.5 py-1 rounded-full shrink-0">
           Luke 2:1–20
@@ -686,12 +1098,11 @@
       </div>
 
       <div class="px-4 sm:px-5 py-3 border-t flex items-center justify-between gap-2 shrink-0" style="border-color: var(--border-subtle);">
-        <button id="btn-quiz-later" type="button" class="quick-chip px-3 py-2 rounded-lg text-xs font-mono">
+        <button id="btn-quiz-later" type="button" class="quick-chip px-3.5 py-2.5 rounded-xl text-xs font-mono min-h-[42px]">
           Skip for Now
         </button>
         <button id="btn-quiz-continue" type="button"
-                class="hidden px-4 py-2 rounded-lg text-xs font-mono font-bold"
-                style="background-color: var(--accent-soft); color: var(--accent-text); border: 1px solid var(--border-accent);">
+                class="hidden cta-primary px-4 py-2.5 rounded-xl text-xs font-mono font-bold min-h-[42px]">
           Continue Journey →
         </button>
       </div>
@@ -701,26 +1112,27 @@
   <!-- ===================================================================== -->
   <!-- MODAL 3: WORLD JSON UPLOAD, EXPORT & SIMPLE SCHEMA                    -->
   <!-- ===================================================================== -->
-  <div id="world-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-3 sm:p-4 backdrop-blur-xs">
-    <div class="theme-panel border rounded-2xl max-w-3xl w-full max-h-[90dvh] flex flex-col overflow-hidden shadow-2xl">
+  <div id="world-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-3 sm:p-4 backdrop-blur-xs">
+    <div class="theme-panel border-2 rounded-2xl max-w-3xl w-full max-h-[90dvh] flex flex-col overflow-hidden shadow-2xl"
+         style="border-color: var(--border-accent);">
       <div class="px-4 sm:px-5 py-3.5 border-b flex items-center justify-between shrink-0" style="border-color: var(--border-subtle);">
         <div>
-          <h2 class="font-serif font-bold text-lg">Game Data Manager &amp; World Schema</h2>
+          <h2 class="font-display font-bold text-lg">Game Data Manager &amp; World Schema</h2>
           <p class="text-xs theme-muted">Upload custom JSON Bible worlds, switch preset worlds, or inspect the schema.</p>
         </div>
-        <button id="btn-close-world-modal" type="button" class="quick-chip px-2.5 py-1.5 rounded-lg text-xs font-mono">
+        <button id="btn-close-world-modal" type="button" class="quick-chip px-3 py-2 rounded-xl text-xs font-mono min-h-[38px]">
           Close
         </button>
       </div>
 
       <div class="px-4 sm:px-5 pt-2.5 border-b flex gap-2 overflow-x-auto shrink-0" style="border-color: var(--border-subtle);">
-        <button type="button" data-modal-tab="upload" class="modal-tab-btn px-3 py-1.5 text-xs font-mono font-semibold rounded-t-lg border-b-2 whitespace-nowrap">
+        <button type="button" data-modal-tab="upload" class="modal-tab-btn px-3 py-2 text-xs font-mono font-semibold rounded-t-lg border-b-2 whitespace-nowrap">
           Upload / Switch World
         </button>
-        <button type="button" data-modal-tab="editor" class="modal-tab-btn px-3 py-1.5 text-xs font-mono font-semibold rounded-t-lg border-b-2 whitespace-nowrap">
+        <button type="button" data-modal-tab="editor" class="modal-tab-btn px-3 py-2 text-xs font-mono font-semibold rounded-t-lg border-b-2 whitespace-nowrap">
           Paste / Edit JSON
         </button>
-        <button type="button" data-modal-tab="schema" class="modal-tab-btn px-3 py-1.5 text-xs font-mono font-semibold rounded-t-lg border-b-2 whitespace-nowrap">
+        <button type="button" data-modal-tab="schema" class="modal-tab-btn px-3 py-2 text-xs font-mono font-semibold rounded-t-lg border-b-2 whitespace-nowrap">
           Simple JSON Schema
         </button>
       </div>
@@ -731,7 +1143,7 @@
         <!-- UPLOAD & PRESETS -->
         <div id="modal-panel-upload" class="space-y-4">
           <label for="world-file-input" id="dropzone-area"
-                 class="block border-2 border-dashed rounded-xl p-5 text-center cursor-pointer transition hover:border-amber-500/70 theme-elevated"
+                 class="block border-2 border-dashed rounded-xl p-5 text-center cursor-pointer transition hover:border-amber-400 theme-elevated"
                  style="border-color: var(--border-subtle);">
             <div class="font-mono text-sm font-semibold theme-accent-text mb-1">
               Tap to Upload World JSON (.json) or Drag &amp; Drop
@@ -752,10 +1164,10 @@
                 </p>
               </div>
               <div class="flex gap-1.5">
-                <button id="btn-load-default-world" type="button" class="quick-chip text-xs font-mono px-2.5 py-1.5 rounded-lg flex-1">
+                <button id="btn-load-default-world" type="button" class="cta-primary text-xs font-mono px-2.5 py-2 rounded-lg flex-1 min-h-[38px]">
                   Play
                 </button>
-                <button id="btn-download-default-world" type="button" class="quick-chip text-xs font-mono px-2.5 py-1.5 rounded-lg">
+                <button id="btn-download-default-world" type="button" class="quick-chip text-xs font-mono px-2.5 py-2 rounded-lg min-h-[38px]">
                   .json
                 </button>
               </div>
@@ -770,10 +1182,10 @@
                 </p>
               </div>
               <div class="flex gap-1.5">
-                <button id="btn-load-markluke-world" type="button" class="quick-chip text-xs font-mono px-2.5 py-1.5 rounded-lg flex-1">
+                <button id="btn-load-markluke-world" type="button" class="quick-chip text-xs font-mono px-2.5 py-2 rounded-lg flex-1 min-h-[38px]">
                   Play
                 </button>
-                <button id="btn-download-markluke-world" type="button" class="quick-chip text-xs font-mono px-2.5 py-1.5 rounded-lg">
+                <button id="btn-download-markluke-world" type="button" class="quick-chip text-xs font-mono px-2.5 py-2 rounded-lg min-h-[38px]">
                   .json
                 </button>
               </div>
@@ -788,10 +1200,10 @@
                 </p>
               </div>
               <div class="flex gap-1.5">
-                <button id="btn-load-mini-world" type="button" class="quick-chip text-xs font-mono px-2.5 py-1.5 rounded-lg flex-1">
+                <button id="btn-load-mini-world" type="button" class="quick-chip text-xs font-mono px-2.5 py-2 rounded-lg flex-1 min-h-[38px]">
                   Play
                 </button>
-                <button id="btn-download-mini-world" type="button" class="quick-chip text-xs font-mono px-2.5 py-1.5 rounded-lg">
+                <button id="btn-download-mini-world" type="button" class="quick-chip text-xs font-mono px-2.5 py-2 rounded-lg min-h-[38px]">
                   .json
                 </button>
               </div>
@@ -803,7 +1215,7 @@
               <h4 class="text-xs font-mono font-semibold theme-secondary">Export Active World Data</h4>
               <p class="text-xs theme-muted">Download the currently loaded world JSON to edit or share.</p>
             </div>
-            <button id="btn-export-active-world" type="button" class="quick-chip text-xs font-mono px-3 py-1.5 rounded-lg">
+            <button id="btn-export-active-world" type="button" class="quick-chip text-xs font-mono px-3 py-2 rounded-lg min-h-[38px]">
               Export Active World (.json)
             </button>
           </div>
@@ -813,16 +1225,15 @@
         <div id="modal-panel-editor" class="hidden space-y-3">
           <div class="flex items-center justify-between gap-2">
             <p class="text-xs theme-muted">Edit active JSON or paste your own custom world JSON:</p>
-            <button id="btn-populate-editor" type="button" class="quick-chip text-xs font-mono px-2.5 py-1 rounded">
+            <button id="btn-populate-editor" type="button" class="quick-chip text-xs font-mono px-2.5 py-1.5 rounded-lg">
               Reload Active JSON
             </button>
           </div>
           <textarea id="json-editor-textarea" rows="12" spellcheck="false"
-                    class="w-full theme-input border rounded-xl p-3 font-mono text-xs leading-relaxed focus:outline-none focus:ring-2 focus:ring-amber-500/40"></textarea>
+                    class="w-full theme-input border rounded-xl p-3 font-mono text-xs leading-relaxed focus:outline-none focus:ring-2 focus:ring-amber-400/50"></textarea>
           <div class="flex justify-end">
             <button id="btn-apply-json-editor" type="button"
-                    class="px-4 py-2 rounded-lg font-mono text-xs font-semibold"
-                    style="background-color: var(--accent-soft); color: var(--accent-text); border: 1px solid var(--border-accent);">
+                    class="cta-primary px-4 py-2.5 rounded-xl font-mono text-xs font-bold min-h-[42px]">
               Validate &amp; Load Custom JSON World
             </button>
           </div>

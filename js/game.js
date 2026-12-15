@@ -16,8 +16,9 @@
   const STORAGE_KEYS = {
     WORLD_MODE: "bible_zork_world_mode_v2",
     CUSTOM_WORLD: "bible_zork_custom_world_v2",
-    THEME: "bible_zork_theme_v2",
+    THEME: "bible_zork_theme_v3_christmas",
     FONT_PT: "bible_zork_font_pt_v2",
+    WELCOME_SEEN: "bible_zork_welcome_seen_v1",
     SAVE_PREFIX: "bible_zork_save_v2_"
   };
 
@@ -105,12 +106,103 @@
     out: "OUT"
   };
 
-  const THEMES = ["lantern", "parchment", "zork-crt"];
+  const THEMES = ["nativity", "bethlehem", "midnight"];
   const THEME_LABELS = {
-    lantern: "Lantern",
-    parchment: "Parchment",
-    "zork-crt": "Zork CRT"
+    nativity: "Nativity",
+    bethlehem: "Bethlehem Ivory",
+    midnight: "Midnight Mass"
   };
+  const THEME_META_COLORS = {
+    nativity: "#081711",
+    bethlehem: "#f7efe0",
+    midnight: "#080d1c"
+  };
+
+  const DIRECTION_ARROWS = {
+    north: "⬆",
+    south: "⬇",
+    east: "➡",
+    west: "⬅",
+    up: "⤴",
+    down: "⤵",
+    in: "🚪",
+    out: "🚶"
+  };
+
+  // Sacred Christian Christmas & Black Jesus Artwork Collection
+  const SACRED_GALLERY = [
+    {
+      id: "nativity",
+      src: "./images/black-jesus-nativity.jpg",
+      title: "The Nativity in Bethlehem",
+      shortTitle: "The Nativity",
+      verse: "Luke 2:7–12",
+      caption: "Mary and Joseph watch tenderly over Baby Black Jesus sleeping in a wooden manger beneath the radiant Star of Bethlehem."
+    },
+    {
+      id: "teaching",
+      src: "./images/black-jesus-teaching.jpg",
+      title: "Black Jesus Teaching on the Hillside",
+      shortTitle: "Teaching",
+      verse: "Matthew 5:1–16",
+      caption: "Jesus teaches the Beatitudes and the Kingdom of God beneath Galilean olive trees wrapped in warm golden light."
+    },
+    {
+      id: "galilee",
+      src: "./images/black-jesus-galilee.jpg",
+      title: "Peace, Be Still — Sea of Galilee",
+      shortTitle: "Sea of Galilee",
+      verse: "Mark 4:39",
+      caption: "Black Jesus stands serenely in the fishing boat calming the stormy waves as golden heavenly light breaks through the clouds."
+    },
+    {
+      id: "magi",
+      src: "./images/bethlehem-magi.jpg",
+      title: "Balthazar of the Magi & Shepherds",
+      shortTitle: "Magi & Star",
+      verse: "Matthew 2:1–11",
+      caption: "King Balthazar bearing gold and frankincense joins humble shepherds beneath the Star of Bethlehem shining over Judea."
+    },
+    {
+      id: "jerusalem",
+      src: "./images/black-jesus-jerusalem.jpg",
+      title: "Light of the World in Jerusalem",
+      shortTitle: "Jerusalem Dawn",
+      verse: "John 8:12",
+      caption: "Black Jesus walks in luminous ivory and crimson robes along an olive-lined path toward Jerusalem in the morning light."
+    }
+  ];
+
+  const LOCATION_ART_MAP = {
+    bethlehem: "nativity",
+    jericho: "magi",
+    "jordan-river": "magi",
+    nazareth: "teaching",
+    beatitudes: "teaching",
+    capernaum: "teaching",
+    sychar: "teaching",
+    cana: "teaching",
+    nain: "teaching",
+    "sea-of-galilee": "galilee",
+    bethsaida: "galilee",
+    jerusalem: "jerusalem",
+    bethany: "jerusalem",
+    emmaus: "jerusalem"
+  };
+
+  function getArtForLocation(loc) {
+    if (!loc) return SACRED_GALLERY[0];
+    const mappedId = LOCATION_ART_MAP[loc.id];
+    if (mappedId) {
+      return SACRED_GALLERY.find((a) => a.id === mappedId) || SACRED_GALLERY[0];
+    }
+    const text = `${loc.id} ${loc.name} ${loc.region || ""}`.toLowerCase();
+    if (text.includes("bethlehem") || text.includes("manger") || text.includes("nativity")) return SACRED_GALLERY[0];
+    if (text.includes("sea") || text.includes("boat") || text.includes("shore") || text.includes("gerasene")) return SACRED_GALLERY[2];
+    if (text.includes("jerusalem") || text.includes("emmaus") || text.includes("bethany") || text.includes("tomb")) return SACRED_GALLERY[4];
+    if (text.includes("magi") || text.includes("star") || text.includes("jordan") || text.includes("jericho")) return SACRED_GALLERY[3];
+    return SACRED_GALLERY[1];
+  }
 
   // Runtime state
   let activeWorld = null;
@@ -125,6 +217,9 @@
   let activeSideTab = "map";
   let activeMobileNav = "adventure";
   let inlineMapOpen = false;
+  let mobileKeyboardOpen = false;
+  let activeDialogueCharId = null;
+  let activeGalleryArtId = "nativity";
   let toastTimer = null;
 
   const dom = {};
@@ -149,14 +244,18 @@
     dom.btnFontReset = document.getElementById("btn-font-reset");
     dom.btnFontIncrease = document.getElementById("btn-font-increase");
     dom.fontSizeLabel = document.getElementById("font-size-label");
+    dom.mobileFontSizeLabel = document.getElementById("mobile-font-size-label");
 
     dom.travelRouteBanner = document.getElementById("travel-route-banner");
+    dom.cityFlowStepper = document.getElementById("city-flow-stepper");
     dom.btnToggleInlineMap = document.getElementById("btn-toggle-inline-map");
     dom.inlineMapToggleLabel = document.getElementById("inline-map-toggle-label");
     dom.inlineMapDrawer = document.getElementById("inline-map-drawer");
     dom.inlineSvgMap = document.getElementById("inline-svg-map");
 
     dom.terminalOutput = document.getElementById("terminal-output");
+    dom.primaryFlowCta = document.getElementById("primary-flow-cta");
+    dom.btnToggleKeyboard = document.getElementById("btn-toggle-keyboard");
     dom.quickActions = document.getElementById("quick-actions");
     dom.commandForm = document.getElementById("command-form");
     dom.commandInput = document.getElementById("command-input");
@@ -180,6 +279,7 @@
     dom.sceneInventory = document.getElementById("scene-inventory");
     dom.inventoryCount = document.getElementById("inventory-count");
 
+    dom.storyPanelArt = document.getElementById("story-panel-art");
     dom.storyBookBadges = document.getElementById("story-book-badges");
     dom.storyPanelTitle = document.getElementById("story-panel-title");
     dom.storyPanelVerses = document.getElementById("story-panel-verses");
@@ -197,6 +297,16 @@
     dom.journalCountBadge = document.getElementById("journal-count-badge");
     dom.journalFilter = document.getElementById("journal-filter");
     dom.journalEntries = document.getElementById("journal-entries");
+
+    // Mobile Menu, First-Time Welcome Banner & Sacred Gallery Modals
+    dom.mobileMenuModal = document.getElementById("mobile-menu-modal");
+    dom.welcomeModal = document.getElementById("welcome-modal");
+    dom.galleryModal = document.getElementById("gallery-modal");
+    dom.galleryFeaturedImg = document.getElementById("gallery-featured-img");
+    dom.galleryFeaturedTitle = document.getElementById("gallery-featured-title");
+    dom.galleryFeaturedVerse = document.getElementById("gallery-featured-verse");
+    dom.galleryFeaturedCaption = document.getElementById("gallery-featured-caption");
+    dom.galleryThumbs = document.getElementById("gallery-thumbs");
 
     // Role Modal
     dom.roleModal = document.getElementById("role-modal");
@@ -263,6 +373,9 @@
     document.documentElement.style.setProperty("--reader-font-pt", `${clamped}pt`);
     if (dom.fontSizeLabel) {
       dom.fontSizeLabel.textContent = `${clamped}pt`;
+    }
+    if (dom.mobileFontSizeLabel) {
+      dom.mobileFontSizeLabel.textContent = `${clamped}pt`;
     }
     if (dom.btnFontDecrease) {
       dom.btnFontDecrease.style.opacity = clamped <= FONT_CONFIG.MIN ? "0.4" : "1";
@@ -654,23 +767,63 @@
     `);
   }
 
+  function buildSacredArtCardHtml(art, compact = false) {
+    if (!art) return "";
+    const heightClass = compact ? "h-36 sm:h-48" : "h-44 sm:h-56";
+    return `
+      <button type="button" data-open-art="${escapeHtml(art.id)}"
+              class="sacred-art-frame w-full text-left block group focus:outline-none focus:ring-2 focus:ring-amber-400">
+        <img src="${escapeHtml(art.src)}" alt="${escapeHtml(art.title)}" loading="lazy"
+             class="w-full ${heightClass} object-cover block transition-transform duration-300 group-hover:scale-[1.02]" />
+        <div class="sacred-art-overlay absolute inset-0 flex flex-col justify-end p-3 sm:p-4">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-display font-bold text-sm sm:text-base text-amber-100 drop-shadow truncate">
+              ${escapeHtml(art.title)}
+            </span>
+            <span class="verse-pill text-[10px] sm:text-xs font-mono px-2 py-0.5 rounded-full shrink-0">
+              ${escapeHtml(art.verse)}
+            </span>
+          </div>
+          <div class="text-[11px] font-mono text-amber-200/85 mt-0.5 flex items-center justify-between gap-2">
+            <span class="truncate">${escapeHtml(art.caption)}</span>
+            <span class="shrink-0 underline">Expand</span>
+          </div>
+        </div>
+      </button>
+    `;
+  }
+
   function printWelcomeBanner(resumed) {
     const booksSet = new Set();
     activeWorld.locations.forEach((l) => (l.story?.books || []).forEach((b) => booksSet.add(b)));
     const booksLabel = Array.from(booksSet).join(" · ") || "Matthew · Mark · Luke · John";
     const role = getActiveRole();
 
+    const thumbStrip = SACRED_GALLERY.map(
+      (art) => `
+        <button type="button" data-open-art="${escapeHtml(art.id)}"
+                class="relative rounded-xl overflow-hidden border transition hover:border-amber-300 active:scale-95 shrink-0 w-24 sm:w-28 text-left"
+                style="border-color: var(--border-subtle);" title="View ${escapeHtml(art.title)}">
+          <img src="${escapeHtml(art.src)}" alt="${escapeHtml(art.title)}" class="w-full h-14 sm:h-16 object-cover block" />
+          <div class="px-1.5 py-1 text-[10px] font-mono truncate theme-elevated theme-accent-text">
+            ${escapeHtml(art.shortTitle)}
+          </div>
+        </button>
+      `
+    ).join("");
+
     appendHtmlBlock(`
-      <div class="theme-elevated border rounded-2xl p-4 sm:p-5 space-y-2.5">
-        <div class="flex flex-wrap items-center justify-between gap-2">
+      <div class="theme-elevated border rounded-2xl p-3.5 sm:p-5 space-y-3">
+        ${buildSacredArtCardHtml(SACRED_GALLERY[0], false)}
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
           <span class="reader-chip font-mono uppercase tracking-wider verse-pill px-2.5 py-0.5 rounded-full">
-            ${escapeHtml(booksLabel)}
+            ✦ ${escapeHtml(booksLabel)}
           </span>
           <span class="reader-chip font-mono theme-muted">
             ${resumed ? "Resumed from localStorage" : "+25 pts · Journey Begun"}
           </span>
         </div>
-        <h2 class="reader-title font-bold tracking-tight theme-accent-text">
+        <h2 class="reader-title font-display font-bold tracking-tight theme-accent-text">
           ${escapeHtml(activeWorld.title)}
         </h2>
         ${
@@ -678,11 +831,22 @@
             ? `<p>${escapeHtml(activeWorld.introText)}</p>`
             : ""
         }
-        <div class="pt-2 border-t flex flex-wrap items-center justify-between gap-2" style="border-color: var(--border-subtle);">
+        <div class="space-y-1.5 pt-1">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-mono uppercase tracking-wider theme-muted">Sacred Christmas &amp; Gospel Artwork (Tap any)</span>
+            <button type="button" data-action="open-gallery" class="text-[11px] font-mono theme-accent-text underline">
+              View All
+            </button>
+          </div>
+          <div class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
+            ${thumbStrip}
+          </div>
+        </div>
+        <div class="pt-2.5 border-t flex flex-wrap items-center justify-between gap-2" style="border-color: var(--border-subtle);">
           <span class="reader-sub font-mono theme-secondary">
             Traveling as: <strong class="theme-accent-text">${escapeHtml(role.icon || "👣")} ${escapeHtml(role.name)}</strong>
           </span>
-          <button type="button" data-action="open-role-modal" class="quick-chip reader-chip font-mono px-2.5 py-1 rounded-lg">
+          <button type="button" data-action="open-role-modal" class="quick-chip reader-chip font-mono px-3 py-1.5 rounded-xl min-h-[38px]">
             Change Role
           </button>
         </div>
@@ -696,10 +860,11 @@
     const exitsEntries = Object.entries(loc.exits || {});
     const isStoryRead = gameState.storiesRead.includes(loc.id);
     const roleNote = getRolePerspectiveForLocation(loc);
+    const cityArt = getArtForLocation(loc);
 
     const travelHeader = arrivedFromLoc
-      ? `<div class="reader-sub font-mono px-3 py-1.5 rounded-lg theme-elevated border flex flex-wrap items-center justify-between gap-2">
-           <span>🚶 Traveled: <strong>${escapeHtml(arrivedFromLoc.name.split("—")[0].trim())}</strong> ──▶ <strong class="theme-accent-text">${escapeHtml(loc.name.split("—")[0].trim())}</strong></span>
+      ? `<div class="reader-sub font-mono px-3 py-2 rounded-xl theme-elevated border flex flex-wrap items-center justify-between gap-2">
+           <span>✦ Traveled: <strong>${escapeHtml(arrivedFromLoc.name.split("—")[0].trim())}</strong> ──▶ <strong class="theme-accent-text">${escapeHtml(loc.name.split("—")[0].trim())}</strong></span>
            ${earnedVisitPts > 0 ? `<span style="color: var(--success);">+${earnedVisitPts} pts (New City!)</span>` : `<span class="theme-muted">Visited</span>`}
          </div>`
       : "";
@@ -709,9 +874,10 @@
         const targetLoc = locationMap.get(targetId);
         const shortName = targetLoc ? targetLoc.name.split("—")[0].trim() : targetId;
         const visitedTarget = gameState.visitedLocations.includes(targetId);
-        return `<button type="button" data-run-cmd="${escapeHtml(dir)}" class="quick-chip reader-chip font-mono px-2.5 py-1 rounded-lg inline-flex items-center gap-1.5">
-          <span class="font-bold uppercase theme-accent-text">${escapeHtml(dir)}</span>
-          <span>→ ${escapeHtml(shortName)}${visitedTarget ? "" : " ★"}</span>
+        const arrow = DIRECTION_ARROWS[dir] || "→";
+        return `<button type="button" data-run-cmd="${escapeHtml(dir)}" class="quick-chip reader-chip font-mono px-3 py-2 rounded-xl inline-flex items-center gap-1.5 min-h-[42px]">
+          <span class="font-bold uppercase theme-accent-text">${arrow} ${escapeHtml(dir)}</span>
+          <span>· ${escapeHtml(shortName)}${visitedTarget ? "" : " ★"}</span>
         </button>`;
       })
       .join(" ");
@@ -719,12 +885,12 @@
     const charsHtml =
       charsHere.length > 0
         ? `<div class="pt-1">
-            <span class="font-mono reader-sub uppercase tracking-wider theme-muted">People here (tap or ask):</span>
-            <div class="flex flex-wrap gap-1.5 mt-1">
+            <span class="font-mono reader-sub uppercase tracking-wider theme-muted">People here (tap to greet &amp; ask):</span>
+            <div class="flex flex-wrap gap-2 mt-1.5">
               ${charsHere
                 .map(
                   (c) =>
-                    `<button type="button" data-run-cmd="talk to ${escapeHtml(c.name)}" class="quick-chip reader-chip font-mono px-2.5 py-1 rounded-lg">
+                    `<button type="button" data-run-cmd="talk to ${escapeHtml(c.name)}" class="quick-chip reader-chip font-mono px-3 py-2 rounded-xl min-h-[42px]">
                       💬 <strong class="theme-accent-text">${escapeHtml(c.name)}</strong> <span class="opacity-75">(${escapeHtml(c.role || "Witness")})</span>
                     </button>`
                 )
@@ -735,37 +901,40 @@
 
     const itemsHtml =
       itemsHere.length > 0
-        ? `<div>
+        ? `<div class="pt-1">
             <span class="font-mono reader-sub uppercase tracking-wider theme-muted">Objects nearby:</span>
-            ${itemsHere
-              .map(
-                (it) =>
-                  `<button type="button" data-run-cmd="examine ${escapeHtml(it.name)}" class="underline decoration-dotted underline-offset-4 theme-secondary hover:opacity-80 mx-1">${escapeHtml(it.name)}</button>`
-              )
-              .join(", ")}
+            <div class="flex flex-wrap gap-1.5 mt-1.5">
+              ${itemsHere
+                .map(
+                  (it) =>
+                    `<button type="button" data-run-cmd="examine ${escapeHtml(it.name)}" class="quick-chip reader-chip font-mono px-2.5 py-1.5 rounded-xl min-h-[38px]">🔍 ${escapeHtml(it.name)}${it.portable ? " (+10)" : ""}</button>`
+                )
+                .join("")}
+            </div>
           </div>`
         : "";
 
     appendHtmlBlock(`
       <div class="space-y-3 pt-3 border-t" style="border-color: var(--border-subtle);">
         ${travelHeader}
+        ${arrivedFromLoc ? buildSacredArtCardHtml(cityArt, true) : ""}
         <div class="flex flex-wrap items-start justify-between gap-2">
           <div>
-            <h3 class="reader-title font-mono font-bold tracking-wide uppercase theme-accent-text">
+            <h3 class="reader-title font-display font-bold tracking-wide uppercase theme-accent-text">
               ${escapeHtml(loc.name)}
             </h3>
             <div class="reader-sub font-mono theme-muted">
               ${escapeHtml(loc.region || "Holy Land")} · ${escapeHtml((loc.story.books || []).join(", "))} (${escapeHtml(loc.story.verses)})
             </div>
           </div>
-          <div class="flex flex-wrap gap-1.5">
-            <button type="button" data-run-cmd="story" class="verse-pill reader-chip font-mono px-2.5 py-1 rounded-lg hover:opacity-90 transition">
-              ${isStoryRead ? "✓ Read Story" : "📜 Read Story (+50 pts)"}
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-run-cmd="story" class="${isStoryRead ? "verse-pill" : "cta-primary"} reader-chip font-mono font-bold px-3 py-2 rounded-xl min-h-[42px]">
+              ${isStoryRead ? "✓ Story Read" : "📖 Read Story (+50)"}
             </button>
             ${
               loc.story?.reflection
-                ? `<button type="button" data-action="open-city-quiz" class="quick-chip reader-chip font-mono px-2.5 py-1 rounded-lg">
-                    ${gameState.reflectionsSolved.includes(loc.id) ? "✓ Quiz Done" : "✦ Quiz (+75 pts)"}
+                ? `<button type="button" data-action="open-city-quiz" class="quick-chip reader-chip font-mono font-semibold px-3 py-2 rounded-xl min-h-[42px]">
+                    ${gameState.reflectionsSolved.includes(loc.id) ? "✓ Quiz Done" : "✦ Quiz (+75)"}
                    </button>`
                 : ""
             }
@@ -774,16 +943,18 @@
 
         <p>${escapeHtml(loc.description)}</p>
 
-        <div class="theme-quote rounded-r-xl px-3.5 py-2 reader-sub theme-secondary">
+        <div class="theme-quote rounded-r-xl px-3.5 py-2.5 reader-sub theme-secondary">
           ${escapeHtml(roleNote)}
         </div>
 
         ${charsHtml}
         ${itemsHtml}
 
-        <div class="flex flex-wrap items-center gap-1.5 pt-1">
-          <span class="font-mono reader-sub uppercase tracking-wider theme-muted mr-1">Roads Out:</span>
-          ${exitsHtml || '<span class="reader-sub font-mono theme-muted">None</span>'}
+        <div class="pt-1 space-y-1.5">
+          <div class="font-mono reader-sub uppercase tracking-wider theme-muted">Roads Out:</div>
+          <div class="flex flex-wrap items-center gap-2">
+            ${exitsHtml || '<span class="reader-sub font-mono theme-muted">None</span>'}
+          </div>
         </div>
       </div>
     `);
@@ -864,6 +1035,7 @@
 
   function printCharacterGreeting(character) {
     gameState.lastTalkedCharacterId = character.id;
+    activeDialogueCharId = character.id;
     const roleIntro = getRoleGreetingPrefix(character);
 
     const topicButtons = (character.qa || [])
@@ -1185,7 +1357,7 @@
     dom.quizModal.classList.add("hidden");
     dom.quizModal.classList.remove("flex");
     activeQuizModalLocId = null;
-    dom.commandInput.focus();
+    if (window.innerWidth >= 1024) dom.commandInput.focus();
   }
 
   function evaluateQuizChoice(loc, chosenIdx, source) {
@@ -1389,7 +1561,7 @@
   function closeRoleModal() {
     dom.roleModal.classList.add("hidden");
     dom.roleModal.classList.remove("flex");
-    dom.commandInput.focus();
+    if (window.innerWidth >= 1024) dom.commandInput.focus();
   }
 
   function selectRole(roleId) {
@@ -1449,6 +1621,7 @@
     gameState.currentLocation = nextLoc.id;
     gameState.moves += 1;
     gameState.lastTalkedCharacterId = null;
+    activeDialogueCharId = null;
     pendingReflectionLocId = null;
 
     const edgeKey = makeEdgeKey(departedLoc.id, nextLoc.id);
@@ -1916,6 +2089,11 @@
       return;
     }
 
+    if (["welcome", "intro", "about", "tutorial"].includes(verb)) {
+      openWelcomeModal();
+      return;
+    }
+
     if (findCharacterMatch(norm, loc.characters || [])) {
       printCharacterGreeting(findCharacterMatch(norm, loc.characters || []));
       return;
@@ -2138,38 +2316,184 @@
   }
 
   // =========================================================================
-  // UI Panels Update
+  // Guided City 3-Step Flow Stepper & Mobile-First Action Dock
   // =========================================================================
-  function renderQuickActions(loc) {
-    const chips = [];
+  function getNextRecommendedExit(loc) {
+    const exits = Object.entries(loc.exits || {});
+    if (exits.length === 0) return null;
+    const unvisited = exits.find(([, destId]) => !gameState.visitedLocations.includes(destId));
+    return unvisited || exits[0];
+  }
 
+  function renderCityFlowStepper(loc) {
+    if (!dom.cityFlowStepper) return;
+    const storyDone = gameState.storiesRead.includes(loc.id);
+    const hasQuiz = Boolean(loc.story?.reflection);
+    const quizDone = !hasQuiz || gameState.reflectionsSolved.includes(loc.id);
+    const nextExit = getNextRecommendedExit(loc);
+    const nextCityName = nextExit
+      ? (locationMap.get(nextExit[1])?.name.split("—")[0].trim() || nextExit[0])
+      : "Explore";
+
+    const stepStyle = (done, active) => {
+      if (done) {
+        return "background-color: rgba(74, 222, 128, 0.14); border: 1px solid var(--success); color: var(--success);";
+      }
+      if (active) {
+        return "background-color: var(--crimson-soft); border: 1px solid var(--border-accent); color: var(--accent-text);";
+      }
+      return "background-color: var(--bg-elevated); border: 1px solid var(--border-subtle); color: var(--text-muted);";
+    };
+
+    const step1Active = !storyDone;
+    const step2Active = storyDone && !quizDone;
+    const step3Active = storyDone && quizDone;
+
+    dom.cityFlowStepper.innerHTML = `
+      <button type="button" data-run-cmd="story"
+              class="flow-step-pill rounded-xl px-2 py-1.5 font-mono text-[11px] font-semibold truncate text-center min-h-[34px]"
+              style="${stepStyle(storyDone, step1Active)}">
+        ${storyDone ? "✓ 1. Story" : "1. Read Story"}
+      </button>
+      <button type="button" ${hasQuiz ? 'data-action="open-city-quiz"' : 'data-run-cmd="look"'}
+              class="flow-step-pill rounded-xl px-2 py-1.5 font-mono text-[11px] font-semibold truncate text-center min-h-[34px]"
+              style="${stepStyle(quizDone, step2Active)}">
+        ${quizDone ? "✓ 2. Quiz" : "2. Story Quiz"}
+      </button>
+      <button type="button" ${nextExit ? `data-run-cmd="${escapeHtml(nextExit[0])}"` : 'data-run-cmd="map"'}
+              class="flow-step-pill rounded-xl px-2 py-1.5 font-mono text-[11px] font-semibold truncate text-center min-h-[34px]"
+              style="${stepStyle(false, step3Active)}">
+        ${nextExit ? `3. Go ${escapeHtml(nextCityName)} →` : "3. Explore Map"}
+      </button>
+    `;
+  }
+
+  function renderQuickActions(loc) {
+    const chars = loc.characters || [];
+    const activeChar = activeDialogueCharId ? chars.find((c) => c.id === activeDialogueCharId) : null;
+    const storyDone = gameState.storiesRead.includes(loc.id);
+    const hasQuiz = Boolean(loc.story?.reflection);
+    const quizDone = !hasQuiz || gameState.reflectionsSolved.includes(loc.id);
+    const nextExit = getNextRecommendedExit(loc);
+
+    // 1. Primary Smart Next-Step CTA (Always 1 big clear thumb button!)
+    if (dom.primaryFlowCta) {
+      if (activeChar) {
+        dom.primaryFlowCta.innerHTML = `
+          <button type="button" data-action="exit-dialogue-deck"
+                  class="quick-chip w-full py-2.5 px-3.5 rounded-xl font-mono text-xs sm:text-sm font-bold flex items-center justify-between gap-2 min-h-[44px]">
+            <span class="truncate">💬 Asking ${escapeHtml(activeChar.name)}</span>
+            <span class="theme-accent-text shrink-0">← City Buttons</span>
+          </button>
+        `;
+      } else if (!storyDone) {
+        dom.primaryFlowCta.innerHTML = `
+          <button type="button" data-run-cmd="story"
+                  class="cta-primary w-full py-2.5 px-4 rounded-xl font-mono text-xs sm:text-sm font-bold flex items-center justify-center gap-2 min-h-[44px]">
+            <span>📖</span>
+            <span>Read ${escapeHtml(loc.name.split("—")[0].trim())} Story (+50 pts)</span>
+          </button>
+        `;
+      } else if (hasQuiz && !quizDone) {
+        dom.primaryFlowCta.innerHTML = `
+          <button type="button" data-action="open-city-quiz"
+                  class="cta-primary w-full py-2.5 px-4 rounded-xl font-mono text-xs sm:text-sm font-bold flex items-center justify-center gap-2 min-h-[44px]">
+            <span>✦</span>
+            <span>Take Story Quiz (+75 pts)</span>
+          </button>
+        `;
+      } else if (nextExit) {
+        const [dir, destId] = nextExit;
+        const destLoc = locationMap.get(destId);
+        const shortDest = destLoc ? destLoc.name.split("—")[0].trim() : dir;
+        const isUnvisited = !gameState.visitedLocations.includes(destId);
+        const arrow = DIRECTION_ARROWS[dir] || "→";
+        dom.primaryFlowCta.innerHTML = `
+          <button type="button" data-run-cmd="${escapeHtml(dir)}"
+                  class="cta-primary w-full py-2.5 px-4 rounded-xl font-mono text-xs sm:text-sm font-bold flex items-center justify-center gap-2 min-h-[44px]">
+            <span>${arrow}</span>
+            <span>Travel ${escapeHtml(dir.toUpperCase())} to ${escapeHtml(shortDest)}${isUnvisited ? " ★ (+25)" : ""}</span>
+          </button>
+        `;
+      } else {
+        dom.primaryFlowCta.innerHTML = `
+          <button type="button" data-run-cmd="look"
+                  class="cta-primary w-full py-2.5 px-4 rounded-xl font-mono text-xs sm:text-sm font-bold flex items-center justify-center gap-2 min-h-[44px]">
+            <span>✦</span>
+            <span>Inspect ${escapeHtml(loc.name.split("—")[0].trim())}</span>
+          </button>
+        `;
+      }
+    }
+
+    // 2. Contextual Touch Buttons Grid / Strip
+    if (activeChar && (activeChar.qa || []).length > 0) {
+      dom.quickActions.innerHTML = (activeChar.qa || [])
+        .map((q) => {
+          const asked = gameState.scoredEvents.includes(
+            `qa:${gameState.currentLocation}:${activeChar.id}:${q.topic}`
+          );
+          const cmd = `ask ${activeChar.name} about ${q.topic}`;
+          const label = q.sampleQuestion || `Ask about ${q.topic}`;
+          return `
+            <button type="button" data-run-cmd="${escapeHtml(cmd)}"
+                    class="${asked ? "quick-chip opacity-80" : "verse-pill"} text-left text-xs font-mono px-3 py-2 rounded-xl min-h-[42px] flex-1 min-w-[200px]">
+              ${asked ? "✓" : "?"} ${escapeHtml(label)}${asked ? "" : " (+15)"}
+            </button>
+          `;
+        })
+        .join("");
+      return;
+    }
+
+    const buttons = [];
+
+    // Roads out (with clear arrows and unvisited star)
     Object.entries(loc.exits || {}).forEach(([dir, destId]) => {
       const dest = locationMap.get(destId);
       const shortDest = dest ? dest.name.split("—")[0].trim() : dir;
-      chips.push({ label: `${dir.toUpperCase()} → ${shortDest}`, cmd: dir });
+      const isNew = !gameState.visitedLocations.includes(destId);
+      const arrow = DIRECTION_ARROWS[dir] || "→";
+      buttons.push({
+        label: `${arrow} ${shortDest}${isNew ? " ★" : ""}`,
+        cmd: dir,
+        kind: "travel"
+      });
     });
 
-    if (!gameState.storiesRead.includes(loc.id)) {
-      chips.push({ label: "📜 Read Story (+50)", cmd: "story" });
-    } else if (loc.story?.reflection && !gameState.reflectionsSolved.includes(loc.id)) {
-      chips.push({ label: "✦ Quiz (+75)", cmd: "quiz" });
-    }
-
-    (loc.characters || []).forEach((ch) => {
-      chips.push({ label: `💬 ${ch.name}`, cmd: `talk to ${ch.name}` });
+    // People to talk to
+    chars.forEach((ch) => {
+      const shortChar = ch.name.split("(")[0].trim();
+      buttons.push({
+        label: `💬 ${shortChar}`,
+        cmd: `talk to ${ch.name}`,
+        kind: "person"
+      });
     });
 
+    // Portable items
     getItemsInLocation(loc.id)
       .filter((it) => it.portable)
       .forEach((it) => {
-        chips.push({ label: `+ Take ${it.name}`, cmd: `take ${it.name}` });
+        buttons.push({
+          label: `🎁 Take ${it.name}`,
+          cmd: `take ${it.name}`,
+          kind: "item"
+        });
       });
 
-    dom.quickActions.innerHTML = chips
-      .map(
-        (c) =>
-          `<button type="button" data-run-cmd="${escapeHtml(c.cmd)}" class="quick-chip text-xs font-mono px-3 py-1.5 rounded-full shrink-0 whitespace-nowrap min-h-[34px]">${escapeHtml(c.label)}</button>`
-      )
+    // Ensure Story / Quiz quick buttons remain reachable even when already done
+    if (storyDone && hasQuiz && !quizDone) {
+      buttons.push({ label: "📖 Re-read Story", cmd: "story", kind: "meta" });
+    } else if (!storyDone && hasQuiz && !quizDone) {
+      buttons.push({ label: "✦ Story Quiz (+75)", cmd: "quiz", kind: "meta" });
+    }
+
+    dom.quickActions.innerHTML = buttons
+      .map((b) => {
+        const extraClass = b.kind === "travel" ? "crimson-pill font-semibold" : "quick-chip";
+        return `<button type="button" data-run-cmd="${escapeHtml(b.cmd)}" class="${extraClass} text-xs font-mono px-3 py-2 rounded-xl whitespace-nowrap min-h-[40px] flex-grow sm:flex-grow-0">${escapeHtml(b.label)}</button>`;
+      })
       .join("");
   }
 
@@ -2211,6 +2535,9 @@
 
   function renderStoryPanel(loc, lastChosenIdx = null, lastCorrect = null) {
     const story = loc.story;
+    if (dom.storyPanelArt) {
+      dom.storyPanelArt.innerHTML = buildSacredArtCardHtml(getArtForLocation(loc), true);
+    }
     dom.storyBookBadges.innerHTML = (story.books || [])
       .map((b) => `<span class="verse-pill text-xs font-mono px-2 py-0.5 rounded-full">${escapeHtml(b)}</span>`)
       .join("");
@@ -2354,6 +2681,7 @@
     dom.currentRegionBadge.textContent = loc.region || "Holy Land";
 
     renderTravelRouteBanner(loc);
+    renderCityFlowStepper(loc);
     const svgMapHtml = buildSvgMapMarkup();
     dom.worldMapGrid.innerHTML = svgMapHtml;
     dom.inlineSvgMap.innerHTML = svgMapHtml;
@@ -2394,15 +2722,137 @@
 
     document.querySelectorAll(".mobile-nav-btn").forEach((btn) => {
       const selected = btn.getAttribute("data-mobile-nav") === navTarget;
+      btn.setAttribute("data-active", selected ? "true" : "false");
       btn.style.color = selected ? "var(--accent-text)" : "var(--text-muted)";
       btn.style.backgroundColor = selected ? "var(--accent-soft)" : "transparent";
     });
   }
 
+  function toggleMobileKeyboard(forceState) {
+    mobileKeyboardOpen = typeof forceState === "boolean" ? forceState : !mobileKeyboardOpen;
+    if (window.innerWidth < 1024) {
+      dom.commandForm.classList.toggle("hidden", !mobileKeyboardOpen);
+      if (dom.btnToggleKeyboard) {
+        dom.btnToggleKeyboard.setAttribute("aria-expanded", mobileKeyboardOpen ? "true" : "false");
+        dom.btnToggleKeyboard.style.borderColor = mobileKeyboardOpen ? "var(--accent)" : "";
+        dom.btnToggleKeyboard.style.color = mobileKeyboardOpen ? "var(--accent-text)" : "";
+      }
+      if (mobileKeyboardOpen) {
+        dom.commandInput.focus();
+      }
+    }
+  }
+
+  function renderGalleryModal(artId) {
+    const art = SACRED_GALLERY.find((a) => a.id === artId) || SACRED_GALLERY[0];
+    activeGalleryArtId = art.id;
+
+    if (dom.galleryFeaturedImg) {
+      dom.galleryFeaturedImg.src = art.src;
+      dom.galleryFeaturedImg.alt = art.title;
+    }
+    if (dom.galleryFeaturedTitle) dom.galleryFeaturedTitle.textContent = art.title;
+    if (dom.galleryFeaturedVerse) dom.galleryFeaturedVerse.textContent = art.verse;
+    if (dom.galleryFeaturedCaption) dom.galleryFeaturedCaption.textContent = art.caption;
+
+    if (dom.galleryThumbs) {
+      dom.galleryThumbs.innerHTML = SACRED_GALLERY.map((item) => {
+        const active = item.id === art.id;
+        return `
+          <button type="button" data-select-gallery="${escapeHtml(item.id)}"
+                  class="rounded-xl overflow-hidden text-left transition active:scale-95 ${active ? "ring-2 ring-amber-400" : "opacity-80 hover:opacity-100"}"
+                  style="border: 1.5px solid ${active ? "var(--accent)" : "var(--border-subtle)"}; background-color: var(--bg-elevated);">
+            <img src="${escapeHtml(item.src)}" alt="${escapeHtml(item.title)}" class="w-full h-16 sm:h-20 object-cover block" />
+            <div class="p-1.5">
+              <div class="text-[11px] font-mono font-bold truncate ${active ? "theme-accent-text" : ""}">${escapeHtml(item.shortTitle)}</div>
+              <div class="text-[10px] font-mono theme-muted truncate">${escapeHtml(item.verse)}</div>
+            </div>
+          </button>
+        `;
+      }).join("");
+    }
+  }
+
+  function openGalleryModal(artId) {
+    const loc = getCurrentLocation();
+    const defaultId = artId || (loc ? getArtForLocation(loc).id : "nativity");
+    renderGalleryModal(defaultId);
+    dom.galleryModal.classList.remove("hidden");
+    dom.galleryModal.classList.add("flex");
+  }
+
+  function closeGalleryModal() {
+    dom.galleryModal.classList.add("hidden");
+    dom.galleryModal.classList.remove("flex");
+  }
+
+  function hasSeenWelcome() {
+    try {
+      return localStorage.getItem(STORAGE_KEYS.WELCOME_SEEN) === "1";
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function markWelcomeSeen() {
+    try {
+      localStorage.setItem(STORAGE_KEYS.WELCOME_SEEN, "1");
+    } catch (_) {}
+  }
+
+  function openWelcomeModal() {
+    if (!dom.welcomeModal) return;
+    dom.welcomeModal.classList.remove("hidden");
+    dom.welcomeModal.classList.add("flex");
+  }
+
+  function closeWelcomeModal(proceedToRolePicker = false) {
+    markWelcomeSeen();
+    if (dom.welcomeModal) {
+      dom.welcomeModal.classList.add("hidden");
+      dom.welcomeModal.classList.remove("flex");
+    }
+    if (proceedToRolePicker && gameState && !gameState.roleConfirmed) {
+      openRoleModal();
+    } else if (window.innerWidth >= 1024) {
+      dom.commandInput.focus();
+    }
+  }
+
+  function openMobileMenu() {
+    if (!dom.mobileMenuModal) return;
+    syncThemePickerButtons(document.documentElement.getAttribute("data-theme") || "nativity");
+    dom.mobileMenuModal.classList.remove("hidden");
+    dom.mobileMenuModal.classList.add("flex");
+  }
+
+  function closeMobileMenu() {
+    if (!dom.mobileMenuModal) return;
+    dom.mobileMenuModal.classList.add("hidden");
+    dom.mobileMenuModal.classList.remove("flex");
+  }
+
+  function syncThemePickerButtons(activeTheme) {
+    document.querySelectorAll(".theme-pick-btn").forEach((btn) => {
+      const isMatch = btn.getAttribute("data-pick-theme") === activeTheme;
+      btn.style.borderColor = isMatch ? "var(--accent)" : "var(--border-subtle)";
+      btn.style.backgroundColor = isMatch ? "var(--accent-soft)" : "var(--bg-elevated)";
+      btn.style.color = isMatch ? "var(--accent-text)" : "var(--text-primary)";
+    });
+  }
+
   function applyTheme(theme) {
-    const validTheme = THEMES.includes(theme) ? theme : "lantern";
+    // Gracefully migrate older theme names to the new Christian Christmas palettes
+    const legacyMap = { lantern: "nativity", parchment: "bethlehem", "zork-crt": "midnight" };
+    const mapped = legacyMap[theme] || theme;
+    const validTheme = THEMES.includes(mapped) ? mapped : "nativity";
     document.documentElement.setAttribute("data-theme", validTheme);
     if (dom.themeLabel) dom.themeLabel.textContent = THEME_LABELS[validTheme];
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme && THEME_META_COLORS[validTheme]) {
+      metaTheme.setAttribute("content", THEME_META_COLORS[validTheme]);
+    }
+    syncThemePickerButtons(validTheme);
     try {
       localStorage.setItem(STORAGE_KEYS.THEME, validTheme);
     } catch (_) {}
@@ -2410,7 +2860,7 @@
   }
 
   function cycleTheme() {
-    const current = document.documentElement.getAttribute("data-theme") || "lantern";
+    const current = document.documentElement.getAttribute("data-theme") || "nativity";
     const next = THEMES[(THEMES.indexOf(current) + 1) % THEMES.length];
     applyTheme(next);
   }
@@ -2450,7 +2900,7 @@
   function closeWorldModal() {
     dom.worldModal.classList.add("hidden");
     dom.worldModal.classList.remove("flex");
-    dom.commandInput.focus();
+    if (window.innerWidth >= 1024) dom.commandInput.focus();
   }
 
   function activateWorld(worldObj, modeLabel, announceMessage) {
@@ -2468,8 +2918,11 @@
     saveGameState();
     updateUI();
 
-    // Prompt role selection on a fresh journey if not yet chosen
-    if (!gameState.roleConfirmed && !gameState._resumedFromStorage) {
+    // On first visit, show the Welcome Banner Popup first (which flows into Role selection).
+    // On subsequent fresh worlds, prompt role selection directly.
+    if (!hasSeenWelcome()) {
+      openWelcomeModal();
+    } else if (!gameState.roleConfirmed && !gameState._resumedFromStorage) {
       openRoleModal();
     }
   }
@@ -2605,11 +3058,30 @@
     dom.btnFontIncrease.addEventListener("click", () => setReaderFontSize(readerFontPt + FONT_CONFIG.STEP));
     dom.btnFontReset.addEventListener("click", () => setReaderFontSize(FONT_CONFIG.DEFAULT));
 
-    // Inline map drawer toggle
+    // Inline map drawer toggle & mobile keyboard toggle
     dom.btnToggleInlineMap.addEventListener("click", () => toggleInlineMap());
+    dom.btnToggleKeyboard?.addEventListener("click", () => toggleMobileKeyboard());
 
-    // Delegated clicks for commands, role selection, and quizzes
+    // Delegated clicks for commands, role selection, sacred art, and quizzes
     document.addEventListener("click", (e) => {
+      const artBtn = e.target.closest("[data-open-art]");
+      if (artBtn) {
+        openGalleryModal(artBtn.getAttribute("data-open-art"));
+        return;
+      }
+
+      const galleryThumb = e.target.closest("[data-select-gallery]");
+      if (galleryThumb) {
+        renderGalleryModal(galleryThumb.getAttribute("data-select-gallery"));
+        return;
+      }
+
+      const themePickBtn = e.target.closest("[data-pick-theme]");
+      if (themePickBtn) {
+        applyTheme(themePickBtn.getAttribute("data-pick-theme"));
+        return;
+      }
+
       const cmdBtn = e.target.closest("[data-run-cmd]");
       if (cmdBtn) {
         const cmd = cmdBtn.getAttribute("data-run-cmd");
@@ -2622,6 +3094,11 @@
         const act = actionBtn.getAttribute("data-action");
         if (act === "open-role-modal") openRoleModal();
         else if (act === "open-city-quiz") openQuizModalForLocation(getCurrentLocation());
+        else if (act === "open-gallery") openGalleryModal();
+        else if (act === "exit-dialogue-deck") {
+          activeDialogueCharId = null;
+          renderQuickActions(getCurrentLocation());
+        }
         return;
       }
 
@@ -2663,10 +3140,31 @@
     });
     dom.journalFilter.addEventListener("change", renderJournalPanel);
 
-    // Header & Modal buttons
+    // Header, Sacred Gallery & Mobile Menu buttons
     document.getElementById("btn-score-badge").addEventListener("click", () => processCommand("score"));
     document.getElementById("btn-open-role-modal").addEventListener("click", openRoleModal);
     document.getElementById("btn-close-role-modal").addEventListener("click", closeRoleModal);
+    document.getElementById("btn-open-gallery")?.addEventListener("click", () => openGalleryModal());
+    document.getElementById("btn-open-gallery-crest")?.addEventListener("click", () => openGalleryModal());
+    document.getElementById("btn-close-gallery-modal")?.addEventListener("click", closeGalleryModal);
+
+    document.getElementById("btn-open-mobile-menu")?.addEventListener("click", openMobileMenu);
+    document.getElementById("btn-close-mobile-menu")?.addEventListener("click", closeMobileMenu);
+    document.getElementById("btn-mobile-font-dec")?.addEventListener("click", () => setReaderFontSize(readerFontPt - FONT_CONFIG.STEP));
+    document.getElementById("btn-mobile-font-inc")?.addEventListener("click", () => setReaderFontSize(readerFontPt + FONT_CONFIG.STEP));
+    document.getElementById("btn-mobile-font-reset")?.addEventListener("click", () => setReaderFontSize(FONT_CONFIG.DEFAULT));
+    document.getElementById("btn-menu-gallery")?.addEventListener("click", () => { closeMobileMenu(); openGalleryModal(); });
+    document.getElementById("btn-menu-role")?.addEventListener("click", () => { closeMobileMenu(); openRoleModal(); });
+    document.getElementById("btn-menu-world")?.addEventListener("click", () => { closeMobileMenu(); openWorldModal("upload"); });
+    document.getElementById("btn-menu-help")?.addEventListener("click", () => { closeMobileMenu(); processCommand("help"); });
+    document.getElementById("btn-menu-welcome")?.addEventListener("click", () => { closeMobileMenu(); openWelcomeModal(); });
+    document.getElementById("btn-menu-reset")?.addEventListener("click", () => { closeMobileMenu(); confirmAndResetWorld(); });
+
+    // First-Time Welcome Banner Popup buttons
+    document.getElementById("btn-welcome-begin")?.addEventListener("click", () => closeWelcomeModal(true));
+    document.getElementById("btn-welcome-skip")?.addEventListener("click", () => closeWelcomeModal(false));
+    document.getElementById("btn-close-welcome-modal")?.addEventListener("click", () => closeWelcomeModal(false));
+
     dom.btnQuizLater.addEventListener("click", closeQuizModal);
     dom.btnQuizContinue.addEventListener("click", closeQuizModal);
 
@@ -2682,7 +3180,7 @@
       btn.addEventListener("click", () => switchModalTab(btn.getAttribute("data-modal-tab")));
     });
 
-    [dom.worldModal, dom.roleModal, dom.quizModal].forEach((modalEl) => {
+    [dom.worldModal, dom.roleModal, dom.quizModal, dom.galleryModal, dom.mobileMenuModal].filter(Boolean).forEach((modalEl) => {
       modalEl.addEventListener("click", (e) => {
         if (e.target === modalEl) {
           modalEl.classList.add("hidden");
@@ -2691,11 +3189,22 @@
       });
     });
 
+    if (dom.welcomeModal) {
+      dom.welcomeModal.addEventListener("click", (e) => {
+        if (e.target === dom.welcomeModal) closeWelcomeModal(false);
+      });
+    }
+
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         closeWorldModal();
         closeRoleModal();
         closeQuizModal();
+        closeGalleryModal();
+        closeMobileMenu();
+        if (dom.welcomeModal && !dom.welcomeModal.classList.contains("hidden")) {
+          closeWelcomeModal(false);
+        }
       }
     });
 
@@ -2704,7 +3213,9 @@
       if (window.innerWidth >= 1024) {
         dom.adventurePane.classList.remove("hidden");
         dom.companionPane.classList.remove("hidden");
+        dom.commandForm.classList.remove("hidden");
       } else {
+        dom.commandForm.classList.toggle("hidden", !mobileKeyboardOpen);
         switchMobileNav(activeMobileNav);
       }
     });
@@ -2794,10 +3305,10 @@
     } catch (_) {}
     setReaderFontSize(savedPt);
 
-    // Restore theme
-    let savedTheme = "lantern";
+    // Restore theme (defaulting to Sacred Christian Christmas Nativity palette)
+    let savedTheme = "nativity";
     try {
-      savedTheme = localStorage.getItem(STORAGE_KEYS.THEME) || "lantern";
+      savedTheme = localStorage.getItem(STORAGE_KEYS.THEME) || "nativity";
     } catch (_) {}
     applyTheme(savedTheme);
 
