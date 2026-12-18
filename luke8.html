@@ -71,7 +71,7 @@ tailwind.config={theme:{extend:{colors:Object.fromEntries(['bg','surface','ink',
     <div class="px-4 py-4 flex flex-col gap-3">
       <!-- SONG FILE: change the src below to point at your MP3 -->
       <audio id="player" controls preload="none" src="luke8song.wav" style="width:100%"></audio>
-      <p id="songMsg" class="text-sm text-muted text-center">Press play. Closing this window does not stop the music.</p>
+      <p id="songMsg" class="text-sm text-muted text-center">The song starts when this window opens. Closing it does not stop the music.</p>
       <button type="button" id="spClose" class="bg-gold text-surface rounded-md px-5 py-2 font-semibold min-h-[44px]">Close</button>
     </div>
   </div>
@@ -368,7 +368,8 @@ main.addEventListener('change',e=>{const t=e.target;
 
 /* ---------- Song player popup (plays luke8song.mp3) ---------- */
 const sp=document.getElementById('songPop'),player=document.getElementById('player');
-function openSong(){document.getElementById('menu').classList.add('hidden');document.getElementById('menuBtn').setAttribute('aria-expanded','false');sp.style.display='block';sp.scrollTop=0;try{document.getElementById('spTitle').scrollIntoView({block:'start'})}catch(e){}document.getElementById('spClose').focus({preventScroll:true})}
+function openSong(){document.getElementById('menu').classList.add('hidden');document.getElementById('menuBtn').setAttribute('aria-expanded','false');sp.style.display='block';sp.scrollTop=0;try{document.getElementById('spTitle').scrollIntoView({block:'start'})}catch(e){}document.getElementById('spClose').focus({preventScroll:true});
+ try{const pr=player.play();if(pr&&pr.catch)pr.catch(()=>{if(!player.error)document.getElementById('songMsg').textContent='Press play to start the song.'})}catch(e){}}
 const closeSong=()=>{sp.style.display='none'};
 document.addEventListener('click',e=>{if(e.target.closest('[data-song-open]'))openSong()});
 document.getElementById('spClose').addEventListener('click',closeSong);
