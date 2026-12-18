@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luke 8 soil journey</title>
+<meta name="claude:search" content="A guided discussion-group journey through Luke 8:1-25 that asks what kind of soil am I. A welcome guide explains the journey on the first visit and text can be enlarged from 14 to 36 point. People read along with the World English Bible text, answer questions, take weekly challenges, explore Old Testament stories for each soil, tap a sketch map of Galilee, play their own song file, earn points and finish with a certificate. It looks like a stained-glass church bulletin in indigo, gold and jewel tones. Also a Bible study, small group guide or parable of the sower course.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+/* Plan: stained-glass church bulletin. Cool limestone page, indigo ink, gold leaf accent, one jewel colour per soil. Single reading column with arched panels. */
+:root{--bg:238 240 245;--surface:255 255 255;--ink:27 35 64;--muted:88 97 128;--line:211 216 229;--gold:138 100 16;--sapphire:43 76 155;--ruby:158 43 60;--emerald:24 112 82;--stone:104 96 122;color-scheme:light;--fs:14pt;--display:"Cinzel","Trajan Pro",Georgia,serif;--body:"Source Serif 4",Georgia,"Times New Roman",serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:14 18 38;--surface:23 28 56;--ink:233 236 247;--muted:163 171 201;--line:44 51 92;--gold:227 185 91;--sapphire:143 176 255;--ruby:240 138 154;--emerald:111 211 168;--stone:186 178 204;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:14 18 38;--surface:23 28 56;--ink:233 236 247;--muted:163 171 201;--line:44 51 92;--gold:227 185 91;--sapphire:143 176 255;--ruby:240 138 154;--emerald:111 211 168;--stone:186 178 204;color-scheme:dark}
+html{scroll-behavior:smooth}
+body{margin:0;background:rgb(var(--bg));color:rgb(var(--ink));font-family:var(--body);font-size:var(--fs);line-height:1.6;overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.2;letter-spacing:.02em}
+a{color:rgb(var(--sapphire))}
+:focus-visible{outline:3px solid rgb(var(--gold));outline-offset:2px;border-radius:4px}
+.arch{border-radius:999px 999px 12px 12px / 64px 64px 12px 12px}
+@media (min-width:640px){.arch{border-radius:999px 999px 12px 12px / 120px 120px 12px 12px}}
+button,label,a{touch-action:manipulation}
+.fsbtn{min-width:44px;min-height:44px;border:1px solid rgb(var(--line));border-radius:6px;background:rgb(var(--bg));color:rgb(var(--ink));font-family:var(--display);font-weight:700;font-size:16px}
+.fsbtn:disabled{opacity:.4}
+.rose{background:repeating-conic-gradient(from 0deg,rgb(var(--sapphire)) 0 15deg,rgb(var(--ruby)) 15deg 30deg,rgb(var(--gold)) 30deg 45deg,rgb(var(--emerald)) 45deg 60deg);-webkit-mask:radial-gradient(circle,transparent 16%,#000 17% 44%,transparent 45% 52%,#000 53% 70%,transparent 71%);mask:radial-gradient(circle,transparent 16%,#000 17% 44%,transparent 45% 52%,#000 53% 70%,transparent 71%)}
+.verse-on{background:rgb(var(--gold)/.16);box-shadow:inset 3px 0 0 rgb(var(--gold))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+tailwind.config={theme:{extend:{colors:Object.fromEntries(['bg','surface','ink','muted','line','gold','sapphire','ruby','emerald','stone'].map(c=>[c,`rgb(var(--${c}) / <alpha-value>)`])),fontFamily:{display:['Cinzel','Georgia','serif']}},fontSize:Object.fromEntries([['xs',.8,1.5],['sm',.875,1.5],['base',1,1.6],['lg',1.1,1.4],['xl',1.2,1.3],['2xl',1.3,1.25],['3xl',1.45,1.2],['4xl',1.6,1.15]].map(([k,m,l])=>[k,['calc(var(--fs) * '+m+')',{lineHeight:String(l)}]]))}}
+</script>
+</head>
+<body>
+
+<header class="sticky top-0 z-30 bg-surface/95 backdrop-blur border-b border-line" style="font-size:15px">
+  <div class="max-w-3xl mx-auto px-3 py-2 flex items-center gap-2">
+    <a href="#start" class="flex items-center gap-2 no-underline text-ink min-w-0" aria-label="Luke 8 Soil Journey, start page">
+      <span class="rose inline-block w-9 h-9 rounded-full shrink-0" aria-hidden="true"></span>
+      <span class="font-display font-bold truncate hidden min-[480px]:inline" style="font-size:15px">Luke 8 Soil Journey</span>
+    </a>
+    <span class="ml-auto font-semibold text-gold whitespace-nowrap" style="font-variant-numeric:tabular-nums;font-size:15px"><span id="pts">0</span> pts</span>
+    <button type="button" class="fsbtn" data-fs="-1" aria-label="Make text smaller">A&minus;</button>
+    <button type="button" class="fsbtn" data-fs="1" aria-label="Make text larger" style="font-size:20px">A+</button>
+    <button id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" class="fsbtn px-3" style="font-family:var(--body)">Menu</button>
+  </div>
+  <div class="h-1.5 bg-line"><div id="bar" class="h-full bg-gold" style="width:0%"></div></div>
+  <nav id="menu" class="hidden border-t border-line bg-surface max-h-[70vh] overflow-y-auto" aria-label="Journey menu" style="font-size:min(var(--fs),20pt)"></nav>
+</header>
+
+<main id="view" class="max-w-3xl mx-auto px-3 sm:px-4 py-5 flex flex-col gap-5">
+  <section class="arch bg-surface border border-line px-4 sm:px-6 pt-12 sm:pt-16 pb-8 text-center">
+    <p class="text-sm uppercase tracking-widest text-gold font-semibold">A discussion group journey</p>
+    <h1 class="text-3xl sm:text-4xl font-bold mt-2">What kind of soil am I?</h1>
+    <p class="text-muted mt-3">Luke 8:1-25. Loading your journey…</p>
+  </section>
+</main>
+
+<section id="dock" class="hidden sticky bottom-0 z-20 bg-surface border-t border-line">
+  <div class="max-w-3xl mx-auto px-3 py-2 flex items-center gap-3">
+    <span class="font-semibold text-muted shrink-0" style="font-size:13px">Your song</span>
+    <audio id="player" controls class="w-full h-9"></audio>
+  </div>
+</section>
+
+<div id="welcome" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:50;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:10px;background:rgb(10 13 30 / .72)">
+  <div role="dialog" aria-modal="true" aria-labelledby="wTitle" class="bg-surface border border-line rounded-xl w-full max-w-lg mx-auto">
+    <div class="bg-sapphire text-surface px-4 py-3 text-center rounded-t-xl">
+      <p class="uppercase tracking-widest font-semibold text-sm">Welcome</p>
+      <h2 id="wTitle" class="text-xl font-bold mt-1">You have joined the Luke 8 Soil Journey</h2>
+    </div>
+    <div class="px-4 py-4 flex flex-col gap-3">
+      <p>We are glad you are here. This is a walk through Luke 8:1-25 - what kind of soil am I?</span></p>
+      <p>Start with the background, in Luke 7 and a map of Galilee to set the scene. Then make five stops; at each one you read along, talk through the questions, and take a challenge.</p>
+      <div class="border border-line rounded-lg p-3 ">
+        <div class="flex items-center gap-3">
+          <button type="button" class="fsbtn" data-fs="-1" aria-label="Make text smaller">A&minus;</button>
+          <span class="fsNow font-semibold" style="font-variant-numeric:tabular-nums">14 pt</span>
+          <button type="button" class="fsbtn" data-fs="1" aria-label="Make text larger" style="font-size:20px">A+</button>
+        </div>
+        <p class="text-sm text-muted mt-2">You can change the size any time with the A&minus; and A+ buttons at the top.</p>
+      </div>
+      <button type="button" id="wGo" class="bg-gold text-surface rounded-md px-5 py-3 font-semibold min-h-[48px]">Begin the journey</button>
+    </div>
+  </div>
+</div>
+<footer class="max-w-3xl mx-auto px-4 pb-10 text-sm text-muted">
+  <p>Scripture text is from the World English Bible (WEB), which is in the public domain. Summaries are paraphrases. Your notes and points are kept only in this browser on this device.</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+/* ---------- Content ---------- */
+const V={"1": "Soon afterwards, he went about through cities and villages, preaching and bringing the good news of God’s Kingdom. With him were the twelve,", "2": "and certain women who had been healed of evil spirits and infirmities: Mary who was called Magdalene, from whom seven demons had gone out;", "3": "and Joanna, the wife of Chuzas, Herod’s steward; Susanna; and many others; who served them from their possessions.", "4": "When a great multitude came together, and people from every city were coming to him, he spoke by a parable.", "5": "“The farmer went out to sow his seed. As he sowed, some fell along the road, and it was trampled under foot, and the birds of the sky devoured it.", "6": "Other seed fell on the rock, and as soon as it grew, it withered away, because it had no moisture.", "7": "Other fell amid the thorns, and the thorns grew with it, and choked it.", "8": "Other fell into the good ground, and grew, and produced one hundred times as much fruit.” As he said these things, he called out, “He who has ears to hear, let him hear!”", "9": "Then his disciples asked him, “What does this parable mean?”", "10": "He said, “To you it is given to know the mysteries of God’s Kingdom, but to the rest in parables; that ‘seeing they may not see, and hearing they may not understand.’", "11": "Now the parable is this: The seed is the word of God.", "12": "Those along the road are those who hear, then the devil comes, and takes away the word from their heart, that they may not believe and be saved.", "13": "Those on the rock are they who, when they hear, receive the word with joy; but these have no root, who believe for a while, then fall away in time of temptation.", "14": "That which fell among the thorns, these are those who have heard, and as they go on their way they are choked with cares, riches, and pleasures of life, and bring no fruit to maturity.", "15": "Those in the good ground, these are those who with an honest and good heart, having heard the word, hold it tightly, and produce fruit with perseverance.", "16": "“No one, when he has lit a lamp, covers it with a container, or puts it under a bed; but puts it on a stand, that those who enter in may see the light.", "17": "For nothing is hidden that will not be revealed; nor anything secret that will not be known and come to light.", "18": "Be careful therefore how you hear. For whoever has, to him will be given; and whoever doesn’t have, from him will be taken away even that which he thinks he has.”", "19": "His mother and brothers came to him, and they could not come near him for the crowd.", "20": "Some people told him, “Your mother and your brothers stand outside, desiring to see you.”", "21": "But he answered them, “My mother and my brothers are these who hear the word of God, and do it.”", "22": "Now on one of those days, he entered into a boat, himself and his disciples, and he said to them, “Let’s go over to the other side of the lake.” So they launched out.", "23": "But as they sailed, he fell asleep. A wind storm came down on the lake, and they were taking on dangerous amounts of water.", "24": "They came to him, and awoke him, saying, “Master, master, we are dying!” He awoke, and rebuked the wind and the raging of the water, and they ceased, and it was calm.", "25": "He said to them, “Where is your faith?” Being afraid they marveled, saying to one another, “Who is this then, that he commands even the winds and the water, and they obey him?”"};
+
+const bg=q=>'https://www.biblegateway.com/passage/?search='+encodeURIComponent(q)+'&version=WEB';
+const R=(q,label)=>`<a href="${bg(q)}" target="_blank" rel="noopener">${label||q}</a>`;
+
+const STATIONS=[
+{id:'background',hash:'background',short:'Before the boat',ref:'Luke 7',title:'Before the boat: four hearts in Luke 7',
+ intro:'Luke 8 opens with the words "soon afterwards". What came just before is Luke 7, where four people meet Jesus and each one answers him differently. Read these four scenes first. They are the soil samples for everything that follows.',
+ scenes:[
+  ['A soldier trusts a word','Luke 7:1-10','In Capernaum a Roman centurion asks Jesus to heal his dying servant. He says Jesus does not even need to come to the house. One word will be enough. Jesus is amazed and says he has not found faith this great anywhere in Israel.'],
+  ['A widow is seen','Luke 7:11-17','At the town gate of Nain, Jesus meets a funeral. A widow is burying her only son. He feels compassion, tells her not to cry, and raises the young man. The crowd says God has come to help his people.'],
+  ['A prophet asks a question','Luke 7:18-35','John the Baptist sends friends to ask, "Are you the one?" Jesus does not scold him. He points to the evidence: the blind see, the lame walk, the poor hear good news. Honest questions are welcome.'],
+  ['A forgiven woman loves much','Luke 7:36-50','At dinner in a Pharisee\'s house, a woman known for her sin weeps at Jesus\' feet. Simon, the host, judges them both. Jesus tells a story about two cancelled debts and says to her, "Your faith has saved you. Go in peace."']],
+ god:'Jesus meets an outsider, a grieving mother, a doubting prophet and a shamed woman, and he moves toward every one of them.',
+ live:'Notice who actually heard him. The soldier and the woman responded with faith. Simon sat at the same table and missed it.',
+ echoes:[['Luke 7:9','Faith that amazed Jesus'],['Luke 7:13','His compassion for the widow'],['Luke 7:50','Faith that saves and sends in peace']],
+ questions:['Which of the four people in Luke 7 are you most like today, and why?','Simon had Jesus in his own house and still did not hear him. How can someone be close to church and far from Jesus?','John had questions and brought them to Jesus. What question do you need to bring?','The woman\'s love came from knowing how much she was forgiven. How aware are you of what you have been forgiven?'],
+ quiz:{q:'Whose faith amazed Jesus in Luke 7?',opts:['Simon the Pharisee','A Roman centurion','The crowd at Nain','The disciples of John'],a:1,hint:'Look at Luke 7:9.'},
+ challenge:'Read all of Luke 7 in one sitting. Beside each scene, write one word for how that person responded to Jesus.'},
+
+{id:'women',hash:'stop-1',short:'Those who followed',ref:'Luke 8:1-3',v:[1,3],title:'Stop 1: The ones who followed',
+ intro:'Before Jesus tells a story about soil, Luke shows us what good soil looks like on two feet.',
+ para:['Jesus travels from town to town with the good news of God\'s Kingdom. The Twelve go with him.','So do women he has healed: Mary Magdalene, freed from seven demons; Joanna, whose husband Chuzas managed Herod\'s household; Susanna; and many others.','These women pay for the mission out of their own pockets.'],
+ god:'Jesus heals people and then invites them into his work. He builds his team from a palace insider and a woman rescued from deep darkness.',
+ live:'Gratitude turns into giving. Follow with what you actually have: time, money, a table, a skill.',
+ echoes:[['Ruth 1:16-17','Ruth leaves her country and tells Naomi that Naomi\'s people will be her people and Naomi\'s God her God. She follows with no promise of reward.'],['1 Kings 19:19-21','Elisha is ploughing when Elijah calls. He cooks his oxen over the wood of his plough and goes. There is no way back to the old life.'],['Genesis 12:1-4','God tells Abram to leave home for a land he has not seen. Abram goes on the strength of a word.'],['Numbers 14:24','Caleb is described as having a different spirit and following God fully when the majority would not.']],
+ questions:['What has Jesus done for you that makes you want to follow him?','Joanna came from Herod\'s court and Mary from torment. What does it say about Jesus that they travel together?','Ruth followed when it cost her home and security. What would following cost you right now?','What do you have that could serve God\'s work this month?'],
+ quiz:{q:'How did these women support Jesus and the Twelve?',opts:['They preached in the synagogues','They gave from their own possessions','They guarded the boat','They wrote down his teaching'],a:1,hint:'Look at verse 3.'},
+ challenge:'Give something this week that costs you: an hour, a meal, or money. Do it quietly for someone in need or for God\'s work.'},
+
+{id:'sower',hash:'stop-2',short:'The sower',ref:'Luke 8:4-15',v:[4,15],title:'Stop 2: The farmer and four kinds of ground',
+ intro:'This is the heart of the journey. One farmer, one kind of seed, four results. The only thing that changes is the ground.',
+ para:['A farmer scatters seed everywhere. Some lands on the road and is trampled and eaten by birds.','Some lands on rock. It sprouts, then withers because it has no moisture.','Some lands among thorns, and the thorns choke it.','Some lands in good ground and produces a hundred times what was sown. Jesus calls out: if you have ears, hear!','He explains it. The seed is God\'s word. The road is people who hear, and then the devil takes the word away before they believe.','The rock is people who receive it with joy but have no root. They believe for a while and fall away when tested.','The thorns are people who hear but are choked by worries, riches and pleasures, so nothing ripens.','The good ground is people with an honest and good heart who hear the word, hold it tightly, and bear fruit with perseverance.'],
+ god:'God is a generous farmer. He throws good seed even where the odds look poor, because he wants every kind of person to hear.',
+ live:'Hear it, hold it, and keep going. Fruit takes time, and Jesus names perseverance as part of good soil.',
+ echoes:[['Isaiah 55:10-11','God\'s word is like rain and snow. It does not return to him empty.'],['Hosea 10:12','Break up your unploughed ground. Hard soil can be worked.'],['Jeremiah 17:7-8','The person who trusts the Lord is like a tree by water, with roots that reach the stream.'],['Ezekiel 36:26','God promises to replace a heart of stone with a heart of flesh.']],
+ link:['soil-stories','Open the soil stories: people in the Bible who were each kind of ground'],
+ questions:['Which soil best describes your heart this week? What makes you say that?','What "birds" take the word from you before it sinks in? Hurry, your phone, cynicism, something else?','When did trouble last test your roots? What happened?','Name your thorns. Which worry, which money goal, which pleasure crowds God out?','What does "hold it tightly" look like on an ordinary Tuesday?','Where do you need patience with slow growth, in yourself or in someone else?'],
+ quiz:{q:'In the parable, what is the seed?',opts:['Faith','The Kingdom','The word of God','Good works'],a:2,hint:'Look at verse 11.'},
+ challenge:'Choose one verse from this passage. Write it on a card. Read it every morning and every night for seven days.'},
+
+{id:'lamp',hash:'stop-3',short:'The lamp',ref:'Luke 8:16-18',v:[16,18],title:'Stop 3: A lamp on a stand',
+ intro:'Good soil bears fruit. A lit lamp gives light. Jesus moves from what we take in to what we give out.',
+ para:['Nobody lights a lamp and then covers it with a jar or pushes it under a bed. They put it on a stand so people coming in can see.','Everything hidden will be shown. Every secret will come into the light.','So be careful how you listen. Whoever has will be given more. Whoever does not have will lose even what they think they have.'],
+ god:'God gives light so it can be shared. Nothing in us is hidden from him, and he still chooses to light us.',
+ live:'Let your faith be seen. Listening is like a muscle: use what you hear and you gain more; ignore it and it fades.',
+ echoes:[['Psalm 119:105','God\'s word is a lamp for my feet and a light for my path.'],['Daniel 6:10','Daniel knew prayer had been outlawed. He prayed at his open window three times a day, as he always had.'],['Isaiah 60:1','Arise, shine, for your light has come.'],['Matthew 5:14-16','A city on a hill cannot be hidden. Let your light shine so people see and give glory to God.']],
+ questions:['Where are you tempted to hide your lamp: at work, in your family, online?','Is there something hidden in your life that needs to come into the light?','Do you listen to be changed, or only to be informed?','What truth have you been given that you are not using yet?'],
+ quiz:{q:'Where does a person put a lit lamp?',opts:['Under a bed','Under a container','On a stand','Outside the door'],a:2,hint:'Look at verse 16.'},
+ challenge:'Tell one person this week one specific thing God has done for you.'},
+
+{id:'family',hash:'stop-4',short:'True family',ref:'Luke 8:19-21',v:[19,21],title:'Stop 4: Who is my family?',
+ intro:'Jesus has just said, "Be careful how you hear." Now his own family arrives, and he shows what real hearing looks like.',
+ para:['Jesus\' mother and brothers come to see him but cannot get through the crowd.','Someone tells him they are standing outside and want to see him.','He answers that his mother and brothers are the people who hear God\'s word and do it.'],
+ god:'God opens his family to anyone. Closeness to Jesus does not come by bloodline, background or being in the building. It comes by hearing and doing.',
+ live:'Hearing is not finished until it becomes doing. Treat other believers as real family.',
+ echoes:[['Ruth 1:16','A Moabite woman becomes family by faith: "your people will be my people, and your God my God."'],['Deuteronomy 6:4-6','Hear, Israel. Love the Lord with all your heart, and keep his words on your heart.'],['James 1:22','Be doers of the word, and not only hearers.'],['Acts 1:14','Later, Jesus\' mother and brothers are found praying with the believers. The family outside came inside.']],
+ questions:['What have you heard from God that you have not yet done?','Is your faith inherited from family, or is it your own? How do you know?','Do you treat the people in this group as family? What would change if you did?','Who is standing "outside" that you could help come near?'],
+ quiz:{q:'Who does Jesus call his mother and brothers?',opts:['Those who hear God\'s word and do it','The twelve disciples only','Those born in Nazareth','Those who followed the crowd'],a:0,hint:'Look at verse 21.'},
+ challenge:'Do the one thing you already know God has asked you to do. Start today.'},
+
+{id:'storm',hash:'stop-5',short:'The storm',ref:'Luke 8:22-25',v:[22,25],title:'Stop 5: Faith in the storm',
+ intro:'The teaching is over. Now comes the test. The disciples have heard about roots and perseverance, and then the wind comes down on the lake.',
+ para:['Jesus gets into a boat with his disciples and says, "Let\'s go over to the other side of the lake."','As they sail he falls asleep. A windstorm hits and the boat takes on dangerous amounts of water.','They wake him: "Master, master, we are dying!" He gets up and rebukes the wind and the raging water. They stop, and it is calm.','He asks, "Where is your faith?" Afraid and amazed, they ask each other who this is, that even wind and water obey him.'],
+ god:'Jesus has the authority that the Old Testament gives to God alone: he stills the sea. He is in the boat, he rescues first, and he asks his question afterwards.',
+ live:'A storm does not mean he has left. He said "to the other side" before the wind rose. Cry out to him, even clumsily.',
+ echoes:[['Psalm 107:28-30','They cried to the Lord in their trouble. He stilled the storm to a whisper and guided them to their harbour.'],['Jonah 1:4-6','Another prophet asleep in a boat in a storm. Jonah was running from God. Jesus is God, at rest in his own creation.'],['Exodus 14:13-14','At the Red Sea Moses says: do not be afraid, stand still, the Lord will fight for you.'],['Isaiah 43:2','When you pass through the waters, I will be with you.'],['Psalm 46:1-3','God is our refuge and strength, so we will not fear though the waters roar.']],
+ fear:['The storm itself. Following Jesus led them straight into it.','God\'s silence. Asleep is not absent.','Weak faith. He saved them before he questioned them.','The far shore. He already said where the boat was going.'],
+ questions:['What storm are you in right now?','When God seems asleep, what do you assume about him?','In your last crisis, what did you reach for first?','Is your faith in God, or in calm water? How can you tell the difference?','The disciples moved from fear of the storm to awe of Jesus. What is the difference between those two fears?'],
+ quiz:{q:'What did Jesus ask after he calmed the storm?',opts:['"Why did you wake me?"','"Where is your faith?"','"Who is this?"','"Do you love me?"'],a:1,hint:'Look at verse 25.'},
+ challenge:'Name your storm in one sentence. Pray that sentence out loud every day this week, and write down what happens.'}
+];
+
+const SOILS=[
+{id:'path',name:'The road',colour:'stone',sub:'Heard it, and it never got in',ref:'Luke 8:5, 12',ask:'Is there any part of God\'s word I have decided in advance not to hear?',stories:[
+ ['Pharaoh','Exodus 5:1-2; 7:13','Moses brings God\'s word. Pharaoh answers, "Who is the Lord, that I should listen?" Ten plagues later his heart is still hard.'],
+ ['King Jehoiakim','Jeremiah 36:21-24','As Jeremiah\'s scroll is read aloud, the king cuts off each section with a knife and burns it in the fire. Nobody in the room is afraid.'],
+ ['The synagogue at Nazareth','Luke 4:28-30','Jesus\' own hometown hears him, becomes furious, and tries to throw him off a cliff.']]},
+{id:'rock',name:'The rock',colour:'sapphire',sub:'Started with joy, had no root',ref:'Luke 8:6, 13',ask:'Does my faith depend on how I feel, or on who God is?',stories:[
+ ['Israel at Sinai','Exodus 24:3; 32:1-4','The people promise, "We will do everything the Lord has said." While Moses is still on the mountain they are dancing around a golden calf.'],
+ ['King Saul','1 Samuel 10:9-10; 15:22-24','Saul begins with a changed heart and God\'s Spirit. Under pressure he fears the people more than God and disobeys.'],
+ ['King Joash','2 Chronicles 24:2, 17-18','Joash does right for as long as the priest Jehoiada is alive to guide him. When Jehoiada dies, he walks away. His faith was borrowed.']]},
+{id:'thorns',name:'The thorns',colour:'ruby',sub:'Heard it, and other things grew faster',ref:'Luke 8:7, 14',ask:'What is growing right beside my faith and taking its water?',stories:[
+ ['Solomon','1 Kings 11:1-4','The wisest man alive lets wealth and many marriages turn his heart, little by little, after other gods.'],
+ ['Lot\'s wife','Genesis 19:15-26','She is being rescued, and she looks back at the life she is leaving. Jesus later says simply, "Remember Lot\'s wife" (Luke 17:32).'],
+ ['Gehazi','2 Kings 5:20-27','Elisha\'s servant watches a miracle and then runs after Naaman\'s silver and clothing. Greed chokes what he has seen.'],
+ ['The rich ruler','Luke 18:18-23','He asks Jesus about eternal life, hears the answer, and goes away very sad, because he was very rich.']]},
+{id:'good',name:'Good soil',colour:'emerald',sub:'Heard it, held it, bore fruit',ref:'Luke 8:8, 15',ask:'What fruit could someone else see in my life this year?',stories:[
+ ['Ruth','Ruth 1:16-17; 4:13-17','She holds on to Naomi and Naomi\'s God through poverty and hard work. Her fruit is a family line that leads to King David.'],
+ ['Samuel','1 Samuel 3:8-10','A boy learns to answer, "Speak, for your servant is listening," and keeps listening all his life.'],
+ ['King Josiah','2 Kings 22:11-13; 23:3','When the lost book of the law is read to him, he tears his clothes, asks what God wants, and changes a nation.'],
+ ['The people of Nineveh','Jonah 3:4-10','A violent city hears one short sermon, believes God, and turns around, from the king down.'],
+ ['Mary','Luke 1:38','She answers the angel, "Let it be done to me according to your word."']]},
+{id:'slow',name:'Slow growth',colour:'gold',sub:'It took time, and God waited',ref:'Luke 8:15',ask:'Where has God been patient with me, and where do I need patience with someone else?',stories:[
+ ['Jonah','Jonah 1:1-3; 2:1-2; 3:1-3; 4:1-11','He hears clearly and runs the other way. A storm, a fish and a second call later, he obeys. Even then God is still teaching him mercy.'],
+ ['Moses','Exodus 3:11; 4:10-13','At the burning bush he offers excuse after excuse and finally asks God to send someone else. He goes anyway, and leads a nation out.'],
+ ['Naaman','2 Kings 5:10-14','Told to wash in the Jordan, he storms off in a rage. His servants talk him round, he obeys, and he is healed.'],
+ ['Gideon','Judges 6:36-40','He asks God for a sign with a fleece, then asks again. God answers both times and uses him.'],
+ ['King Manasseh','2 Chronicles 33:10-13','For years he ignores God completely. In chains in Babylon he humbles himself, and God hears him and brings him home.'],
+ ['Peter','Luke 22:54-62; John 21:15-17','He denies Jesus three times and weeps bitterly. Jesus restores him three times and gives him work to do.']]}
+];
+
+const PLACES=[
+{id:'capernaum',lx:226,ly:80,la:'end',x:214,y:96,name:'Capernaum',ref:'Luke 7:1-10',text:'A fishing town on the north shore and Jesus\' base in Galilee. The centurion\'s servant is healed here.'},
+{id:'nain',lx:126,ly:305,la:'start',x:112,y:300,name:'Nain',ref:'Luke 7:11-17',text:'A village about 25 miles southwest of Capernaum, a long day\'s walk. Jesus stops a funeral at the gate and raises a widow\'s only son.'},
+{id:'magdala',lx:178,ly:143,la:'end',x:190,y:138,name:'Magdala',ref:'Luke 8:2',text:'A fishing town on the western shore. Mary "called Magdalene" most likely takes her name from here.'},
+{id:'tiberias',lx:184,ly:181,la:'end',x:196,y:176,name:'Tiberias',ref:'Luke 8:3',text:'The lakeside city Herod Antipas built as his capital. Joanna\'s husband Chuzas managed Herod\'s household.'},
+{id:'lake',lx:243,ly:174,la:'middle',x:240,y:150,name:'The lake',ref:'Luke 8:22-25',text:'The Sea of Galilee is about 13 miles long and 8 miles wide, and lies nearly 700 feet below sea level. Wind funnels down through the surrounding hills, so storms can rise without warning.'},
+{id:'gerasenes',lx:354,ly:194,la:'end',x:296,y:170,name:'The other side',ref:'Luke 8:26',text:'The country of the Gerasenes on the eastern shore, largely Gentile territory. This is where the boat was heading when the storm hit.'},
+{id:'nazareth',lx:84,ly:241,la:'end',x:96,y:236,name:'Nazareth',ref:'Luke 4:16-30',text:'Jesus\' hometown in the hills. The people who knew him longest heard him and drove him out, which is the road soil in real life.'}
+];
+
+const HEART=[
+['When I hear or read God\'s word, I usually…',['forget it within the hour','feel moved, then move on','mean to act, but life crowds in','think it over and try to do it']],
+['When following God starts to cost me something…',['I was not really following anyway','I pull back until it gets easier','I weigh it against what I might lose','I stay, even if I am shaking']],
+['Left to itself, my mind most often runs to…',['almost anything except God','God when I feel good, not when I don\'t','bills, plans, and the next thing to buy or enjoy','what God might be doing in all this']],
+['When a storm hits my life, my first move is to…',['handle it alone; God does not come to mind','wonder whether God has left me','reach for money, control or distraction','cry out to Jesus, even badly']],
+['Over the past year, my faith has…',['not really been part of my life','gone up and down with my feelings','been squeezed out by a full schedule','grown slowly, in ways others could see']],
+['When someone corrects me with scripture…',['I shut down','I agree in the moment and nothing changes','I plan to deal with it later','I take it to heart and act on it']]
+];
+const HKEYS=['path','rock','thorns','good'];
+const HMSG={
+ path:['The road','Hard ground is not the end of the story. A farmer breaks up packed soil before planting.','Ask God for a soft heart. Read one short passage slowly each day and say one honest sentence back to him.',['Hosea 10:12','Ezekiel 36:26']],
+ rock:['The rock','There is real joy here, and it needs roots before the next test arrives.','Build one daily habit with scripture, and ask one person from this group to walk with you.',['Jeremiah 17:7-8','Colossians 2:6-7']],
+ thorns:['The thorns','The word is in you. Something else is growing faster beside it.','Name one thorn out loud to the group and decide how you will pull it this week.',['Matthew 6:33','Luke 12:22-31']],
+ good:['Good soil','You are hearing and holding on. Keep going, because fruit comes with perseverance.','Stay close to Jesus, and help tend someone else\'s soil.',['John 15:5','Galatians 6:9']]
+};
+const TRUST=['God','Money and savings','My own plans and control','Other people\'s approval','Comfort and distraction','My own goodness'];
+
+const LEVELS=[[0,'Seeker'],[75,'Listener'],[160,'Rooted'],[260,'Fruitful']];
+const NAV=[['start','Start here'],['background','Before the boat (Luke 7)'],['map','Map of Galilee'],['stop-1','Stop 1: Those who followed'],['stop-2','Stop 2: The sower'],['soil-stories','Soil stories'],['stop-3','Stop 3: The lamp'],['stop-4','Stop 4: True family'],['stop-5','Stop 5: The storm'],['heart-check','Heart check'],['song','Listen to the song'],['leaders','Leader guide'],['certificate','Certificate']];
+const ORDER=['start','background','map','stop-1','stop-2','soil-stories','stop-3','stop-4','stop-5','heart-check','song','certificate'];
+
+/* ---------- State ---------- */
+const KEY='luke8-journey-v1';
+const blank=()=>({name:'',read:{},quiz:{},journal:{},challenge:{},soils:{},map:{},heart:[],trust:'',why:'',songLink:'',doneAt:'',fs:14,welcomed:0});
+let S=blank();
+try{S=Object.assign(blank(),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const tried={},cur={};let soilTab='path',placeSel='lake',notice='';
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}chrome()}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const heartDone=()=>S.heart.filter(x=>x!=null).length===HEART.length;
+const stationDone=s=>!!(S.read[s.id]&&S.quiz[s.id]);
+function points(){let p=0;for(const s of STATIONS){if(S.read[s.id])p+=10;if(S.quiz[s.id])p+=S.quiz[s.id]===1?10:5;if((S.journal[s.id]||'').trim().length>=20)p+=10;if(S.challenge[s.id])p+=15}
+ p+=Object.keys(S.soils).length*5;if(Object.keys(S.map).length>=PLACES.length)p+=10;if(heartDone())p+=30;if(S.trust&&S.why.trim().length>=10)p+=10;return p}
+const MAXPTS=STATIONS.length*45+SOILS.length*5+10+30+10;
+const level=p=>LEVELS.filter(l=>p>=l[0]).pop()[1];
+const stepsDone=()=>STATIONS.filter(stationDone).length+(heartDone()?1:0);
+const finished=()=>stepsDone()===STATIONS.length+1;
+function chrome(){const p=points();document.getElementById('pts').textContent=p;document.getElementById('bar').style.width=Math.round(stepsDone()/(STATIONS.length+1)*100)+'%';
+ if(finished()&&!S.doneAt){S.doneAt=new Date().toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'});try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+ const done=h=>{const s=STATIONS.find(x=>x.hash===h);return s?stationDone(s):h==='heart-check'?heartDone():h==='soil-stories'?Object.keys(S.soils).length===SOILS.length:h==='map'?Object.keys(S.map).length>=PLACES.length:false};
+ document.getElementById('menu').innerHTML='<ul class="max-w-3xl mx-auto px-3 py-2 grid sm:grid-cols-2 gap-x-6 list-none m-0">'+NAV.map(([h,l])=>`<li><a href="#${h}" class="flex items-center justify-between gap-2 py-3 border-b border-line no-underline text-ink ${view()===h?'font-semibold':''}"><span>${l}</span>${done(h)?'<span class="text-emerald font-semibold" style="font-size:.85em">Done</span>':''}</a></li>`).join('')+'</ul>'}
+
+/* ---------- Pieces ---------- */
+const card=(inner,extra='')=>`<section class="bg-surface border border-line rounded-xl p-4 sm:p-5 ${extra}">${inner}</section>`;
+const h2=t=>`<h2 class="text-lg font-bold mb-3">${t}</h2>`;
+const btn=(label,attrs,kind='solid')=>`<button type="button" ${attrs} class="${kind==='solid'?'bg-sapphire text-surface border-sapphire':'bg-surface text-ink border-line'} border rounded-md px-4 py-2 font-semibold text-base min-h-[44px]">${label}</button>`;
+const earned=(ok,n)=>ok?`<span class="text-emerald text-sm font-semibold">+${n} pts earned</span>`:`<span class="text-muted text-sm">Worth ${n} pts</span>`;
+function nextLink(h){const i=ORDER.indexOf(h),n=ORDER[i+1],b=ORDER[i-1];if(!n)return'';const l=NAV.find(x=>x[0]===n)[1];return `<div class="flex flex-wrap items-center justify-between gap-3">${b?`<a href="#${b}" class="border border-line bg-surface text-ink no-underline rounded-md px-4 py-3 font-semibold">Back</a>`:'<span></span>'}<a href="#${n}" class="bg-gold text-surface no-underline rounded-md px-5 py-3 font-semibold ml-auto">Next: ${l}</a></div>`}
+
+function readBlock(s){
+ if(!s.v){return card(h2('Read along: Luke 7 in four scenes')+`<div class="flex flex-col gap-4">`+s.scenes.map(([t,r,p])=>`<div><h3 class="text-base font-bold">${t}</h3><p class="text-sm text-gold font-semibold">${R(r)}</p><p>${p}</p></div>`).join('')+`</div><div class="flex flex-wrap items-center gap-3 mt-4">${S.read[s.id]?'':btn('I have read these','data-act="read" data-id="'+s.id+'"')}${earned(S.read[s.id],10)}</div>`)}
+ const n=s.v[1]-s.v[0]+1,c=cur[s.id]??-1;let h=h2('Read along')+`<p class="text-sm text-muted mb-3">${R(s.ref,s.ref+' in the World English Bible')}. Read it aloud together, one verse at a time.</p><ol class="flex flex-col gap-1 list-none p-0 m-0">`;
+ for(let i=0;i<n;i++){const vn=s.v[0]+i;h+=`<li id="v-${s.id}-${i}" class="px-3 py-2 rounded ${i===c?'verse-on':''}"><sup class="text-gold font-semibold mr-1">${vn}</sup>${esc(V[vn])}</li>`}
+ h+=`</ol><div class="flex flex-wrap items-center gap-3 mt-4">`;
+ if(c<0)h+=btn(S.read[s.id]?'Read it again':'Start the read-along','data-act="step" data-id="'+s.id+'"');
+ else h+=btn(c<n-1?'Next verse':'Finish reading','data-act="step" data-id="'+s.id+'"')+`<span class="text-sm text-muted">Verse ${c+1} of ${n}</span>`;
+ return card(h+earned(S.read[s.id],10)+'</div>')}
+
+function quizBlock(s){const q=s.quiz,d=S.quiz[s.id];let h=h2('Quick check')+`<p class="font-semibold mb-3">${q.q}</p><div class="grid gap-2">`;
+ q.opts.forEach((o,i)=>{const right=d&&i===q.a;h+=`<button type="button" data-act="quiz" data-id="${s.id}" data-i="${i}" ${d?'disabled':''} class="text-left border rounded-md px-4 py-3 min-h-[44px] ${right?'border-emerald bg-emerald/10 font-semibold':'border-line bg-bg'}">${esc(o)}${right?' <span class="text-emerald">Correct</span>':''}</button>`});
+ h+='</div><p class="mt-3 text-sm">'+(d?earned(true,d===1?10:5):tried[s.id]?`<span class="text-ruby font-semibold">Not quite. ${q.hint} Try again.</span>`:earned(false,10))+'</p>';return card(h)}
+
+function station(s){const idx=STATIONS.indexOf(s);let h=`<section class="arch bg-surface border border-line px-4 sm:px-6 pt-12 sm:pt-14 pb-6 text-center"><p class="text-sm uppercase tracking-widest text-gold font-semibold">${idx===0?'Background':'Stop '+idx+' of 5'} · ${s.ref}</p><h1 class="text-2xl sm:text-3xl font-bold mt-2">${s.title}</h1><p class="text-muted mt-3 max-w-prose mx-auto">${s.intro}</p></section>`;
+ h+=readBlock(s);
+ if(s.para)h+=card(h2('In plain words')+'<ul class="list-disc pl-5 flex flex-col gap-2">'+s.para.map(p=>`<li>${p}</li>`).join('')+'</ul>');
+ h+=card(`<div class="grid gap-5" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,14em),1fr))"><div><h3 class="text-sm uppercase tracking-wider text-sapphire font-bold mb-1">What this shows about God</h3><p>${s.god}</p></div><div><h3 class="text-sm uppercase tracking-wider text-emerald font-bold mb-1">How we should live</h3><p>${s.live}</p></div></div>`+(s.fear?`<h3 class="text-sm uppercase tracking-wider text-ruby font-bold mt-5 mb-1">What not to fear</h3><ul class="list-disc pl-5">${s.fear.map(f=>`<li>${f}</li>`).join('')}</ul>`:''));
+ h+=card(h2(idx===0?'Key verses':'Echoes from the rest of the Bible')+'<ul class="flex flex-col gap-3 list-none p-0">'+s.echoes.map(([r,t])=>`<li><span class="font-semibold">${R(r)}</span><br>${t}</li>`).join('')+'</ul>'+(s.link?`<p class="mt-4"><a href="#${s.link[0]}" class="font-semibold">${s.link[1]}</a></p>`:''));
+ h+=card(h2('Questions to consider')+'<ol class="list-decimal pl-5 flex flex-col gap-2">'+s.questions.map(q=>`<li>${q}</li>`).join('')+'</ol>');
+ h+=quizBlock(s);
+ h+=card(h2('My notes')+`<label for="j-${s.id}" class="block text-sm text-muted mb-2">Write what stood out, or your answer to one question. A few honest sentences are enough.</label><textarea id="j-${s.id}" data-journal="${s.id}" rows="4" class="w-full border border-line rounded-md p-3 bg-bg text-ink">${esc(S.journal[s.id]||'')}</textarea><p class="mt-2" id="je-${s.id}">${earned((S.journal[s.id]||'').trim().length>=20,10)}</p>`);
+ h+=card(h2('This week\'s challenge')+`<p>${s.challenge}</p><label class="flex items-center gap-3 mt-4 font-semibold min-h-[44px]"><input type="checkbox" id="c-${s.id}" data-challenge="${s.id}" ${S.challenge[s.id]?'checked':''} class="w-6 h-6 shrink-0 accent-emerald">I did this</label><p class="mt-2">${earned(S.challenge[s.id],15)}</p>`,'border-l-4 border-l-gold');
+ return h+nextLink(s.hash)}
+
+function startView(){const p=points();return `<section class="arch bg-surface border border-line px-4 sm:px-6 pt-12 sm:pt-16 pb-8 text-center"><div class="rose w-24 h-24 rounded-full mx-auto mb-4" aria-hidden="true"></div><p class="text-sm uppercase tracking-widest text-gold font-semibold">A discussion group journey · Luke 8:1-25</p><h1 class="text-3xl sm:text-4xl font-bold mt-2">What kind of soil am I?</h1><p class="text-muted mt-3 max-w-prose mx-auto">Walk through one chapter of Luke in five stops. Read along, talk it over, take a challenge each week, and find out honestly where your heart is and where it could grow.</p><div class="mt-5"><a href="#${stepsDone()?nextUp():'background'}" class="inline-block bg-sapphire text-surface no-underline rounded-md px-6 py-3 font-semibold">${stepsDone()?'Continue the journey':'Begin the journey'}</a></div></section>`
+ +card(h2('Your progress')+`<div class="grid gap-3 text-center" style="font-variant-numeric:tabular-nums;grid-template-columns:repeat(auto-fit,minmax(min(100%,6.5em),1fr))"><div><div class="text-2xl font-bold text-gold">${p}</div><div class="text-sm text-muted">of ${MAXPTS} points</div></div><div><div class="text-2xl font-bold text-sapphire">${stepsDone()}/${STATIONS.length+1}</div><div class="text-sm text-muted">steps complete</div></div><div><div class="text-2xl font-bold text-emerald">${level(p)}</div><div class="text-sm text-muted">your level</div></div></div><p class="text-sm text-muted mt-4">Levels: ${LEVELS.map(l=>l[1]+' '+l[0]+'+').join(' · ')}</p>`)
+ +card(h2('The path ahead')+'<ol class="flex flex-col gap-0 list-none p-0">'+[...STATIONS.map(s=>[s.hash,s.short,s.ref,stationDone(s)]),['heart-check','Heart check','What kind of soil am I?',heartDone()]].map(([h,t,r,d],i)=>`<li><a href="#${h}" class="flex items-center gap-3 py-3 border-b border-line no-underline text-ink"><span class="w-8 h-8 shrink-0 rounded-full grid place-items-center text-sm font-bold ${d?'bg-emerald text-surface':'border border-line text-muted'}">${i}</span><span class="flex-1"><span class="font-semibold">${t}</span><br><span class="text-sm text-muted">${r}</span></span><span class="text-sm ${d?'text-emerald font-semibold':'text-muted'}">${d?'Done':'Open'}</span></a></li>`).join('')+'</ol>')
+ +card(h2('How points work')+'<ul class="list-disc pl-5 flex flex-col gap-1"><li>Finish a read-along: 10</li><li>Answer the quick check: 10 on the first try, 5 after that</li><li>Write a note: 10</li><li>Complete the weekly challenge: 15</li><li>Explore the soil stories: 5 for each soil</li><li>Visit every place on the map: 10</li><li>Finish the heart check: 30, plus 10 for the trust question</li></ul><p class="mt-3">'+btn('Show the welcome guide again','data-act="welcome"','ghost')+'</p><p class="text-sm text-muted mt-3">Points only mark the steps you have taken. Grace is not earned. The certificate opens when you finish all six readings, their quick checks, and the heart check.</p>')
+ +nextLink('start')}
+const nextUp=()=>{const s=STATIONS.find(x=>!stationDone(x));return s?s.hash:heartDone()?'certificate':'heart-check'};
+
+function mapView(){const pl=PLACES.find(p=>p.id===placeSel);const pin=p=>{const on=p.id===placeSel,seen=S.map[p.id];return `<g role="button" tabindex="0" data-act="place" data-id="${p.id}" aria-label="${p.name}" style="cursor:pointer"><circle cx="${p.x}" cy="${p.y}" r="22" fill="transparent"/><circle cx="${p.x}" cy="${p.y}" r="${on?8:6}" fill="rgb(var(--${seen?'emerald':'ruby'}))" stroke="rgb(var(--surface))" stroke-width="2"/><text x="${p.lx}" y="${p.ly}" text-anchor="${p.la}" font-size="14" font-weight="${on?700:600}" fill="rgb(var(--ink))" style="paint-order:stroke" stroke="rgb(var(--surface))" stroke-width="3">${p.name}</text></g>`};
+ return `<section class="arch bg-surface border border-line px-4 sm:px-6 pt-12 sm:pt-14 pb-6 text-center"><p class="text-sm uppercase tracking-widest text-gold font-semibold">Where it happened</p><h1 class="text-2xl sm:text-3xl font-bold mt-2">Galilee in Luke 7 and 8</h1><p class="text-muted mt-3">Tap each place. Visit all ${PLACES.length} to earn 10 points.</p></section>`
+ +card(`<svg viewBox="0 0 360 380" role="img" aria-label="Sketch map of Galilee showing the lake, Capernaum, Magdala, Tiberias, Nazareth, Nain and the eastern shore" class="w-full h-auto rounded-lg" style="background:rgb(var(--bg))">
+ <path d="M40 0 C20 120 30 260 10 380 L0 380 L0 0Z" fill="rgb(var(--sapphire)/.15)"/><text x="6" y="200" font-size="10" fill="rgb(var(--muted))" transform="rotate(-90 12 200)">toward the Mediterranean</text>
+ <path d="M236 0 C232 30 240 55 236 80" fill="none" stroke="rgb(var(--sapphire))" stroke-width="3"/><path d="M240 218 C236 270 250 320 244 380" fill="none" stroke="rgb(var(--sapphire))" stroke-width="3"/><text x="252" y="300" font-size="10" fill="rgb(var(--muted))">Jordan River</text>
+ <path d="M236 80 C262 78 280 104 282 140 C284 180 268 214 242 220 C220 218 204 196 204 160 C204 120 212 84 236 80Z" fill="rgb(var(--sapphire)/.45)" stroke="rgb(var(--sapphire))" stroke-width="1.5"/>
+ <path d="M214 96 C180 150 140 240 112 300" fill="none" stroke="rgb(var(--gold))" stroke-width="2" stroke-dasharray="5 5"/><text x="128" y="212" font-size="10" fill="rgb(var(--gold))" font-weight="600" transform="rotate(-62 128 212)">walk to Nain</text>
+ <path d="M218 112 C240 130 270 150 290 166" fill="none" stroke="rgb(var(--ruby))" stroke-width="2" stroke-dasharray="2 5"/>
+ <text x="330" y="24" font-size="12" font-weight="700" fill="rgb(var(--muted))" text-anchor="middle">N</text><path d="M330 30 L330 52 M324 38 L330 30 L336 38" stroke="rgb(var(--muted))" stroke-width="2" fill="none"/>
+ ${PLACES.map(pin).join('')}</svg><p class="text-sm text-muted mt-2">A sketch map, not to scale. Gold dashes: the walk from Capernaum to Nain in Luke 7. Red dots: the crossing in Luke 8.</p>`)
+ +card(`<h2 class="text-lg font-bold">${pl.name}</h2><p class="text-sm font-semibold mb-2">${R(pl.ref)}</p><p>${pl.text}</p><p class="mt-3">${earned(Object.keys(S.map).length>=PLACES.length,10)} <span class="text-sm text-muted">· ${Object.keys(S.map).length} of ${PLACES.length} visited</span></p>`)
+ +card(h2('What comes next')+`<p>The boat lands on the far shore, and the chapter keeps asking the same question about faith: a man freed from a legion of demons, a woman healed by touching Jesus\' cloak, and a twelve-year-old girl raised to life (${R('Luke 8:26-56')}).</p>`)+nextLink('map')}
+
+function soilView(){const s=SOILS.find(x=>x.id===soilTab);return `<section class="arch bg-surface border border-line px-4 sm:px-6 pt-12 sm:pt-14 pb-6 text-center"><p class="text-sm uppercase tracking-widest text-gold font-semibold">People who were each kind of ground</p><h1 class="text-2xl sm:text-3xl font-bold mt-2">Soil stories</h1><p class="text-muted mt-3 max-w-prose mx-auto">Every one of these people heard from God. Look at what happened next, and ask which story sounds most like yours.</p></section>`
+ +`<div class="flex gap-2 overflow-x-auto pb-1" role="tablist">`+SOILS.map(x=>`<button type="button" role="tab" aria-selected="${x.id===soilTab}" data-act="soil" data-id="${x.id}" class="shrink-0 border rounded-full px-4 py-2 min-h-[44px] text-sm font-semibold ${x.id===soilTab?'bg-'+x.colour+' text-surface border-'+x.colour:'bg-surface text-ink border-line'}">${x.name}${S.soils[x.id]?' ✓':''}</button>`).join('')+`</div>`
+ +card(`<h2 class="text-xl font-bold text-${s.colour}">${s.name}</h2><p class="font-semibold">${s.sub} · ${R(s.ref)}</p>`,'border-t-4 border-t-'+s.colour)
+ +s.stories.map(([n,r,t])=>card(`<h3 class="text-base font-bold">${n}</h3><p class="text-sm font-semibold mb-1">${R(r)}</p><p>${t}</p>`)).join('')
+ +card(`<h3 class="text-sm uppercase tracking-wider font-bold text-${s.colour} mb-1">Ask yourself</h3><p class="text-lg">${s.ask}</p><p class="mt-3 text-sm text-muted">${Object.keys(S.soils).length} of ${SOILS.length} soils explored · 5 pts each</p>`)
+ +(soilTab==='slow'?card('<p>Notice that the slow growers and the good soil overlap. Jonah, Moses and Peter all bore fruit in the end. Soil is not a fixed label. God keeps working the ground.</p>'):'')+nextLink('soil-stories')}
+
+function heartView(){let h=`<section class="arch bg-surface border border-line px-4 sm:px-6 pt-12 sm:pt-14 pb-6 text-center"><p class="text-sm uppercase tracking-widest text-gold font-semibold">A mirror, not a grade</p><h1 class="text-2xl sm:text-3xl font-bold mt-2">Heart check: what kind of soil am I?</h1><p class="text-muted mt-3 max-w-prose mx-auto">Answer for how things really are this month, not how you wish they were. Nobody sees this but you. Soil can change.</p></section>`;
+ HEART.forEach(([q,opts],i)=>{h+=card(`<fieldset><legend class="font-semibold mb-3">${i+1}. ${q}</legend><div class="grid gap-2">`+opts.map((o,j)=>`<label class="flex items-start gap-3 border rounded-md px-3 py-3 ${S.heart[i]===j?'border-sapphire bg-sapphire/10':'border-line bg-bg'}"><input type="radio" name="h${i}" id="h${i}-${j}" data-heart="${i}" value="${j}" ${S.heart[i]===j?'checked':''} class="mt-1 w-5 h-5 shrink-0 accent-sapphire"><span>${o}</span></label>`).join('')+'</div></fieldset>')});
+ if(heartDone()){const n=[0,0,0,0];S.heart.forEach(a=>n[a]++);const top=n.indexOf(Math.max(...n)),m=HMSG[HKEYS[top]],col=['stone','sapphire','ruby','emerald'];
+  h+=card(h2('Where I am today')+'<div class="flex flex-col gap-2">'+HKEYS.map((k,i)=>`<div class="flex items-center gap-3"><span class="text-sm font-semibold shrink-0" style="width:5.5em">${HMSG[k][0]}</span><div class="flex-1 h-4 bg-bg rounded"><div class="h-4 rounded bg-${col[i]}" style="width:${n[i]/HEART.length*100}%"></div></div><span class="w-6 text-sm text-right" style="font-variant-numeric:tabular-nums">${n[i]}</span></div>`).join('')+`</div><h3 class="text-base font-bold mt-5 text-${col[top]}">Mostly: ${m[0]}</h3><p>${m[1]}</p><p class="mt-2"><span class="font-semibold">Where I need to be:</span> ${m[2]}</p><p class="mt-2 text-sm">Read ${m[3].map(r=>R(r)).join(' and ')}.</p><p class="mt-3 text-sm text-muted">Most people are a mix. The disciples were in the boat with Jesus and still panicked, and he did not put them out of the boat.</p><p class="mt-2">${earned(true,30)}</p>`,'border-t-4 border-t-gold')}
+ else h+=card(`<p class="text-muted">${S.heart.filter(x=>x!=null).length} of ${HEART.length} answered. Your result appears when you finish. ${earned(false,30)}</p>`);
+ h+=card(h2('Do I really have faith in God, or in something else?')+`<p class="mb-3">The storm showed the disciples what they were actually trusting. When trouble hits, what do you reach for first?</p><div class="grid gap-2" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr))">`+TRUST.map((t,i)=>`<label class="flex items-center gap-3 border rounded-md px-3 py-3 ${S.trust===t?'border-gold bg-gold/10':'border-line bg-bg'}"><input type="radio" name="trust" id="t${i}" data-trust value="${esc(t)}" ${S.trust===t?'checked':''} class="w-5 h-5 shrink-0 accent-gold"><span>${t}</span></label>`).join('')+`</div><label for="why" class="block font-semibold mt-4 mb-2">Why? What makes that feel safer?</label><textarea id="why" data-why rows="3" class="w-full border border-line rounded-md p-3 bg-bg text-ink">${esc(S.why)}</textarea><p class="mt-2" id="whye">${earned(S.trust&&S.why.trim().length>=10,10)}</p><p class="mt-3 text-sm">For the group: ${R('Proverbs 3:5-6')}, ${R('Psalm 20:7')}, ${R('Jeremiah 17:5-8')}.</p>`);
+ return h+nextLink('heart-check')}
+
+function songView(){return `<section class="arch bg-surface border border-line px-4 sm:px-6 pt-12 sm:pt-14 pb-6 text-center"><p class="text-sm uppercase tracking-widest text-gold font-semibold">Listen</p><h1 class="text-2xl sm:text-3xl font-bold mt-2">What Kind of Ground Am I</h1><p class="text-muted mt-3 max-w-prose mx-auto">The group's song walks through Luke 8:1-25 verse by verse. Add your recording here and play it before or after each stop.</p></section>`
+ +card(h2('Play the MP3')+`<p class="mb-3">Choose the song file from this device. It stays on this device and plays in the bar at the bottom of the page while you read.</p><label for="songFile" class="inline-block bg-sapphire text-surface rounded-md px-4 py-2 font-semibold cursor-pointer">Choose an MP3 file</label><input type="file" id="songFile" accept="audio/mpeg,audio/mp3,audio/wav,.mp3,.wav" class="sr-only"><p id="songMsg" class="text-sm text-muted mt-3">${songName?'Loaded: '+esc(songName):'No song loaded yet.'}</p>`)
+ +card(h2('Or link to the song online')+`<label for="songLink" class="block text-sm text-muted mb-2">Paste the share link to your song (it must start with https://).</label><div class="flex flex-wrap gap-2"><input type="url" id="songLink" value="${esc(S.songLink)}" placeholder="https://" class="flex-1 min-w-0 border border-line rounded-md px-3 py-2 bg-bg text-ink">${btn('Save link','data-act="songlink"','ghost')}</div>${/^https:\/\//.test(S.songLink)?`<p class="mt-3"><a href="${esc(S.songLink)}" target="_blank" rel="noopener" class="font-semibold">Open the song in a new tab</a></p>`:''}`)
+ +card(h2('Listening guide')+'<ol class="list-decimal pl-5 flex flex-col gap-2"><li><span class="font-semibold">Verses 1-3.</span> Listen for the names. Who gave, and why?</li><li><span class="font-semibold">Verses 4-15.</span> Each time you hear "What kind of ground am I?", answer it silently.</li><li><span class="font-semibold">Verses 16-21.</span> The lamp and the family. What is one thing you could do, not only hear?</li><li><span class="font-semibold">Verses 22-25.</span> When the music drops for the storm, name your own storm. When it goes still, sit in the quiet.</li></ol>')+nextLink('song')}
+
+function leaderView(){return `<section class="arch bg-surface border border-line px-4 sm:px-6 pt-12 sm:pt-14 pb-6 text-center"><p class="text-sm uppercase tracking-widest text-gold font-semibold">For whoever is guiding the group</p><h1 class="text-2xl sm:text-3xl font-bold mt-2">Leader guide</h1></section>`
+ +card(h2('A six-week plan')+'<ol class="list-decimal pl-5 flex flex-col gap-2"><li><span class="font-semibold">Week 1.</span> Before the boat (Luke 7) and the map. Get to know the setting and each other.</li><li><span class="font-semibold">Week 2.</span> Stop 1, those who followed. Share how each person first began to follow.</li><li><span class="font-semibold">Week 3.</span> Stop 2, the sower, with the soil stories. Give this one the most time.</li><li><span class="font-semibold">Week 4.</span> Stops 3 and 4, the lamp and true family.</li><li><span class="font-semibold">Week 5.</span> Stop 5, the storm. Leave room for people to name real storms.</li><li><span class="font-semibold">Week 6.</span> Heart check at home beforehand. Share what you are willing to, pray for each other, hand out certificates.</li></ol>')
+ +card(h2('A 60-minute session')+'<ul class="list-disc pl-5 flex flex-col gap-2"><li><span class="font-semibold">10 min.</span> Welcome. Ask how last week\'s challenge went.</li><li><span class="font-semibold">5 min.</span> Play the song, or the part for this stop.</li><li><span class="font-semibold">10 min.</span> Read-along aloud, a different voice for each verse.</li><li><span class="font-semibold">25 min.</span> Questions to consider. Pick three; you will not need all of them.</li><li><span class="font-semibold">10 min.</span> Read this week\'s challenge, then pray.</li></ul>')
+ +card(h2('Ground rules that help')+'<ul class="list-disc pl-5 flex flex-col gap-2"><li>What is shared in the group stays in the group.</li><li>Nobody is made to share their heart check result.</li><li>Silence is fine. Count to ten before filling it.</li><li>Soil is a description of today, not a verdict on a person. Keep pointing to the farmer who keeps sowing.</li><li>If someone shares a heavy storm, stop and pray for them then and there, and follow up during the week.</li></ul>')
+ +card(h2('Start over')+`<p class="mb-3">This clears the points, notes and answers saved in this browser.</p>${btn('Reset my journey','data-act="reset"','ghost')}`)}
+
+function certView(){const ok=finished();const need=[...STATIONS.filter(s=>!stationDone(s)).map(s=>[s.hash,s.short+': '+(!S.read[s.id]?'read-along':'')+(!S.read[s.id]&&!S.quiz[s.id]?' and ':'')+(!S.quiz[s.id]?'quick check':'')]),...(heartDone()?[]:[['heart-check','Heart check']])];
+ let h=`<section class="arch bg-surface border border-line px-4 sm:px-6 pt-12 sm:pt-14 pb-6 text-center"><p class="text-sm uppercase tracking-widest text-gold font-semibold">The end of the road, and the start</p><h1 class="text-2xl sm:text-3xl font-bold mt-2">Certificate of completion</h1></section>`;
+ if(!ok)return h+card(h2('Still to do')+'<ul class="flex flex-col list-none p-0">'+need.map(([hsh,t])=>`<li><a href="#${hsh}" class="block py-2 border-b border-line">${t}</a></li>`).join('')+'</ul><p class="text-sm text-muted mt-3">The certificate opens when every reading, quick check and the heart check are done.</p>');
+ h+=card(`<label for="certName" class="block font-semibold mb-2">Name for the certificate</label><input type="text" id="certName" data-name value="${esc(S.name)}" placeholder="Your name" autocomplete="name" class="w-full border border-line rounded-md px-3 py-2 bg-bg text-ink">`);
+ h+=`<section class="bg-surface border-4 border-double border-gold rounded-lg px-5 py-8 text-center"><div class="rose w-14 h-14 rounded-full mx-auto mb-3" aria-hidden="true"></div><p class="text-sm uppercase tracking-widest text-gold font-semibold">Certificate of completion</p><p class="mt-4 text-muted">This certifies that</p><p id="certShow" class="font-display text-2xl sm:text-3xl font-bold my-2 break-words">${esc(S.name||'Your name')}</p><p class="max-w-prose mx-auto">has completed the Luke 8 Soil Journey, a study of Luke 8:1-25, reading every passage, answering every check, and asking honestly, "What kind of soil am I?"</p><p class="mt-4 italic max-w-prose mx-auto">"${esc(V[15])}"</p><p class="text-sm text-muted">Luke 8:15, World English Bible</p><p class="mt-4 font-semibold" style="font-variant-numeric:tabular-nums">${points()} points · ${level(points())} · ${esc(S.doneAt)}</p></section>`;
+ h+=card(`<div class="flex flex-wrap items-center gap-3">${btn('Download the PDF certificate','data-act="pdf" id="pdfBtn"')}<span id="pdfMsg" class="text-sm text-muted">${notice||'Saves a letter-size PDF you can print.'}</span></div>`);
+ return h+card(h2('Keep growing')+`<p>Finishing a study is not the fruit. The fruit is what grows afterwards, with perseverance. Keep reading: the journey continues on the far shore in ${R('Luke 8:26-56')}.</p>`)}
+
+/* ---------- Routing and events ---------- */
+const view=()=>{const h=location.hash.slice(1);return NAV.some(n=>n[0]===h)?h:'start'};
+function render(){const v=view(),s=STATIONS.find(x=>x.hash===v),m=document.getElementById('view');
+ m.innerHTML=s?station(s):v==='map'?mapView():v==='soil-stories'?soilView():v==='heart-check'?heartView():v==='song'?songView():v==='leaders'?leaderView():v==='certificate'?certView():startView();
+ if(v==='soil-stories'&&!S.soils[soilTab]){S.soils[soilTab]=1;save();render();return}
+ if(v==='map'&&!S.map[placeSel]){S.map[placeSel]=1;save();render();return}
+ chrome()}
+addEventListener('hashchange',()=>{document.getElementById('menu').classList.add('hidden');document.getElementById('menuBtn').setAttribute('aria-expanded','false');notice='';render();scrollTo(0,0)});
+document.getElementById('menuBtn').addEventListener('click',e=>{const m=document.getElementById('menu');const open=m.classList.toggle('hidden');e.currentTarget.setAttribute('aria-expanded',String(!open))});
+
+function act(t){const a=t.dataset.act,id=t.dataset.id;
+ if(a==='read'){S.read[id]=1;save();render()}
+ else if(a==='step'){const s=STATIONS.find(x=>x.id===id),n=s.v[1]-s.v[0]+1;let c=(cur[id]??-1)+1;if(c>=n){delete cur[id];S.read[id]=1;save()}else cur[id]=c;render();if(c<n)document.getElementById(`v-${id}-${c}`)?.scrollIntoView({block:'center',behavior:'smooth'})}
+ else if(a==='quiz'){const s=STATIONS.find(x=>x.id===id);if(+t.dataset.i===s.quiz.a){S.quiz[id]=tried[id]?2:1;save()}else tried[id]=1;render()}
+ else if(a==='soil'){soilTab=id;render()}
+ else if(a==='place'){placeSel=id;render()}
+ else if(a==='songlink'){const v=document.getElementById('songLink').value.trim();S.songLink=/^https:\/\//.test(v)?v:'';save();render()}
+ else if(a==='reset'){if(t.dataset.sure){S=blank();save();location.hash='start';render()}else{t.dataset.sure=1;t.textContent='Tap again to erase everything'}}
+ else if(a==='welcome')openWelcome()
+ else if(a==='pdf')makePdf()}
+const main=document.getElementById('view');
+main.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(t)act(t)});
+main.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('g[data-act]')){e.preventDefault();act(e.target)}});
+main.addEventListener('input',e=>{const t=e.target;
+ if(t.dataset.journal){S.journal[t.dataset.journal]=t.value;save();document.getElementById('je-'+t.dataset.journal).innerHTML=earned(t.value.trim().length>=20,10)}
+ else if('why' in t.dataset){S.why=t.value;save();document.getElementById('whye').innerHTML=earned(S.trust&&S.why.trim().length>=10,10)}
+ else if('name' in t.dataset){S.name=t.value;save();document.getElementById('certShow').textContent=t.value||'Your name'}});
+main.addEventListener('change',e=>{const t=e.target;
+ if(t.dataset.challenge){S.challenge[t.dataset.challenge]=t.checked?1:0;if(!t.checked)delete S.challenge[t.dataset.challenge];save();render()}
+ else if(t.dataset.heart){S.heart[+t.dataset.heart]=+t.value;save();render()}
+ else if('trust' in t.dataset){S.trust=t.value;save();render()}
+ else if(t.id==='songFile'&&t.files[0])loadSong(t.files[0],true)});
+
+/* ---------- Song: kept on this device ---------- */
+let songName='';
+function idb(mode,fn){return new Promise((res,rej)=>{try{const o=indexedDB.open('luke8-song',1);o.onupgradeneeded=()=>o.result.createObjectStore('f');o.onerror=()=>rej(o.error);o.onsuccess=()=>{const tx=o.result.transaction('f',mode),r=fn(tx.objectStore('f'));tx.oncomplete=()=>res(r.result);tx.onerror=()=>rej(tx.error)}}catch(e){rej(e)}})}
+function loadSong(file,store){songName=file.name||'your song';const p=document.getElementById('player');p.src=URL.createObjectURL(file);document.getElementById('dock').classList.remove('hidden');const m=document.getElementById('songMsg');if(m)m.textContent='Loaded: '+songName+'. Press play in the bar below.';if(store)idb('readwrite',s=>s.put(file,'song')).catch(()=>{})}
+idb('readonly',s=>s.get('song')).then(f=>{if(f)loadSong(f,false)}).catch(()=>{});
+
+/* ---------- Certificate PDF ---------- */
+let dl=null;window.claude?.use?.('downloads').then(d=>{dl=d}).catch(()=>{});
+async function makePdf(){const say=t=>{notice=t;const m=document.getElementById('pdfMsg');if(m)m.textContent=t};
+ if(!S.name.trim())return say('Type your name above first.');
+ if(!window.jspdf)return say('The PDF tool did not load. Check your connection and reload the page.');
+ const d=new window.jspdf.jsPDF({orientation:'landscape',unit:'pt',format:'letter'}),W=792,C=W/2,gold=[150,110,20],ink=[27,35,64];
+ d.setDrawColor(...gold);d.setLineWidth(4);d.rect(28,28,W-56,612-56);d.setLineWidth(1);d.rect(38,38,W-76,612-76);
+ d.setTextColor(...gold);d.setFont('times','bold');d.setFontSize(14);d.text('LUKE 8 SOIL JOURNEY',C,92,{align:'center',charSpace:3});
+ d.setTextColor(...ink);d.setFontSize(38);d.text('Certificate of Completion',C,150,{align:'center'});
+ d.setFont('times','normal');d.setFontSize(16);d.text('This certifies that',C,200,{align:'center'});
+ d.setFont('times','bold');d.setFontSize(34);d.text(S.name.trim().replace(/[^\x20-\x7E\xA0-\xFF]/g,''),C,250,{align:'center',maxWidth:660});
+ d.setDrawColor(...gold);d.line(196,266,596,266);
+ d.setFont('times','normal');d.setFontSize(15);d.text(d.splitTextToSize('has completed the Luke 8 Soil Journey, a study of Luke 8:1-25, reading every passage, answering every check, and asking honestly, "What kind of soil am I?"',560),C,300,{align:'center'});
+ d.setFont('times','italic');d.setFontSize(13);d.text(d.splitTextToSize('"'+V[15].replace(/[\u2018\u2019]/g,"'").replace(/[\u201C\u201D]/g,'"')+'"',540),C,380,{align:'center'});
+ d.setFont('times','normal');d.setFontSize(11);d.text('Luke 8:15, World English Bible',C,440,{align:'center'});
+ d.setFontSize(14);d.setFont('times','bold');d.text(points()+' points  |  '+level(points())+'  |  '+S.doneAt.replace(/[^\x20-\x7E]/g,''),C,490,{align:'center'});
+ d.setFont('times','normal');d.setFontSize(11);d.setTextColor(...gold);d.text('Hear the word. Hold it tightly. Bear fruit with perseverance.',C,540,{align:'center'});
+ if(!dl)return say('Saving files is not available in this view. Open this page on claude.ai in a browser, or take a screenshot of the certificate above.');
+ try{await dl.save({filename:'Luke 8 Soil Journey certificate.pdf',data:d.output('blob')});say('Saved. Open the PDF to print it.')}
+ catch(e){say(e&&e.code==='declined'?'Download cancelled.':e&&e.code==='host_unavailable'?'This app cannot save files. Open the page in a browser to save the certificate.':'The download did not go through. Try again in a moment.')}}
+
+/* ---------- Text size (14 to 36 pt) ---------- */
+function applyFs(){S.fs=Math.min(36,Math.max(14,Math.round(+S.fs/2)*2||14));document.documentElement.style.setProperty('--fs',S.fs+'pt');
+ document.querySelectorAll('.fsNow').forEach(e=>e.textContent=S.fs+' pt');
+ document.querySelectorAll('[data-fs]').forEach(b=>{b.disabled=b.dataset.fs==='1'?S.fs>=36:S.fs<=14;b.title='Text size: '+S.fs+' pt'})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fs]');if(!b)return;S.fs=+S.fs+2*+b.dataset.fs;applyFs();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(x){}});
+
+/* ---------- Welcome, shown on the first visit ---------- */
+const wEl=document.getElementById('welcome');
+const wShown=()=>wEl.style.display!=='none';
+function openWelcome(){wEl.style.display='block';wEl.scrollTop=0;try{scrollTo(0,0);document.getElementById('wTitle').scrollIntoView({block:'start'})}catch(e){}document.getElementById('wGo').focus({preventScroll:true})}
+function closeWelcome(){if(!wShown())return;wEl.style.display='none';S.welcomed=1;save()}
+document.getElementById('wGo').addEventListener('click',()=>{const first=!S.welcomed;closeWelcome();if(first&&view()==='start'&&!stepsDone())location.hash='background'});
+wEl.addEventListener('click',e=>{if(e.target===wEl)closeWelcome()});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeWelcome()});
+
+/* ---------- Boot ---------- */
+window.claude?.hot?.snapshot?.(()=>S);
+const start=d=>{if(d&&d.read)S=Object.assign(blank(),d);applyFs();render();if(!S.welcomed)openWelcome()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start();
+</script>
+</body>
+</html>
