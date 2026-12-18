@@ -17,8 +17,8 @@ body{margin:0;background:rgb(var(--bg));color:rgb(var(--ink));font-family:var(--
 h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.2;letter-spacing:.02em}
 a{color:rgb(var(--sapphire))}
 :focus-visible{outline:3px solid rgb(var(--gold));outline-offset:2px;border-radius:4px}
-.arch{border-radius:999px 999px 12px 12px / 64px 64px 12px 12px}
-@media (min-width:640px){.arch{border-radius:999px 999px 12px 12px / 120px 120px 12px 12px}}
+.arch{border-radius:999px 999px 14px 14px / 64px 64px 14px 14px}
+@media (min-width:640px){.arch{border-radius:999px 999px 14px 14px / 120px 120px 14px 14px}}
 button,label,a{touch-action:manipulation}
 .fsbtn{min-width:44px;min-height:44px;border:1px solid rgb(var(--line));border-radius:6px;background:rgb(var(--bg));color:rgb(var(--ink));font-family:var(--display);font-weight:700;font-size:16px}
 .fsbtn:disabled{opacity:.4}
@@ -70,9 +70,16 @@ tailwind.config={theme:{extend:{colors:Object.fromEntries(['bg','surface','ink',
       <h2 id="wTitle" class="text-xl font-bold mt-1">You have joined the Luke 8 Soil Journey</h2>
     </div>
     <div class="px-4 py-4 flex flex-col gap-3">
-      <p>We are glad you are here. This is a walk through Luke 8:1-25 - what kind of soil am I?</span></p>
-      <p>Start with the background, in Luke 7 and a map of Galilee to set the scene. Then make five stops; at each one you read along, talk through the questions, and take a challenge.</p>
-      <div class="border border-line rounded-lg p-3 ">
+      <p>We are glad you are here. This is a walk through Luke 8:1-25 with your discussion group, built around one honest question: <span class="font-semibold">what kind of soil am I?</span></p>
+      <ol class="list-decimal pl-5 flex flex-col gap-2">
+        <li><span class="font-semibold">Start with the background.</span> Luke 7 and a map of Galilee set the scene.</li>
+        <li><span class="font-semibold">Make five stops.</span> At each one you read along, talk through the questions, and take a challenge for the week.</li>
+        <li><span class="font-semibold">Meet the soil stories.</span> Ruth, Jonah, Pharaoh and others show each kind of ground.</li>
+        <li><span class="font-semibold">Take the heart check.</span> See where you are and where you could grow.</li>
+        <li><span class="font-semibold">Receive your certificate.</span> Points mark your steps along the way.</li>
+      </ol>
+      <div class="border border-line rounded-lg p-3 bg-bg">
+        <p class="font-semibold mb-2">Is this text easy to read?</p>
         <div class="flex items-center gap-3">
           <button type="button" class="fsbtn" data-fs="-1" aria-label="Make text smaller">A&minus;</button>
           <span class="fsNow font-semibold" style="font-variant-numeric:tabular-nums">14 pt</span>
@@ -80,6 +87,7 @@ tailwind.config={theme:{extend:{colors:Object.fromEntries(['bg','surface','ink',
         </div>
         <p class="text-sm text-muted mt-2">You can change the size any time with the A&minus; and A+ buttons at the top.</p>
       </div>
+      <p class="text-sm text-muted">Your notes and points stay on this device. Go at your own pace. There is no wrong place to begin from.</p>
       <button type="button" id="wGo" class="bg-gold text-surface rounded-md px-5 py-3 font-semibold min-h-[48px]">Begin the journey</button>
     </div>
   </div>
@@ -229,7 +237,7 @@ const KEY='luke8-journey-v1';
 const blank=()=>({name:'',read:{},quiz:{},journal:{},challenge:{},soils:{},map:{},heart:[],trust:'',why:'',songLink:'',doneAt:'',fs:14,welcomed:0});
 let S=blank();
 try{S=Object.assign(blank(),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
-const tried={},cur={};let soilTab='path',placeSel='lake',notice='';
+const tried={},cur={};let soilTab='path',placeSel='',notice='';
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}chrome()}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const heartDone=()=>S.heart.filter(x=>x!=null).length===HEART.length;
@@ -284,16 +292,15 @@ function startView(){const p=points();return `<section class="arch bg-surface bo
 const nextUp=()=>{const s=STATIONS.find(x=>!stationDone(x));return s?s.hash:heartDone()?'certificate':'heart-check'};
 
 function mapView(){const pl=PLACES.find(p=>p.id===placeSel);const pin=p=>{const on=p.id===placeSel,seen=S.map[p.id];return `<g role="button" tabindex="0" data-act="place" data-id="${p.id}" aria-label="${p.name}" style="cursor:pointer"><circle cx="${p.x}" cy="${p.y}" r="22" fill="transparent"/><circle cx="${p.x}" cy="${p.y}" r="${on?8:6}" fill="rgb(var(--${seen?'emerald':'ruby'}))" stroke="rgb(var(--surface))" stroke-width="2"/><text x="${p.lx}" y="${p.ly}" text-anchor="${p.la}" font-size="14" font-weight="${on?700:600}" fill="rgb(var(--ink))" style="paint-order:stroke" stroke="rgb(var(--surface))" stroke-width="3">${p.name}</text></g>`};
- return `<section class="arch bg-surface border border-line px-4 sm:px-6 pt-12 sm:pt-14 pb-6 text-center"><p class="text-sm uppercase tracking-widest text-gold font-semibold">Where it happened</p><h1 class="text-2xl sm:text-3xl font-bold mt-2">Galilee in Luke 7 and 8</h1><p class="text-muted mt-3">Tap each place. Visit all ${PLACES.length} to earn 10 points.</p></section>`
- +card(`<svg viewBox="0 0 360 380" role="img" aria-label="Sketch map of Galilee showing the lake, Capernaum, Magdala, Tiberias, Nazareth, Nain and the eastern shore" class="w-full h-auto rounded-lg" style="background:rgb(var(--bg))">
+ return `<section class="arch bg-surface border border-line px-4 sm:px-6 pt-12 sm:pt-14 pb-6 text-center"><p class="text-sm uppercase tracking-widest text-gold font-semibold">Where it happened</p><h1 class="text-2xl sm:text-3xl font-bold mt-2">Galilee in Luke 7 and 8</h1><p class="text-muted mt-3">Tap a dot to read about that place, then close it and tap the next. Visit all ${PLACES.length} to earn 10 points.</p></section>`
+ +card(`<div style="position:relative"><svg viewBox="0 0 360 380" role="img" aria-label="Sketch map of Galilee showing the lake, Capernaum, Magdala, Tiberias, Nazareth, Nain and the eastern shore" class="w-full h-auto rounded-lg" style="background:rgb(var(--bg))">
  <path d="M40 0 C20 120 30 260 10 380 L0 380 L0 0Z" fill="rgb(var(--sapphire)/.15)"/><text x="6" y="200" font-size="10" fill="rgb(var(--muted))" transform="rotate(-90 12 200)">toward the Mediterranean</text>
  <path d="M236 0 C232 30 240 55 236 80" fill="none" stroke="rgb(var(--sapphire))" stroke-width="3"/><path d="M240 218 C236 270 250 320 244 380" fill="none" stroke="rgb(var(--sapphire))" stroke-width="3"/><text x="252" y="300" font-size="10" fill="rgb(var(--muted))">Jordan River</text>
  <path d="M236 80 C262 78 280 104 282 140 C284 180 268 214 242 220 C220 218 204 196 204 160 C204 120 212 84 236 80Z" fill="rgb(var(--sapphire)/.45)" stroke="rgb(var(--sapphire))" stroke-width="1.5"/>
  <path d="M214 96 C180 150 140 240 112 300" fill="none" stroke="rgb(var(--gold))" stroke-width="2" stroke-dasharray="5 5"/><text x="128" y="212" font-size="10" fill="rgb(var(--gold))" font-weight="600" transform="rotate(-62 128 212)">walk to Nain</text>
  <path d="M218 112 C240 130 270 150 290 166" fill="none" stroke="rgb(var(--ruby))" stroke-width="2" stroke-dasharray="2 5"/>
  <text x="330" y="24" font-size="12" font-weight="700" fill="rgb(var(--muted))" text-anchor="middle">N</text><path d="M330 30 L330 52 M324 38 L330 30 L336 38" stroke="rgb(var(--muted))" stroke-width="2" fill="none"/>
- ${PLACES.map(pin).join('')}</svg><p class="text-sm text-muted mt-2">A sketch map, not to scale. Gold dashes: the walk from Capernaum to Nain in Luke 7. Red dots: the crossing in Luke 8.</p>`)
- +card(`<h2 class="text-lg font-bold">${pl.name}</h2><p class="text-sm font-semibold mb-2">${R(pl.ref)}</p><p>${pl.text}</p><p class="mt-3">${earned(Object.keys(S.map).length>=PLACES.length,10)} <span class="text-sm text-muted">· ${Object.keys(S.map).length} of ${PLACES.length} visited</span></p>`)
+ ${PLACES.map(pin).join('')}</svg><p class="text-sm text-muted mt-2">A sketch map, not to scale. Gold dashes: the walk from Capernaum to Nain in Luke 7. Red dots: the crossing in Luke 8. Green pins are places you have read.</p>${pl?`<div data-act="placeclose" style="position:absolute;top:0;left:0;right:0;bottom:0;background:rgb(10 13 30 / .6);border-radius:8px"></div><div role="dialog" aria-modal="true" aria-labelledby="plTitle" class="bg-surface border-2 border-gold rounded-xl p-4 shadow-xl" style="position:absolute;top:8px;left:8px;right:8px;z-index:5"><h2 id="plTitle" class="text-xl font-bold">${pl.name}</h2><p class="text-sm font-semibold mb-2">${R(pl.ref)}</p><p>${pl.text}</p><div class="mt-4 flex justify-end"><button type="button" id="plClose" data-act="placeclose" class="bg-sapphire text-surface border border-sapphire rounded-md px-5 py-2 font-semibold min-h-[44px]">Close</button></div></div>`:''}</div><p class="mt-3">${earned(Object.keys(S.map).length>=PLACES.length,10)} <span class="text-sm text-muted">· ${Object.keys(S.map).length} of ${PLACES.length} visited</span></p>`)
  +card(h2('What comes next')+`<p>The boat lands on the far shore, and the chapter keeps asking the same question about faith: a man freed from a legion of demons, a woman healed by touching Jesus\' cloak, and a twelve-year-old girl raised to life (${R('Luke 8:26-56')}).</p>`)+nextLink('map')}
 
 function soilView(){const s=SOILS.find(x=>x.id===soilTab);return `<section class="arch bg-surface border border-line px-4 sm:px-6 pt-12 sm:pt-14 pb-6 text-center"><p class="text-sm uppercase tracking-widest text-gold font-semibold">People who were each kind of ground</p><h1 class="text-2xl sm:text-3xl font-bold mt-2">Soil stories</h1><p class="text-muted mt-3 max-w-prose mx-auto">Every one of these people heard from God. Look at what happened next, and ask which story sounds most like yours.</p></section>`
@@ -335,9 +342,8 @@ const view=()=>{const h=location.hash.slice(1);return NAV.some(n=>n[0]===h)?h:'s
 function render(){const v=view(),s=STATIONS.find(x=>x.hash===v),m=document.getElementById('view');
  m.innerHTML=s?station(s):v==='map'?mapView():v==='soil-stories'?soilView():v==='heart-check'?heartView():v==='song'?songView():v==='leaders'?leaderView():v==='certificate'?certView():startView();
  if(v==='soil-stories'&&!S.soils[soilTab]){S.soils[soilTab]=1;save();render();return}
- if(v==='map'&&!S.map[placeSel]){S.map[placeSel]=1;save();render();return}
  chrome()}
-addEventListener('hashchange',()=>{document.getElementById('menu').classList.add('hidden');document.getElementById('menuBtn').setAttribute('aria-expanded','false');notice='';render();scrollTo(0,0)});
+addEventListener('hashchange',()=>{document.getElementById('menu').classList.add('hidden');document.getElementById('menuBtn').setAttribute('aria-expanded','false');notice='';placeSel='';render();scrollTo(0,0)});
 document.getElementById('menuBtn').addEventListener('click',e=>{const m=document.getElementById('menu');const open=m.classList.toggle('hidden');e.currentTarget.setAttribute('aria-expanded',String(!open))});
 
 function act(t){const a=t.dataset.act,id=t.dataset.id;
@@ -345,7 +351,8 @@ function act(t){const a=t.dataset.act,id=t.dataset.id;
  else if(a==='step'){const s=STATIONS.find(x=>x.id===id),n=s.v[1]-s.v[0]+1;let c=(cur[id]??-1)+1;if(c>=n){delete cur[id];S.read[id]=1;save()}else cur[id]=c;render();if(c<n)document.getElementById(`v-${id}-${c}`)?.scrollIntoView({block:'center',behavior:'smooth'})}
  else if(a==='quiz'){const s=STATIONS.find(x=>x.id===id);if(+t.dataset.i===s.quiz.a){S.quiz[id]=tried[id]?2:1;save()}else tried[id]=1;render()}
  else if(a==='soil'){soilTab=id;render()}
- else if(a==='place'){placeSel=id;render()}
+ else if(a==='place'){placeSel=id;S.map[id]=1;save();render();document.getElementById('plClose')?.focus({preventScroll:true});document.getElementById('plTitle')?.scrollIntoView({block:'nearest'})}
+ else if(a==='placeclose'){placeSel='';render()}
  else if(a==='songlink'){const v=document.getElementById('songLink').value.trim();S.songLink=/^https:\/\//.test(v)?v:'';save();render()}
  else if(a==='reset'){if(t.dataset.sure){S=blank();save();location.hash='start';render()}else{t.dataset.sure=1;t.textContent='Tap again to erase everything'}}
  else if(a==='welcome')openWelcome()
@@ -403,7 +410,7 @@ function openWelcome(){wEl.style.display='block';wEl.scrollTop=0;try{scrollTo(0,
 function closeWelcome(){if(!wShown())return;wEl.style.display='none';S.welcomed=1;save()}
 document.getElementById('wGo').addEventListener('click',()=>{const first=!S.welcomed;closeWelcome();if(first&&view()==='start'&&!stepsDone())location.hash='background'});
 wEl.addEventListener('click',e=>{if(e.target===wEl)closeWelcome()});
-addEventListener('keydown',e=>{if(e.key==='Escape')closeWelcome()});
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeWelcome();if(placeSel){placeSel='';render()}}});
 
 /* ---------- Boot ---------- */
 window.claude?.hot?.snapshot?.(()=>S);
