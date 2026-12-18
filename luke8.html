@@ -83,10 +83,20 @@ tailwind.config={theme:{extend:{colors:Object.fromEntries(['bg','surface','ink',
       <h2 id="wTitle" class="text-lg font-bold">Welcome</h2>
     </div>
     <div class="px-4 py-4 flex flex-col gap-3 text-center">
-      <p>Travel through Luke 8:1-25, gain points along the way, and earn a certificate.</p>
+      <button
+  type="button"
+  class="inline-block max-w-full mb-4 px-4 py-2 text-sm font-medium text-yellow-400 bg-slate-900 border-2 border-blue-600 rounded-lg shadow-md hover:shadow-lg hover:bg-slate-800 active:shadow-sm active:translate-y-px transition"
+  data-song-open
+>
+  Play the Luke 8:1-25 song (opens the player)
+</button>
+      <p>Travel through Luke 8:1-25, gain points along the way, and earn a certificate.
+         <img src="heartmatters.png" class="block max-w-full h-auto rounded" alt="Heart Matters" />
+      </p>
       <button type="button" id="wGo" class="bg-gold text-surface rounded-md px-5 py-2 font-semibold min-h-[44px]">Begin the journey</button>
     </div>
   </div>
+  
 </div>
 
 <footer class="max-w-3xl mx-auto px-4 pb-10 text-sm text-muted">
