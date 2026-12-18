@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Luke 8 soil journey</title>
-<meta name="claude:search" content="A guided discussion-group journey through Luke 8:1-25 that asks what kind of soil am I. A welcome guide explains the journey on the first visit and text can be enlarged from 14 to 36 point. People read along with the World English Bible text, answer questions, take weekly challenges, explore Old Testament stories for each soil, tap a sketch map of Galilee, play their own song file, earn points and finish with a certificate. It looks like a stained-glass church bulletin in indigo, gold and jewel tones. Also a Bible study, small group guide or parable of the sower course.">
+<meta name="claude:search" content="A guided discussion-group journey through Luke 8:1-25 that asks what kind of soil am I. A short welcome appears on the first visit and text can be enlarged from 14 to 36 point. People read along with the World English Bible text, answer questions, take weekly challenges, explore Old Testament stories for each soil, tap a sketch map of Galilee, play the group song, earn points and finish with a certificate. It looks like a stained-glass church bulletin in indigo, gold and jewel tones. Also a Bible study, small group guide or parable of the sower course.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
 <style>
@@ -56,42 +56,39 @@ tailwind.config={theme:{extend:{colors:Object.fromEntries(['bg','surface','ink',
   </section>
 </main>
 
-<section id="dock" class="hidden sticky bottom-0 z-20 bg-surface border-t border-line">
+<section id="dock" class="hidden sticky bottom-0 z-20 bg-surface border-t border-line" style="font-size:15px">
   <div class="max-w-3xl mx-auto px-3 py-2 flex items-center gap-3">
-    <span class="font-semibold text-muted shrink-0" style="font-size:13px">Your song</span>
-    <audio id="player" controls class="w-full h-9"></audio>
+    <span class="font-semibold text-muted min-w-0 truncate">Song playing</span>
+    <button type="button" data-song-open class="fsbtn px-3 ml-auto shrink-0" style="font-family:var(--body)">Open player</button>
   </div>
 </section>
 
-<div id="welcome" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:50;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:10px;background:rgb(10 13 30 / .72)">
-  <div role="dialog" aria-modal="true" aria-labelledby="wTitle" class="bg-surface border border-line rounded-xl w-full max-w-lg mx-auto">
-    <div class="bg-sapphire text-surface px-4 py-3 text-center rounded-t-xl">
-      <p class="uppercase tracking-widest font-semibold text-sm">Welcome</p>
-      <h2 id="wTitle" class="text-xl font-bold mt-1">You have joined the Luke 8 Soil Journey</h2>
+<div id="songPop" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:50;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:10px;background:rgb(10 13 30 / .72)">
+  <div role="dialog" aria-modal="true" aria-labelledby="spTitle" class="bg-surface border border-line rounded-xl w-full max-w-md mx-auto overflow-hidden">
+    <div class="bg-sapphire text-surface px-4 py-2 text-center">
+      <h2 id="spTitle" class="text-lg font-bold">What Kind of Ground Am I</h2>
     </div>
     <div class="px-4 py-4 flex flex-col gap-3">
-      <p>We are glad you are here. This is a walk through Luke 8:1-25 with your discussion group, built around one honest question: <span class="font-semibold">what kind of soil am I?</span></p>
-      <ol class="list-decimal pl-5 flex flex-col gap-2">
-        <li><span class="font-semibold">Start with the background.</span> Luke 7 and a map of Galilee set the scene.</li>
-        <li><span class="font-semibold">Make five stops.</span> At each one you read along, talk through the questions, and take a challenge for the week.</li>
-        <li><span class="font-semibold">Meet the soil stories.</span> Ruth, Jonah, Pharaoh and others show each kind of ground.</li>
-        <li><span class="font-semibold">Take the heart check.</span> See where you are and where you could grow.</li>
-        <li><span class="font-semibold">Receive your certificate.</span> Points mark your steps along the way.</li>
-      </ol>
-      <div class="border border-line rounded-lg p-3 bg-bg">
-        <p class="font-semibold mb-2">Is this text easy to read?</p>
-        <div class="flex items-center gap-3">
-          <button type="button" class="fsbtn" data-fs="-1" aria-label="Make text smaller">A&minus;</button>
-          <span class="fsNow font-semibold" style="font-variant-numeric:tabular-nums">14 pt</span>
-          <button type="button" class="fsbtn" data-fs="1" aria-label="Make text larger" style="font-size:20px">A+</button>
-        </div>
-        <p class="text-sm text-muted mt-2">You can change the size any time with the A&minus; and A+ buttons at the top.</p>
-      </div>
-      <p class="text-sm text-muted">Your notes and points stay on this device. Go at your own pace. There is no wrong place to begin from.</p>
-      <button type="button" id="wGo" class="bg-gold text-surface rounded-md px-5 py-3 font-semibold min-h-[48px]">Begin the journey</button>
+      <!-- SONG FILE: change the src below to point at your MP3 -->
+      <audio id="player" controls preload="none" src="luke8song.wav" style="width:100%"></audio>
+      <p id="songMsg" class="text-sm text-muted text-center">Press play. Closing this window does not stop the music.</p>
+      <button type="button" id="spClose" class="bg-gold text-surface rounded-md px-5 py-2 font-semibold min-h-[44px]">Close</button>
     </div>
   </div>
 </div>
+
+<div id="welcome" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:50;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:10px;background:rgb(10 13 30 / .72)">
+  <div role="dialog" aria-modal="true" aria-labelledby="wTitle" class="bg-surface border border-line rounded-xl w-full max-w-md mx-auto overflow-hidden">
+    <div class="bg-sapphire text-surface px-4 py-2 text-center">
+      <h2 id="wTitle" class="text-lg font-bold">Welcome</h2>
+    </div>
+    <div class="px-4 py-4 flex flex-col gap-3 text-center">
+      <p>Travel through Luke 8:1-25, gain points along the way, and earn a certificate.</p>
+      <button type="button" id="wGo" class="bg-gold text-surface rounded-md px-5 py-2 font-semibold min-h-[44px]">Begin the journey</button>
+    </div>
+  </div>
+</div>
+
 <footer class="max-w-3xl mx-auto px-4 pb-10 text-sm text-muted">
   <p>Scripture text is from the World English Bible (WEB), which is in the public domain. Summaries are paraphrases. Your notes and points are kept only in this browser on this device.</p>
 </footer>
@@ -251,7 +248,7 @@ const finished=()=>stepsDone()===STATIONS.length+1;
 function chrome(){const p=points();document.getElementById('pts').textContent=p;document.getElementById('bar').style.width=Math.round(stepsDone()/(STATIONS.length+1)*100)+'%';
  if(finished()&&!S.doneAt){S.doneAt=new Date().toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'});try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
  const done=h=>{const s=STATIONS.find(x=>x.hash===h);return s?stationDone(s):h==='heart-check'?heartDone():h==='soil-stories'?Object.keys(S.soils).length===SOILS.length:h==='map'?Object.keys(S.map).length>=PLACES.length:false};
- document.getElementById('menu').innerHTML='<ul class="max-w-3xl mx-auto px-3 py-2 grid sm:grid-cols-2 gap-x-6 list-none m-0">'+NAV.map(([h,l])=>`<li><a href="#${h}" class="flex items-center justify-between gap-2 py-3 border-b border-line no-underline text-ink ${view()===h?'font-semibold':''}"><span>${l}</span>${done(h)?'<span class="text-emerald font-semibold" style="font-size:.85em">Done</span>':''}</a></li>`).join('')+'</ul>'}
+ document.getElementById('menu').innerHTML='<ul class="max-w-3xl mx-auto px-3 py-2 grid sm:grid-cols-2 gap-x-6 list-none m-0">'+NAV.map(([h,l])=>`<li><a href="#${h}" class="flex items-center justify-between gap-2 py-3 border-b border-line no-underline text-ink ${view()===h?'font-semibold':''}"><span>${l}</span>${done(h)?'<span class="text-emerald font-semibold" style="font-size:.85em">Done</span>':''}</a></li>`).join('')+'<li><button type="button" data-song-open class="w-full flex items-center justify-between gap-2 py-3 border-b border-line text-left text-sapphire font-semibold"><span>Play the song (opens the player)</span><span aria-hidden="true">&#9654;</span></button></li></ul>'}
 
 /* ---------- Pieces ---------- */
 const card=(inner,extra='')=>`<section class="bg-surface border border-line rounded-xl p-4 sm:p-5 ${extra}">${inner}</section>`;
@@ -318,8 +315,8 @@ function heartView(){let h=`<section class="arch bg-surface border border-line p
  h+=card(h2('Do I really have faith in God, or in something else?')+`<p class="mb-3">The storm showed the disciples what they were actually trusting. When trouble hits, what do you reach for first?</p><div class="grid gap-2" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr))">`+TRUST.map((t,i)=>`<label class="flex items-center gap-3 border rounded-md px-3 py-3 ${S.trust===t?'border-gold bg-gold/10':'border-line bg-bg'}"><input type="radio" name="trust" id="t${i}" data-trust value="${esc(t)}" ${S.trust===t?'checked':''} class="w-5 h-5 shrink-0 accent-gold"><span>${t}</span></label>`).join('')+`</div><label for="why" class="block font-semibold mt-4 mb-2">Why? What makes that feel safer?</label><textarea id="why" data-why rows="3" class="w-full border border-line rounded-md p-3 bg-bg text-ink">${esc(S.why)}</textarea><p class="mt-2" id="whye">${earned(S.trust&&S.why.trim().length>=10,10)}</p><p class="mt-3 text-sm">For the group: ${R('Proverbs 3:5-6')}, ${R('Psalm 20:7')}, ${R('Jeremiah 17:5-8')}.</p>`);
  return h+nextLink('heart-check')}
 
-function songView(){return `<section class="arch bg-surface border border-line px-4 sm:px-6 pt-12 sm:pt-14 pb-6 text-center"><p class="text-sm uppercase tracking-widest text-gold font-semibold">Listen</p><h1 class="text-2xl sm:text-3xl font-bold mt-2">What Kind of Ground Am I</h1><p class="text-muted mt-3 max-w-prose mx-auto">The group's song walks through Luke 8:1-25 verse by verse. Add your recording here and play it before or after each stop.</p></section>`
- +card(h2('Play the MP3')+`<p class="mb-3">Choose the song file from this device. It stays on this device and plays in the bar at the bottom of the page while you read.</p><label for="songFile" class="inline-block bg-sapphire text-surface rounded-md px-4 py-2 font-semibold cursor-pointer">Choose an MP3 file</label><input type="file" id="songFile" accept="audio/mpeg,audio/mp3,audio/wav,.mp3,.wav" class="sr-only"><p id="songMsg" class="text-sm text-muted mt-3">${songName?'Loaded: '+esc(songName):'No song loaded yet.'}</p>`)
+function songView(){return `<section class="arch bg-surface border border-line px-4 sm:px-6 pt-12 sm:pt-14 pb-6 text-center"><p class="text-sm uppercase tracking-widest text-gold font-semibold">Listen</p><h1 class="text-2xl sm:text-3xl font-bold mt-2">What Kind of Ground Am I</h1><p class="text-muted mt-3 max-w-prose mx-auto">The group's song walks through Luke 8:1-25 verse by verse. Play it before or after each stop.</p></section>`
+ +card(h2('Play the song')+`<p class="mb-3">Open the player and press play. The music keeps going while you read.</p>${btn('Open the song player','data-song-open')}`)
  +card(h2('Or link to the song online')+`<label for="songLink" class="block text-sm text-muted mb-2">Paste the share link to your song (it must start with https://).</label><div class="flex flex-wrap gap-2"><input type="url" id="songLink" value="${esc(S.songLink)}" placeholder="https://" class="flex-1 min-w-0 border border-line rounded-md px-3 py-2 bg-bg text-ink">${btn('Save link','data-act="songlink"','ghost')}</div>${/^https:\/\//.test(S.songLink)?`<p class="mt-3"><a href="${esc(S.songLink)}" target="_blank" rel="noopener" class="font-semibold">Open the song in a new tab</a></p>`:''}`)
  +card(h2('Listening guide')+'<ol class="list-decimal pl-5 flex flex-col gap-2"><li><span class="font-semibold">Verses 1-3.</span> Listen for the names. Who gave, and why?</li><li><span class="font-semibold">Verses 4-15.</span> Each time you hear "What kind of ground am I?", answer it silently.</li><li><span class="font-semibold">Verses 16-21.</span> The lamp and the family. What is one thing you could do, not only hear?</li><li><span class="font-semibold">Verses 22-25.</span> When the music drops for the storm, name your own storm. When it goes still, sit in the quiet.</li></ol>')+nextLink('song')}
 
@@ -367,14 +364,18 @@ main.addEventListener('input',e=>{const t=e.target;
 main.addEventListener('change',e=>{const t=e.target;
  if(t.dataset.challenge){S.challenge[t.dataset.challenge]=t.checked?1:0;if(!t.checked)delete S.challenge[t.dataset.challenge];save();render()}
  else if(t.dataset.heart){S.heart[+t.dataset.heart]=+t.value;save();render()}
- else if('trust' in t.dataset){S.trust=t.value;save();render()}
- else if(t.id==='songFile'&&t.files[0])loadSong(t.files[0],true)});
+ else if('trust' in t.dataset){S.trust=t.value;save();render()}});
 
-/* ---------- Song: kept on this device ---------- */
-let songName='';
-function idb(mode,fn){return new Promise((res,rej)=>{try{const o=indexedDB.open('luke8-song',1);o.onupgradeneeded=()=>o.result.createObjectStore('f');o.onerror=()=>rej(o.error);o.onsuccess=()=>{const tx=o.result.transaction('f',mode),r=fn(tx.objectStore('f'));tx.oncomplete=()=>res(r.result);tx.onerror=()=>rej(tx.error)}}catch(e){rej(e)}})}
-function loadSong(file,store){songName=file.name||'your song';const p=document.getElementById('player');p.src=URL.createObjectURL(file);document.getElementById('dock').classList.remove('hidden');const m=document.getElementById('songMsg');if(m)m.textContent='Loaded: '+songName+'. Press play in the bar below.';if(store)idb('readwrite',s=>s.put(file,'song')).catch(()=>{})}
-idb('readonly',s=>s.get('song')).then(f=>{if(f)loadSong(f,false)}).catch(()=>{});
+/* ---------- Song player popup (plays luke8song.mp3) ---------- */
+const sp=document.getElementById('songPop'),player=document.getElementById('player');
+function openSong(){document.getElementById('menu').classList.add('hidden');document.getElementById('menuBtn').setAttribute('aria-expanded','false');sp.style.display='block';sp.scrollTop=0;try{document.getElementById('spTitle').scrollIntoView({block:'start'})}catch(e){}document.getElementById('spClose').focus({preventScroll:true})}
+const closeSong=()=>{sp.style.display='none'};
+document.addEventListener('click',e=>{if(e.target.closest('[data-song-open]'))openSong()});
+document.getElementById('spClose').addEventListener('click',closeSong);
+sp.addEventListener('click',e=>{if(e.target===sp)closeSong()});
+player.addEventListener('play',()=>document.getElementById('dock').classList.remove('hidden'));
+for(const ev of ['pause','ended'])player.addEventListener(ev,()=>document.getElementById('dock').classList.add('hidden'));
+player.addEventListener('error',()=>{document.getElementById('songMsg').textContent='The song file luke8song.mp3 could not be loaded yet.'});
 
 /* ---------- Certificate PDF ---------- */
 let dl=null;window.claude?.use?.('downloads').then(d=>{dl=d}).catch(()=>{});
@@ -410,7 +411,7 @@ function openWelcome(){wEl.style.display='block';wEl.scrollTop=0;try{scrollTo(0,
 function closeWelcome(){if(!wShown())return;wEl.style.display='none';S.welcomed=1;save()}
 document.getElementById('wGo').addEventListener('click',()=>{const first=!S.welcomed;closeWelcome();if(first&&view()==='start'&&!stepsDone())location.hash='background'});
 wEl.addEventListener('click',e=>{if(e.target===wEl)closeWelcome()});
-addEventListener('keydown',e=>{if(e.key==='Escape'){closeWelcome();if(placeSel){placeSel='';render()}}});
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeWelcome();closeSong();if(placeSel){placeSel='';render()}}});
 
 /* ---------- Boot ---------- */
 window.claude?.hot?.snapshot?.(()=>S);
