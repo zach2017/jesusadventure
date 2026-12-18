@@ -282,9 +282,17 @@ function station(s){const idx=STATIONS.indexOf(s);let h=`<section class="arch bg
  return h+nextLink(s.hash)}
 
 function startView(){const p=points();return `<section class="arch bg-surface border border-line px-4 sm:px-6 pt-12 sm:pt-16 pb-8 text-center">
-  
+<button
+  type="button"
+  class="inline-block max-w-full mb-4 px-4 py-2 text-sm font-medium text-yellow-400 bg-slate-900 border-2 border-blue-600 rounded-lg shadow-md hover:shadow-lg hover:bg-slate-800 active:shadow-sm active:translate-y-px transition"
+  data-song-open
+>
+  Play the Luke 8:1-25 song (opens the player)
+</button>
+
+
 <div class="inline-block max-w-full p-1.5 sm:p-2 bg-white border border-gray-200 rounded-lg shadow-md sm:shadow-lg">
-  <img src="heartmatters.png" class="block max-w-full h-auto rounded" alt="Heart Matters" />
+    <img src="heartmatters.png" class="block max-w-full h-auto rounded" alt="Heart Matters" />
 </div>
   
   <p class="text-sm uppercase tracking-widest text-gold font-semibold">A discussion group journey · Luke 8:1-25</p><h1 class="text-3xl sm:text-4xl font-bold mt-2">What kind of soil am I?</h1><p class="text-muted mt-3 max-w-prose mx-auto">Walk through one chapter of Luke in five stops. Read along, talk it over, take a challenge each week, and find out honestly where your heart is and where it could grow.</p><div class="mt-5"><a href="#${stepsDone()?nextUp():'background'}" class="inline-block bg-sapphire text-surface no-underline rounded-md px-6 py-3 font-semibold">${stepsDone()?'Continue the journey':'Begin the journey'}</a></div></section>`
